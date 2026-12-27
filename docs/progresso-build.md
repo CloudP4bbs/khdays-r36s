@@ -639,3 +639,39 @@ internal_resolution = 1 e lower_resolution = 1; ES religado. Fork commit 5984f36
   e o carregamento do stream de musica do titulo (music: Title_BGM_PCM8 prepared after 498.8 ms), nao GPU.
 - Binario no cartao: md5 445cc17e... (53 MB). Fork commit 4cbac91. settings.ini: screens = one,
   internal_resolution = 1, lower_resolution = 1.
+
+## 19. Sessao de jogo do usuario (16:06-18:31): o que os logs mostram (27/12/2026)
+
+Logs lidos do cartao: `saves/logs/session-20261227-160623.log` (1047 linhas), `.input` (117 mudancas) e
+`ports/khdays-run.log`. Nenhum erro do backend GLES na sessao inteira (so o aviso esperado do rasterizer
+SDL_GPU recusado: "the card's rasterizer cannot draw the 3D (): raster3d.hlsl draws it").
+
+Roteiro (tempo real, `f` = quadros de 60 Hz do jogo):
+- 0-10 s boot logos -> 10 s titulo (cache de programas: 21 bins em ms, 0 compilacoes)
+- 13-21 s usuario escolhe NEW GAME (se_sys_kettei), STRM_GAME_START_ADPCM
+- 21,6-320 s cena 11 (filme /mv/...) a 28-30 quadros/s, "both side by side", 3D via raster3d
+- 320,98 s cena 5 (day-counter), 324,7 s cena 2 (field), 325,0 s filme 818 (ate ~432 s)
+- **433,3 s cena 10 "thoughts": 58 quadros/s ate 1297,5 s (14,4 min)** - tela preta (composicao
+  `[thoughts]`: screens upper, shape upper at centre) e 0,06 s de dispatch/quadro; o usuario apertou A 5x,
+  B, Y, X entre 950-960 s (registrado no .input) e o jogo so seguiu aos 1297,5 s (cena 10 -> 5)
+- 1309 s field [hud] (17 quadros/s, espera max 389 ms), 1323-1341 s dialog (5-7 quadros/s)
+- 1341 s "field [hud lower-3d]" e 1343 s tutorial [hud]: **6 quadros/s ate o fim (1523 s)**, stalls de
+  50-300 ms cada quadro, 327 MB livres; o "gles: 60 frames ... dispatch+barrier 1,07 ms" continua igual ->
+  o tempo **nao** esta na GPU: e CPU (laco do jogo ou descricao do quadro), e a imagem (one/3D) ainda nao foi
+  confirmada como preta (o unico sinal e o relato do usuario e o `thoughts` preto).
+
+Entrada (.input): em 2h25 de sessao **nenhum START (bit 8) nem SELECT (bit 4)** chegou ao jogo - so A (1),
+B (2), Y (0x800), X (0x400), direcionais (0x40/0x80/0x20) e um 0xff3 isolado em f23001. Confirma o relato
+"Start nao funciona": o mapeamento SDL do "GO-Super Gamepad" nao entrega START/BACK (ou o SDL3 nao tem
+mapeamento embutido para ele - o nome nao existe em SDL_gamepad_db.h).
+
+Feito nesta rodada:
+- fork `3f796de`: Select+Start segurado -> `SDL_EVENT_QUIT` (mesmo caminho do fechamento da janela, sai
+  limpo); `KHDAYS_INPUT_LOG=1` imprime `SDL_GetGamepadMapping` do controle e cada botao apertado/solto
+  ("input: down 22 (START)"). Binario 53.620.680 B md5 8606f13c1d276481a053556859278f27 copiado para o
+  cartao (`E:\khdays\khdays-native`); `E:\ports\khdays.sh` com KHDAYS_INPUT_LOG=1 (temporario).
+- `E:\ports\khdays-diag.sh`: repete a sessao do usuario por replay (`KHDAYS_REPLAY=replay-user.input`),
+  com KHDAYS_PROFILE=1, KHDAYS_GPU_TIME=1 e prints "one" nos quadros 57000..91000 em `/roms/khdays/shots-diag`
+  e log em `/roms/ports/khdays-diag.log`.
+- Proximo: leitura do mapeamento SDL (log com INPUT_LOG) para dar START ao controle; replay da sessao pelo
+  SSH para ver a imagem (`one`) do thoughts/tutorial e profiler os 6 quadros/s.
