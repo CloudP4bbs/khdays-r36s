@@ -412,3 +412,54 @@ Analise do Gemini (colada pelo usuario) e aceita como direcao:
   tela deve mostrar o triangulo colorido por 5 s).
 - O que o resultado decide: qual GLES a libmali do dArkOSen entrega (GLES 3.2? extensoes?) e se
   EGL+GBM+KMSDRM funcionam sem a ES (drmsetmaster ok).
+
+## 13. Probe EGL/GLES3 KMSDRM no dArkOSen: PASSOU (27/12/2026, log das 12:50 no aparelho)
+
+Log em `E:\ports\gles-probe.log` (bola no menu Ports > gles-probe, binario 5389e45/7c98406).
+Os dois probes rodaram (rc=0) depois da ES sair, sem Wayland/X11 (XDG_SESSION_TYPE, DISPLAY,
+WAYLAND_DISPLAY vazios; uid 1000 ark em video/render):
+
+- DRM: `/dev/dri/card0` conn=66 crtc=60 modo 640x480@60Hz; `drmSetMaster` OK.
+- GBM: OK (backend `armsoc`), surface 640x480 XRGB8888.
+- EGL 1.4 vendor ARM (`1.4 Bifrost-"r13p0-01rel0"`), client_apis = **OpenGL_ES** (so ES; sem GL
+  desktop), 25 configs; eglGetPlatformDisplayEXT(GBM) OK; extensoes relevantes:
+  KHR_fence_sync, KHR_wait_sync, KHR_no_config_context, KHR_surfaceless_context, KHR_image_base,
+  KHR_gl_texture_2D_image, EXT_image_dma_buf_import, KHR_partial_update, IMG_context_priority.
+  **Sem EGL_KHR_swap_buffers_with_damage/EGL_ANDROID_presentation_time**; sem EGL_PLATFORM_WAYLAND
+  (nao ha Wayland).
+- GL: **OpenGL ES 3.2** (GLSL ES 3.20), Mali-G31 `v1.r13p0-01rel0`, 93 extensoes.
+- Compute: OK — compilou um compute shader GLSL ES 3.10; limites:
+  MAX_COMPUTE_WORK_GROUP_INVOCATIONS = **128** (entao workgroups <=128 threads: 8x8x1=64 ok),
+  MAX_COMPUTE_WORK_GROUP_SIZE = 128x128x128, SHARED_MEMORY = 32768, SSBO bindings 70 (compute 35),
+  MAX_TEXTURE_SIZE 8192.
+- Recursos uteis que existem: **GL_OES_shader_image_atomic** (Interlocked em image2D),
+  GL_EXT_buffer_storage, GL_EXT_copy_image, GL_EXT_draw_buffers_indexed, GL_OES_draw_buffers_indexed,
+  GL_EXT_texture_buffer, GL_EXT_gpu_shader5, GL_EXT_geometry_shader/tessellation, GL_EXT_sRGB,
+  GL_EXT_texture_storage, GL_EXT_color_buffer_float/half_float, GL_EXT_shader_io_blocks,
+  GL_EXT_multisampled_render_to_texture, GL_ARM_shader_framebuffer_fetch, GL_KHR_debug.
+  **Nao ha** GL_KHR_shader_subgroup / wave intrinsics (os shaders ja nao usam wave ops), nem
+  bindless/descriptor indexing.
+- Apresentacao: drmModeSetCrtc + drmModePageFlip por cima de um fb do GBM (dummy buffers do kernel)
+  rc=0 nos 3 flips; o triangulo apareceu.
+- Desempenho do probe (trivial, sem flip bloqueante): 200 quadros em 0,21 s = **960 fps**
+  (1,04 ms/quadro) -> a GPU entrega, o gargalo nao e o EGL/GBM.
+- Nota: `gles-probe-mine` (linkado as .so do sysroot) funcionou igual: as libs do device tem os
+  mesmos SONAMEs (libEGL.so.1, libGLESv2.so.2, libgbm.so.1, libdrm.so.2) e a ABI bate.
+
+Conclusao: o caminho **GLES 3.2 + EGL/GBM/KMSDRM** e viavel no dArkOSen (e deve ser o mesmo no
+ArkOS/AmberELEC, todos com libmali). O Arch R continua como referencia Vulkan (validar depois).
+
+### Plano do backend GLES3 (o proximo e maior trabalho)
+
+- O port fala com a GPU por ~70 chamadas SDL_GPU (SDL3 GPU = **so Vulkan**). Backend novo = um
+  **shim que implementa o subconjunto de SDL_GPU usado sobre GLES 3.2** (compute shaders,
+  storage textures/buffers, uniforms por push -> UBO, copy/blit, fences, render pass dos 3
+  pipelines graficos de native3d/pieces, present por eglSwapBuffers na GBM surface), compilado
+  apenas no Linux aarch64 (o Windows/Android seguem com SDL_GPU).
+- Shaders: HLSL -> SPIR-V (dxc, como hoje) -> **GLSL ES 3.20 via spirv-cross** (o mesmo
+  spirv-cross que o build_shaders.py ja usa para MSL), gerados no PC e commitados em
+  `port/host/render/generated/` como hoje. Pontos a vigiar: push constants -> uniform block,
+  image formats (RGBA8/R8/R8G8), workgroup <=128 threads, Interlocked em image2D
+  (GL_OES_shader_image_atomic), sem descriptor arrays.
+- Ordem sugerida: (1) shim + present GLES com o compose2d (2D) na tela; (2) raster3d + native3d;
+  (3) onescreen/composicao e HD/pieces; (4) medir no A35 (meta: 30+ fps no jogo).
