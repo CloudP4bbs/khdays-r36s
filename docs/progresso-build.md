@@ -115,3 +115,19 @@ CM=C:/Users/Admin/tools/cmake-3.31.6-windows-x86_64/bin/cmake.exe
 6. **`FetchContent` com `git`**: passado `-DGIT_EXECUTABLE=C:/msys64/usr/bin/git.exe` com
    `C:\msys64\usr\bin` no `PATH`.
 
+## 5. Dados do jogo e primeiro teste no R36S (27/12/2026, ~13:30)
+
+- ROM: `Downloads/Kingdom Hearts - 358-2 Days (Europe) (EnFrDeEsIt).zip` (a USA EnFr tambem esta la).
+  `tools/verify_rom.py`: SUPPORTED (Europe), SHA-256 `1ecf5e7a41a2ae48...e51ec4f`.
+- `tools/extract_data.py` -> `data/extracted/1ecf5e7a41a2ae48/` (255 MB, 1.906 arquivos);
+  `tools/decompress_data.py` -> `decompressed/` (1.113 ok, 3 falhas em `_unnamed/file_*.bin` que
+  nao sao LZ de verdade - inofensivo); total 310 MB, 3.020 arquivos.
+- Copiado para o R36S em `/roms/khdays/` (binario `khdays-native` + `data/extracted/1ecf5e7a41a2ae48`)
+  via `tar | ssh` (17 s, ~12 MB/s). O port criou `/roms/khdays/saves` sozinho.
+- Execucao no R36S (dArkOSen, por SSH):
+  `khdays-native: working folder: the one it was started in (it has data/extracted)` ... `ui: text on,
+  hud on, pause on, camp off, save off, mission off, shop off` ... `host: SDL_Init failed: No
+  available video device`. Com `SDL_VIDEODRIVER=kmsdrm`: `kmsdrm not available` (a EmulationStation
+  segura o DRM master e o SDL3 foi buildado com Wayland+KMSDRM: falta sessao Wayland).
+  -> Binario e dados validados no aparelho; o unico bloqueio para ver a tela e o cartao dArkOSen
+  (sem Wayland e com Mali Vulkan 1.0 sem swapchain). Proximo passo: cartao Arch R 3.3.x.
