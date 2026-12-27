@@ -139,10 +139,27 @@ Antes de continuar, conserte o que a revisao apontou (detalhes na secao 9):
    2D) nao tem o 3D. Para o 3D aparecer, incluir `khdays_drm_present_enabled()` na condicao que
    liga o 3D software (`khdays_gpu3d_draw`), aceitando o custo no A35, ou confirmar que o foco e
    validar o 2D e seguir para o Arch R.
-2. `KHDAYS_GFX=reference` nao existe no codigo (so `check` e `savings`): tirar do `khdays.sh`.
+2. (corrigido na revisao 2, secao 10 do progresso) `KHDAYS_GFX=reference` EXISTE (`gpu_present.c:191`, `port2d_mode = 0`); a linha no `khdays.sh` esta certa.
 3. Limpar o codigo morto do presenter (`khdays_drm_present_frame`, `blit_surface_to_dumb`,
    traces `enter frame #N`) e atualizar a secao 8 do doc (esta descreve o caminho antigo).
 4. Opcional: nao pedir 2D/3D a GPU em modo `KHDAYS_PRESENT=drm` (evita gastar llvmpipe a toa) e
    considerar compor a one-screen em CPU em vez de empilhar as duas telas DS.
 5. Teste pendente no aparelho: Ports > khdays com o binario novo (13:57) e ler o log
    (`drm_present: first DS frame presented ...` + `drm_present: N fps`).
+
+## Revisao 2 (Hermes, 27/12) — leia a secao 10 do docs/progresso-build.md
+
+- Commit fedcaa0 (`redraw()` pula o llvmpipe em modo drm; `KHDAYS_DRM_LAYOUT` = `upper` por padrao)
+  revisado; binario 14:03 no cartao ainda NAO foi testado. A execucao das 12:00 (793e81a) deu
+  imagem (`first DS frame presented (256x384 both -> 640x480)`, 18.7 -> 14.9 fps) mas morreu por
+  OOM (`Killed`, rc=137; memoria livre 289 -> 5 MB em 5 s).
+- **Continua faltando o 3D**: depois do fedcaa0 o `wants` (setado uma vez em `tell_game()`,
+  window.c:1163) fica `WANT_2D | WANT_3D`, entao `draw_3d_for_next()` (display.c:1355) mantem
+  `software_3d_off = 1` e `layer3d` fica zerado. Para ter 3D na apresentacao por CPU: forcar o 3D
+  software nesse modo (ex. `khdays_drm_present_enabled()` no `else` de `draw_3d_for_next` ou nao
+  pedir `WANT_3D` quando drm liga) e medir o custo no A35.
+- Default so a tela de cima: a de baixo do DS (mapa/comandos) nao aparece; one-screen do port
+  (`screens = one`) continua sem uso.
+- Faltam secoes no doc para o resultado das 12:00 e para o fedcaa0; secao 8 desatualizada;
+  codigo morto do presenter ainda la; com `redraw()` pulado some o menu de ajustes/overlay do port.
+- Proximo teste: Ports > khdays com o binario 14:03; ler `khdays-run.log` (sobrevive? fps? 3D?).

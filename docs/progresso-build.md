@@ -254,3 +254,46 @@ aparelho).
 **Proximo teste (precisa do aparelho):** rodar Ports > khdays com o binario novo; esperar log com
 `drm_present: first DS frame presented (256x384 both -> 640x480)` e linhas `drm_present: N fps`
 a cada 5 s; confirmar na tela se aparece so 2D (prova o item 1) e medir fps.
+
+## 10. Revisao 2 (Hermes, 27/12/2026, ~14:10): commit fedcaa0 e a execucao das 12:00
+
+Novo commit do Gemini no fork: **fedcaa0** — `redraw()` (window.c) retorna logo de cara quando
+`KHDAYS_PRESENT=drm` (nao desenha nada pela GPU/llvmpipe nem le pixels) e `KHDAYS_DRM_LAYOUT`
+passa a ser `upper` por padrao (so a tela de cima, 256x192 -> 640x480 4:3; `both` para as duas).
+Binario 14:03 no cartao (md5 df0410de..., 42.115.144 bytes) = build atual; `khdays.sh` 14:03.
+**Esse binario ainda nao foi rodado no aparelho.**
+
+Execucao das 12:00 no relogio do aparelho (binario 793e81a, antes do fedcaa0) — primeiro log com
+imagem de verdade:
+- `drm_present: using /dev/dri/card0 conn=66 crtc=60 mode=640x480@60Hz`, `ready (double-buffered
+  dumb buffers 640x480 XRGB8888)`, `first DS frame presented (256x384 both -> 640x480)`;
+- `drm_present: 18.7 fps (94 frames in 5.03s)` e depois `14.9 fps (75 frames in 5.02s)`;
+- **morreu por OOM**: `Killed`, `rc=137`; o log de sessao (session-20261227-120052.log) mostra a
+  memoria livre despencando: 289 MB -> 140 -> 5 -> 4 MB em ~5 s, com `stall: N ms without a wait`.
+  Ou seja: a imagem apareceu (2D, uma tela), mas o processo era morto em ~17 s por falta de memoria
+  (llvmpipe desenhando + leitura/referencia a cada quadro). O `redraw()` pulado do fedcaa0 e a
+  resposta a isso — plausivel, precisa medir.
+
+**Correcao da revisao anterior (secao 9, item 2):** eu errei. `KHDAYS_GFX=reference` EXISTE:
+`port/host/render/gpu_present.c:191` le `KHDAYS_GFX`: `reference` -> `port2d_mode = 0` (o 2D do
+proprio port desligado). A linha no `khdays.sh` esta correta; nao precisa remover.
+
+**Continua valendo:**
+- **3D nao aparece**: mesmo depois do fedcaa0. `tell_game()` roda uma vez no inicio do host
+  (window.c:1163) e grava `wants = khdays_present_wants()` = `WANT_2D | WANT_3D` (port2d_ready);
+  como o `redraw()` retorna antes de qualquer outro `tell_game()`, o `wants` fica assim e
+  `draw_3d_for_next()` (display.c:1355) entra no ramo que deixa `software_3d_off = 1` -> `layer3d`
+  zerado -> `p->screens` sai sem o 3D. Para o 3D aparecer na apresentacao por CPU: forcar o 3D
+  software nesse modo (ex.: incluir `khdays_drm_present_enabled()` no `else` de `draw_3d_for_next`,
+  ou nao pedir `KHDAYS_WANT_3D` em `tell_game()` quando drm esta ligado) — e medir o custo no A35.
+- **So a tela de cima por padrao** (`KHDAYS_DRM_LAYOUT=upper`): a tela de baixo do DS (mapa, comandos,
+  botoes de toque) nao aparece; e a composicao de uma tela do port (`screens = one`) continua sem uso.
+- **Doc atrasado**: faltam secoes para o resultado das 12:00 e para o fedcaa0 (regra: documentar
+  cada passo). A secao 8 ainda descreve o caminho antigo (chamada no redraw, binario 42.112.400).
+- **Codigo morto** segue (`khdays_drm_present_frame`, `blit_surface_to_dumb`, traces).
+- Efeito colateral do fedcaa0: com `redraw()` pulado, o menu de ajustes do port e o overlay de
+  FPS/avisos (desenhados pela GPU) nao aparecem no modo drm — so as telas DS.
+
+**Proximo teste:** rodar Ports > khdays com o binario 14:03; ler `khdays-run.log` (esperar
+`first DS frame presented (256x192 upper -> 640x480)`, linhas `N fps`, e ver se sobrevive — sem
+OOM) e conferir na tela se tem 3D ou so 2D.
