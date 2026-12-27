@@ -1,0 +1,73 @@
+# Progresso do build Linux aarch64 (R36S) — 27/12/2026
+
+Registro do que ja foi feito no PC Windows (laptop), do que trava e do proximo passo.
+Base de codigo: fork `sonofskywalker3/khdays-358-android` (clone raso + submodulo
+`external/khdays-decomp`), copia local em `C:\Users\Admin\khdays-358-android`, branch `r36s-linux`.
+
+## 1. Feito
+
+- **VS Build Tools 2022** (MSVC 14.44 + Windows SDK 10.0.26100) instalado no laptop: e o que
+  `port/tools/prepare.py` exige (preprocessador `cl.exe /E`).
+- **prepare.py rodou com sucesso**: `python port/tools/prepare.py --out build/port/gen-arm64
+  --no-routes` -> 24.411 fontes (16.299 patched), 24.425 arquivos reescritos com referencias,
+  `sources.cmake` gravado em `build/port/gen-arm64` (~16 min, 2,2 GB RAM). Precisa de
+  `USERPROFILE`/`HOMEDRIVE`/`HOMEPATH`/`USERNAME` exportados (o shell do Hermes nao herda).
+- **Sysroot arm64 montado** em `C:\Users\Admin\r36s-sysroot\rootfs`:
+  - rootfs Debian 13 trixie arm64 (imagem docker `debian:trixie` arm64, 49,8 MB) extraido com
+    Python (tar do MSYS quebrava nos symlinks);
+  - + 37 .deb de `deb.debian.org` trixie/arm64 (indice `Packages.xz`): `libc6-dev`,
+    `linux-libc-dev`, `libstdc++-14-dev`, `libgcc-14-dev`, `libdrm-dev`, `libgbm-dev`,
+    `libvulkan-dev`, `libwayland-dev`, `wayland-protocols`, `libxkbcommon-dev`,
+    `libasound2-dev`, `libegl-dev`, `libgles-dev`, `libglvnd-dev`, `libudev-dev`, `libdbus-1-dev`,
+    X11 (`libx11-dev`, `libxext-dev`, `libxrandr-dev`, ...), `libfribidi-dev`, `libharfbuzz-dev`,
+    `libfreetype-dev`, `libthai-dev`, `libsecret-1-dev`, `libibus-1.0-dev`, `libpulse-dev`,
+    `libelf-dev`, `zlib1g-dev`, `libpng-dev`.
+  - **Symlinks materializados** (arquivo -> copia; diretorio -> juncao `mklink /J`): o `ld.lld`
+    nao abre symlink dentro do sysroot ("Invalid argument") e o script `libc.so` aponta para
+    `/lib/...`, que na imagem e symlink para `usr/lib`.
+- **Toolchain de cross** `port/tools/tc-aarch64-linux.cmake` (clang 23 MSYS2 `clang64` + ld.lld +
+  `--gcc-install-dir=<sysroot>/usr/lib/gcc/aarch64-linux-gnu/14` + `-rtlib=libgcc
+  -unwindlib=libgcc -stdlib=libstdc++`), e o **lock do `port/CMakeLists.txt` destravado** para
+  Linux aarch64 (var `KHDAYS_LINUX_AARCH64`).
+- **Teste de ELF aarch64 feito a partir do Windows**: `hi.c` compilou e linkou
+  (`ELF 64-bit LSB pie executable, ARM aarch64, dynamically linked`). O que fez funcionar:
+  - CMake 3.31.6 nativo (zip do cmake.org) + **ninja nativo** (`ninja-win` 1.12.1): o ninja do
+    MSYS2 `/usr/bin/ninja.exe` e binario MSYS e roda tudo por `/bin/sh`, que come as barras
+    invertidas dos caminhos do Windows (`C:msys64clang64binclang.exe: not found`);
+  - o `cmake` do MSYS2 (4.5.2) morre com 0xC0000135 (DLL faltando) neste host - nao usar.
+- **Configuracao parou em:** SDL3 3.4.12 baixado e configurando; erro final
+  `SDL could not find X11 or Wayland development libraries on your system`, porque o
+  **pkg-config do MSYS2 ignora `PKG_CONFIG_LIBDIR`/`PKG_CONFIG_PATH`/`PKG_CONFIG_SYSROOT_DIR`**
+  (comprovado: `--list-all` so mostra pacotes do MSYS2; so `--with-path=` funciona, e mesmo
+  assim o sysroot nao e prefixado). Sem pkg-config, SDL3 nao ve libdrm (KMSDRM), ALSA, X11 nem
+  Wayland.
+
+## 2. O que falta para o configure passar
+
+1. **Resolver pkg-config no cross**: opcoes
+   - wrapper proprio (EXE compilado com o clang64) que chama `pkgconf.exe --with-path=<sysroot>/...
+     <args>` e prefixa `-I`/`-L`/`--variable` com o sysroot; apontar `PKG_CONFIG_EXECUTABLE` para ele
+     (ou `PKG_CONFIG_ARGN` + `CMAKE_PREFIX_PATH`), ou
+   - `-DCMAKE_DISABLE_FIND_PACKAGE_PkgConfig=ON` e deixar SDL3 cair nos `find_path`/`find_library`
+     (precisa `CMAKE_LIBRARY_ARCHITECTURE=aarch64-linux-gnu` e conferir se os `Check*` do SDL3
+     aceitam o fallback).
+2. **Wayland**: precisa de `wayland-scanner` rodando no HOST; o MSYS2 nao tem pacote
+   (`mingw-w64-x86_64-wayland` nao existe no repo). Alternativas: compilar o scanner do fonte
+   para Windows (x86_64-w64-windows-gnu com clang64), ou primeiro build so com KMSDRM (o SDL3
+   exige X11 OU Wayland no Linux, entao ha de ter um dos dois ligado).
+3. Depois: `cmake --build build/port/obj-r36s` (o port tem 24k fontes geradas; contar horas).
+4. Teste no R36S (Arch R, sway/Wayland): copiar binario + dados por USB Network Mode/SSH.
+
+## 3. Comandos usados (para repetir)
+
+```
+export USERPROFILE='C:\Users\Admin' HOMEDRIVE=C: HOMEPATH='\Users\Admin' USERNAME=Admin
+CM=C:/Users/Admin/tools/cmake-3.31.6-windows-x86_64/bin/cmake.exe
+"$CM" -G Ninja -B build/port/obj-r36s -S port \
+  -DCMAKE_TOOLCHAIN_FILE=C:/Users/Admin/khdays-358-android/port/tools/tc-aarch64-linux.cmake \
+  -DKHDAYS_GEN=C:/Users/Admin/khdays-358-android/build/port/gen-arm64 \
+  -DCMAKE_BUILD_TYPE=Release -DCMAKE_MAKE_PROGRAM=C:/Users/Admin/tools/ninja-win/ninja.exe \
+  -DSDL_X11=OFF -DSDL_WAYLAND=OFF -DSDL_KMSDRM=ON -DSDL_VULKAN=ON -DSDL_ALSA=ON \
+  -DSDL_PULSEAUDIO=OFF -DSDL_PIPEWIRE=OFF -DSDL_JACK=OFF -DSDL_LIBUDEV=OFF -DSDL_DBUS=OFF \
+  -DSDL_OPENGL=OFF -DSDL_OPENGLES=OFF
+```
