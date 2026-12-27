@@ -481,3 +481,58 @@ ArkOS/AmberELEC, todos com libmali). O Arch R continua como referencia Vulkan (v
 - Consequencia: o backend GLES3 nao precisa de shader novo escrito a mao — e o mesmo HLSL, com
   SPIR-V -> GLSL ES 3.20 gerado no PC no `build_shaders.py` (novo alvo, commitado como os outros)
   e um shim SDL_GPU->GLES no port (so Linux aarch64).
+
+## 15. Backend GLES 3.2: primeira versao escrita e compilada (27/12/2026, ~15:10)
+
+Fonte: fork `khdays-358-android`, branch `r36s-linux`, commit **71421e2**. Binario 51.569.000 bytes
+(42,1 MB do antigo + 9,5 MB da tabela GLSL), md5 350fa366..., NEEDED so libc/libm/libstdc++/libgcc_s
+(o SDL carrega EGL/GLES por dlopen). No cartao: `E:\khdays\khdays-native` (o antigo guardado em
+`khdays-native-drm-old`) e `E:\ports\khdays.sh` novo (so `SDL_VIDEODRIVER=kmsdrm ./khdays-native`;
+sem KHDAYS_GFX/reference, sem KHDAYS_PRESENT=drm).
+
+O que foi feito (tudo guardado por `KHDAYS_GPU_GLES`, opcao de CMake OFF por padrao -> Windows/Android
+seguem com SDL_GPU/Vulkan):
+
+1. `port/tools/build_shaders_gles.py`: para cada estagio/parte de `port/shaders/*.hlsl`, dxc -> SPIR-V
+   -> `spirv-cross --es --version 320` -> `glslangValidator` (valida) e gera
+   `port/host/render/generated/gles_shaders.h` (9,5 MB, 41 shaders): tabela (nome, tamanho, FNV-1a 64 do
+   SPIR-V, texto GLSL). O shim acha o GLSL pelo proprio SPIR-V que o port ja entrega ao SDL_GPU.
+2. `port/host/render/gles/gles_gpu.c` (+ gles_gpu.h): implementa os ~50 nomes SDL_GPU que o port usa,
+   sobre OpenGL ES 3.2 no **contexto GL do proprio SDL** (pontadores via SDL_GL_GetProcAddress; sem
+   NEEDED de EGL/GLES):
+   - device (SDL_GetGPUShaderFormats = SPIRV; driver "opengles"; properties "Mali-G31"/"OpenGL ES"),
+     buffers, transfer buffers (memoria CPU), texturas (RGBA8/R8/RG8/R32F/R32UI/D24S8; `glTexImage2D`
+     por nivel, mutaveis para o SDL re-especificar as que ele envolve), samplers, shaders, pipelines de
+     compute (linka o GLSL; le do texto os qualificadores readonly/writeonly de cada image binding);
+   - command buffer: execucao imediata no proprio contexto (o port grava tudo num cmd e submete uma vez
+     por quadro, numa thread so), salva/restaura program/texture unit/VAO/FBO do renderer do SDL;
+   - compute pass: `BeginGPUComputePass` guarda as imagens (writable_storage_textures) e os RW buffers;
+     `BindGPUComputeStorageTextures` as somente-leitura; `PushGPUComputeUniformData` slot k -> UBO no
+     binding k (um UBO de 4 KB por (estagio, slot), `glBufferSubData` + `glBindBufferBase`); no dispatch:
+     `glBindImageTexture` com o acesso do shader e o formato da textura, RW buffers no binding
+     `num_rw_textures + slot`, `glDispatchCompute` (+Indirect), `glMemoryBarrier(GL_ALL_BARRIER_BITS)`;
+   - copy pass: upload (glTexSubImage2D/3D, glBufferSubData), download (FBO + glReadPixels / glMapBufferRange),
+     copy textura (glBlitFramebuffer entre FBOs; mesmo formato), copy buffer (glCopyBufferSubData),
+     `SDL_BlitGPUTexture` (glBlitFramebuffer com filtro/escala);
+   - fences: glFenceSync/glClientWaitSync; WaitForGPUIdle = glFinish; Submit = barriers + glFlush.
+   - pipelines graficos (native3d/pieces) e render pass: devolvem NULL/erro de proposito -> o port cai nos
+     caminhos de compute (raster3d.hlsl; onescreen.hlsl) e segue (mensagens esperadas no log: "the card's
+     rasterizer cannot draw the 3D ... raster3d.hlsl draws it").
+3. Port (guardado por `KHDAYS_GPU_GLES`):
+   - `host/app/window.c`: janela com SDL_WINDOW_OPENGL e contexto ES 3.2 (SDL_GL_CONTEXT_PROFILE_ES 3.2);
+   - `host/render/gpu_present.c`: `gpu_renderer()` cria `SDL_CreateRenderer(window, "opengles2")` primeiro,
+     depois `device = make_device(...)` (o shim) e `SDL_ClaimWindowForGPUDevice`; fecha o device no destroy;
+   - `host/render/gfx_render.c` e `gpu_raster3d.c`: `wrap()` usa `SDL_PROP_TEXTURE_CREATE_OPENGLES2_TEXTURE_NUMBER`
+     com `khdays_gles_texture_name(texture)` em vez de `..._GPU_TEXTURE_POINTER`;
+   - `port/CMakeLists.txt`: opcao `KHDAYS_GPU_GLES` (liga SDL_OPENGLES, adiciona gles_gpu.c e o define).
+4. Build: `cmake -S port -B build/port/obj-r36s -DKHDAYS_GPU_GLES=ON` no build tree do R36S (SDL3
+   reconfigurado: "Render drivers: gpu ogl_es2 vulkan", "Video drivers: dummy kmsdrm(dynamic) offscreen
+   wayland(dynamic)"). Um erro no caminho: `SDL_GL_CONTEXT_EGL` nao existe no SDL3 (removido); tipos de
+   SDL_WaitForGPUIdle/SDL_CancelGPUCommandBuffer sao bool; SDL_BindGPUComputeStorageBuffers recebe
+   SDL_GPUBuffer *const*, nao SDL_GPUBufferBinding.
+
+Nao testado no aparelho ainda — proximo passo: rodar Ports > khdays e ler `E:\ports\khdays-run.log`
+(esperado: "gles: Mali-G31, OpenGL ES 3.2 ...", "host: the 2D is the port's own renderer's", linhas de
+fps; problemas provaveis: shader grande (compose2d inteiro, 1,5 MB de GLSL) recusado/lento no compilador
+Mali -> habilitar as partes (compose2d_wide/plain/split ja estao na tabela; `make_compose_parts` hoje so
+no __ANDROID__); pipeline grafico ausente; estado GL do renderer do SDL sujo).
