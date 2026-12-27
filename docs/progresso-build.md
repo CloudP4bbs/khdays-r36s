@@ -400,9 +400,12 @@ Analise do Gemini (colada pelo usuario) e aceita como direcao:
   de extensoes, desenha 200 quadros de um triangulo com shader #version 300 es medindo fps,
   apresenta 1 quadro na tela (drmModeAddFB + drmModeSetCrtc) e fica 5 s com a imagem; restaura o
   CRTC anterior e drmDropMaster.
-- Compilado (clang64 cross + sysroot) e copiado para o cartao: `E:\khdays\gles-probe` (22 KB) e
-  `E:\ports\gles-probe.sh` (log em `/roms/ports/gles-probe.log`; tambem em `scripts/gles-probe.sh`
-  deste repo). Para compilar o probe no sysroot faltaram: `KHR/khrplatform.h` (baixado do Khronos
+- O Gemini tambem escreveu um probe proprio (`probe/gles_probe.c`, dlopen de libdrm/libgbm/libEGL/
+  libGLESv2 - roda em qualquer CFW; pede GLES 3.2->3.1->3.0->2.0, imprime capacidades e testa um
+  compute shader GLSL ES 3.10, e pisca 3 cores por flip). Compilado: so precisa de libm/libc.
+- Os DOIS estao no cartao: `E:\khdays\gles-probe-gemini` (dlopen) e `E:\khdays\gles-probe-mine`
+  (linkado direto, desenha 200 quadros e mede fps); `E:\ports\gles-probe.sh` roda um e depois o
+  outro e junta tudo em `/roms/ports/gles-probe.log` (script tambem em `scripts/gles-probe.sh`). Para compilar o probe no sysroot faltaram: `KHR/khrplatform.h` (baixado do Khronos
   para `<sysroot>/usr/include/KHR/`) e `libGLESv2.so.2` (extraidos `libgles2`, `libegl1`,
   `libgbm1` dos debs trixie arm64).
 - Rodar: menu Ports > gles-probe. Espera-se: log com vendor/renderer/versao GLES e fps (o de
