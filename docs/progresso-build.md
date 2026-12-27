@@ -615,3 +615,27 @@ O aparelho tem sudo sem senha.
 
 Estado no cartao: /roms/khdays/khdays-native = 53.613.920 B, md5 d7202a35...; settings.ini com
 internal_resolution = 1 e lower_resolution = 1; ES religado. Fork commit 5984f36.
+
+## 18. O compose 2D estava preto: glBindImageTexture exige textura imutavel na Mali; cache de programas (27/12/2026, 14:17-14:45)
+
+- **Bug**: KHDAYS_GFX=check dizia "engine A differs in 49152 pixels" (a tela toda) e os PNGs de
+  khdays_gfx_render_read saiam pretos. Diagnostico com KHDAYS_GLES_DEBUG=1: glGetError dava 0x502
+  (GL_INVALID_OPERATION) em glBindImageTexture. Selftest (KHDAYS_GLES_SELFTEST=1): textura criada com
+  glTexImage2D -> bindImage erro 0x502; com **glTexStorage2D** -> erros 0x0 (MAX_IMAGE_UNITS=8).
+  A Mali GLES so aceita imagem em textura de formato imutavel.
+- **Correcao**: SDL_CreateGPUTexture usa glTexStorage2D/glTexStorage3D. Como o renderer GLES2 do SDL
+  chamava glTexImage2D na textura que envolve (o que daria erro em textura imutavel), patch novo
+  `port/third_party/sdl/gles-external-texture.patch` (pula o glTexImage2D quando a textura e externa:
+  `!data->texture_external`) aplicado pelo apply-patches.cmake (hash incluido no KHDAYS_SDL_PATCH_HASH).
+  Resultado: **"host: the port's 2D against the 2D engines: 0 pixels differed in 300 frames"** e os PNGs
+  das telas compostas pelo GPU saem certos (vistos com visao: titulo + tela de baixo com Roxas/Xion/
+  STORY MODE; o "placar verde" e arte do jogo, igual ao BMP de referencia do DS).
+- **Cache de programas** (GL_OES_get_program_binary; formato 0x8f61 GL_PROGRAM_BINARY_ARM): cada
+  pipeline salva o binario em `saves/gles-cache/<tamanho-spirv>-<fnv>.bin` (6-66 KB) com hash do
+  GL_VERSION no cabecalho; ao abrir, glProgramBinary carrega em ms. 21 programas carregados do cache,
+  **0 compilacoes**; o boot caiu de ~60 s para ~0,2 s ate o f0 (o antigo atraso de 60 s era tambem o
+  check de updates esperando rede; agora falha em 0,18 s).
+- Com o cache, 27 pictures/s estaveis ("longest wait 57-60 ms"); a unica travada grande (504 ms em f568)
+  e o carregamento do stream de musica do titulo (music: Title_BGM_PCM8 prepared after 498.8 ms), nao GPU.
+- Binario no cartao: md5 445cc17e... (53 MB). Fork commit 4cbac91. settings.ini: screens = one,
+  internal_resolution = 1, lower_resolution = 1.
