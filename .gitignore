@@ -1,0 +1,9 @@
+build/
+b-arm64/
+b-host/
+SDL3-*/
+vulkan-inc/
+gccroot/
+probe-host
+probe-arm64
+*.log
