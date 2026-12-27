@@ -1,142 +1,132 @@
-# Instruções para o Gemini — build do khdays-port para Linux aarch64 (R36S)
+# Instruções para o Gemini — khdays no R36S (Linux aarch64): EXIBIR IMAGEM
 
-Última atualização: 27/12/2026, por Hermes. Pasta do projeto: `C:\Users\Admin\khdays-358-android`
-(fork `sonofskywalker3/khdays-358-android`, branch local `r36s-linux`, com 1 commit local `945cd53`).
-Leia também `docs/investigacao.md` e `docs/plano-port.md` (no repo `C:\Users\Admin\khdays-r36s`) e
-`docs/progresso-build.md` lá (estado detalhado das tentativas).
+Atualizado em 27/12/2026 (v2), depois do primeiro boot completo no aparelho. Quem escreveu: Hermes.
+Leia antes de agir: `docs/progresso-build.md` (secoes 1-6, no repo `C:\Users\Admin\khdays-r36s`)
+e `docs/investigacao.md`. **Regra do usuario: documente TUDO em `.md`** — cada passo novo entra em
+`docs/progresso-build.md` (secao nova) e este arquivo e atualizado quando o estado/plano mudar.
+Commit + push para os dois remotos (ver "Git" no fim).
 
-## Objetivo
+## Onde estamos
 
-Fazer o port do Kingdom Hearts 358/2 Days compilar e rodar no R36S (Mali-G31, aarch64, 1 GB RAM),
-no cartão com **Arch R 3.3.x (Wayland/sway)**. O cartão atual do usuário é dArkOSen (KMSDRM): já foi
-medido que o blob Vulkan da Mali do dArkOSen é **1.0.108 sem VK_KHR_swapchain**, então o renderer
-SDL3 GPU do port **não roda** nele — o build é para o cartão Arch R (ainda a providenciar). Não é
-preciso ter o cartão para compilar.
+**Ja funciona** (tudo validado no aparelho, cartao dArkOSen, via menu Ports):
+- Fork `sonofskywalker3/khdays-358-android` em `C:\Users\Admin\khdays-358-android`, branch
+  `r36s-linux` (commits 945cd53, 9fa1b08, f0d7832): lock do CMake destravado, toolchain
+  `port/tools/tc-aarch64-linux.cmake`, pkg-config mingw64 (`PKG_CONFIG_ARGN=--dont-define-prefix`),
+  `wayland-scanner.exe` do host em `C:\Users\Admin\tools\wayland-scanner\`,
+  `_GNU_SOURCE` para Linux, `gltf.cpp` sem `pair` com tipo incompleto, testes character-shadow
+  guardados por `if(WIN32)`.
+- `build/port/gen-arm64` (prepare.py, 24.411 fontes) e `build/port/obj-r36s/khdays-native`:
+  ELF64 aarch64 PIE, 42.103.600 bytes; NEEDED = libm, libstdc++, libgcc_s, libc (SDL3 estatico,
+  wayland/ALSA/Vulkan via dlopen). Build completo em 7m02s com
+  `C:\Users\Admin\tools\cmake-3.31.6-windows-x86_64\bin\cmake.exe` + `C:\Users\Admin\tools\ninja-win\ninja.exe`.
+- Sysroot em `C:\Users\Admin\r36s-sysroot\rootfs` (Debian 13 trixie arm64 + debs dev; symlinks
+  materializados; `lib` e juncao para `usr/lib`).
+- Dados: ROM Europe extraida (`data/extracted/1ecf5e7a41a2ae48`, 310 MB, 3020 arquivos com
+  `decompressed/`) copiada para o cartao em `/roms/khdays/` junto com o binario e
+  `/roms/ports/khdays.sh` (entrada do menu Ports; `/roms` = particao EASYROMS, visivel como `E:` no PC).
+- **O jogo roda no R36S**: com `SDL_VIDEODRIVER=offscreen VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json`
+  (Vulkan llvmpipe, CPU) ele inicializa GPU, compila shaders, toca a musica do menu, le o
+  gamepad ("GO-Super Gamepad") e desenha quadros corretos — `frame_00180.bmp` (256x384) e a tela
+  Disney Interactive Studios / Square Enix (copias em `docs/frames-darkosen/`). ~60 fps na
+  abertura a 2x interno, 409 MB de 895 MB de RAM. `screens = one` ja e o padrao (one-screen).
 
-## Estado atual (onde parou)
+**O que falta: a imagem na tela.** No dArkOSen o plano de video atual nao tem como apresentar:
+- O renderer do port e **SDL3 GPU, so Vulkan** (`port/host/render/gpu_present.c`).
+- `SDL_vulkan.c` do SDL3 3.4.12 nao tem suporte a superficie no KMSDRM (so win32/x11/wayland/
+  android/macOS) — nao existe VK_KHR_display/acquire_drm nele.
+- O blob Mali do dArkOSen e **Vulkan 1.0.108 sem VK_KHR_swapchain** (medido em
+  `docs/vulkan-info-darkosen.log`), `present support = false`.
+- O SDL3 do build saiu sem KMSDRM: `CMakeCache.txt` tem `SDL_KMSDRM=ON` e `libdrm` achado
+  (`PC_LIBDRM_FOUND=1`) e `gbm.pc` existe no sysroot, mas `CheckKMSDRM` exige `HAVE_OPENGL_EGL`
+  e nos passamos `-DSDL_OPENGL=OFF -DSDL_OPENGLES=OFF`. Ligar KMSDRM (com `SDL_OPENGL=ON` ou
+  `SDL_OPENGLES=ON` + rebuild do SDL3) daria janela KMSDRM, mas o SDL3 GPU continua sem como
+  criar superficie Vulkan nela.
+- A EmulationStation (dArkOSen) usa KMSDRM e segura o DRM master; o SDL3 sozinho por SSH deu
+  "kmsdrm not available".
 
-1. `port/tools/prepare.py` já rodou com sucesso:
-   `python port/tools/prepare.py --out build/port/gen-arm64 --no-routes` →
-   `build/port/gen-arm64` (26 arquivos, 1,3 GB, 24.411 fontes geradas, `sources.cmake` presente).
-   **Não rode de novo sem motivo** — leva ~15 min e exige MSVC (VCTools 2022 + Windows SDK já
-   instalados neste PC). Se precisar, exporte antes:
-   `USERPROFILE='C:\Users\Admin' HOMEDRIVE=C: HOMEPATH='\Users\Admin' USERNAME=Admin`
-   (o shell deste host não herda essas variáveis).
-2. Sysroot arm64 pronto em `C:\Users\Admin\r36s-sysroot\rootfs` (Debian 13 trixie arm64 da imagem
-   docker + 37 .deb dev: libc6-dev, libstdc++-14-dev, libgcc-14-dev, libdrm-dev, libwayland-dev,
-   wayland-protocols, libxkbcommon-dev, libasound2-dev, libvulkan-dev, libegl/libgles-dev,
-   libgbm-dev, X11, freetype/harfbuzz/fribidi...). Os symlinks internos foram **materializados**
-   (arquivo → cópia, diretório → junção): o `ld.lld` não abre symlink dentro do sysroot e o
-   `libc.so` aponta para `/lib/...`.
-3. `port/CMakeLists.txt` já destravado para Linux aarch64 (var `KHDAYS_LINUX_AARCH64`, o antigo
-   `FATAL_ERROR "The native build is for x64 Windows ... or arm64 Android"` virou um lock que
-   aceita `UNIX AND NOT ANDROID AND aarch64`).
-4. `port/tools/tc-aarch64-linux.cmake` é o toolchain de cross (não mexa nos caminhos):
-   clang/ld.lld do MSYS2 `clang64`, `--gcc-install-dir=<sysroot>/usr/lib/gcc/aarch64-linux-gnu/14`,
-   `-rtlib=libgcc -unwindlib=libgcc -stdlib=libstdc++`.
-5. `build/port/obj-r36s` tem o cache do CMake já com SDL3 3.4.12 baixado (`_deps/sdl3-src`), mas o
-   `configure` **para no SDL3** com `SDL could not find X11 or Wayland development libraries`.
-   Causa: o `pkg-config`/`pkgconf` do MSYS2 (`C:\msys64\usr\bin\pkgconf.exe`) **ignora as variáveis
-   `PKG_CONFIG_LIBDIR` / `PKG_CONFIG_PATH` / `PKG_CONFIG_SYSROOT_DIR`** (comprovado: `--list-all` só
-   mostra pacotes do MSYS2; só `--with-path=C:/...` funciona, e mesmo assim não prefixa o sysroot).
-   Sem pkg-config o SDL3 não detecta libdrm (KMSDRM), ALSA, X11 nem Wayland.
+## Caminhos possiveis (em ordem de valor)
 
-## Ferramentas (use estes caminhos; não use os do MSYS2 para cmake/ninja)
+### A. Cartao Arch R 3.3.x (caminho planejado no docs/plano-port.md)
 
-- CMake 3.31.6 nativo: `C:\Users\Admin\tools\cmake-3.31.6-windows-x86_64\bin\cmake.exe`
-  (o `cmake` do MSYS2 morre com 0xC0000135 neste host).
-- Ninja nativo 1.12.1: `C:\Users\Admin\tools\ninja-win\ninja.exe`
-  (o `/c/msys64/usr/bin/ninja.exe` é binário MSYS e roda tudo por `/bin/sh`, que come as barras
-  invertidas dos caminhos do Windows).
-- Clang 23 + lld + llvm-ar: `C:\msys64\clang64\bin\`.
-- pkgconf: `C:\msys64\usr\bin\pkgconf.exe` (limitação acima).
-- pkg-config do sysroot: os `.pc` estão em `<sysroot>/usr/lib/aarch64-linux-gnu/pkgconfig`
-  (48 arquivos: libdrm, alsa, wayland-client, wayland-egl, xkbcommon, dbus-1, egl, glesv2,
-  freetype2, fribidi, harfbuzz, x11, xext, xrandr, xcursor, xi, xfixes, xss, xtst, vulkan, gbm...).
+Arch R = Wayland (sway) + libmali Vulkan 1.3 com WSI (o resto do plano assume isso; ainda NAO
+medido no aparelho). Se o usuario tiver um 2o microSD:
+1. Baixar a imagem do Arch R (ArcherOS) 3.3.x para R36S e gravar no cartao reserva (no PC
+   Windows: rufus/balenaEtcher ou `dd` no MSYS; ou copiar os arquivos para o cartao se a
+   imagem for so de roms).
+2. Primeiro rodar o diagnostico oficial do projeto: copiar `C:\Users\Admin\khdays-r36s\scripts\vulkan-r36s.sh`
+   para `/roms/ports/` do cartao Arch R e rodar no menu Ports; ler `vulkan-info.log`:
+   o esperado e `Mali-G31 apiVersion 1.3.x`, `VK_KHR_swapchain=SIM`, WSI de Wayland.
+   (No cartao dArkOSen esse script ja rodou: ver docs/vulkan-info-darkosen.log.)
+3. Copiar `/roms/khdays/` (binario + `data/extracted/1ecf5e7a41a2ae48`) e `/roms/ports/khdays.sh`
+   para o cartao Arch R. O `khdays.sh` ja roda `./khdays-native` normal quando `WAYLAND_DISPLAY`
+   existe (sob sway, sessao Wayland).
+   Atencao ao glibc: o binario foi linkado contra glibc 2.41 (trixie); o Arch R precisa de glibc
+   >= 2.41. Se o Arch R for mais antigo, refazer o build com um sysroot Arch (ou Debian bookworm)
+   — o processo e o mesmo (`tc-aarch64-linux.cmake`, `-DKHDAYS_SYSROOT=<rootfs>`).
+4. Rodar sob sway e medir: `saves/logs/session-*.log` (`log = on` no settings) mostra frames e
+   tempos; `KHDAYS_PROFILE=1` e `KHDAYS_GPU_TIME` existem (docs/RENDERING.md). Ajustar
+   `[video] internal_resolution` (1..N), `antialiasing`, `hud_size`, `aspect = 4:3` (tela 640x480).
 
-## Sua tarefa, em ordem
+### B. Exibir imagem no cartao dArkOSen (sem Wayland) — via CPU/KMSDRM
 
-### 1. Destravar o configure do SDL3 (bloqueio atual)
+Se nao houver cartao Arch R, o caminho e apresentar o quadro por CPU no DRM/KMS (como a
+EmulationStation faz), aproveitando que o llvmpipe rende a ~60 fps na abertura:
+1. Reconfigurar o SDL3 com KMSDRM: `-DSDL_OPENGL=ON -DSDL_OPENGLES=ON` (precisa EGL/GLES do
+   sysroot, ja instalados: `libegl-dev`, `libgles-dev`, `egl.pc`, `glesv2.pc`) e
+   `-DSDL_KMSDRM=ON`; conferir no `SDL_build_config.h` que `SDL_VIDEO_DRIVER_KMSDRM` saiu
+   definido. (O SDL3 ainda vai usar llvmpipe para o GPU; o KMSDRM e so o video.)
+2. Adicionar no port um caminho de apresentacao por CPU, so quando o device Vulkan nao tiver
+   swapchain/WSI (ou por env, ex. `KHDAYS_PRESENT=cpu`): o renderer ja sabe ler o quadro de volta
+   (e o que o `KHDAYS_SHOTS_HD` usa — `port/host/render/gpu_present.c`, ver `docs/RENDERING.md`,
+   secao de SHOTS_HD); pegar os pixels RGBA do buffer apresentado e joga-los num dumb buffer DRM
+   (`libdrm`: `drmModeAddFB2` + `drmModePageFlip`, com `drmSetMaster`, como ES/fbdev fazem) ou no
+   framebuffer fbdev; o resto (timing, 30/60 Hz) fica igual. Alternativa dentro do proprio SDL3:
+   janela KMSDRM + `SDL_UpdateWindowSurface` com surface software, se o SDL3 3.4.12 suportar em
+   kmsdrm (conferir `SDL_kmsdrmvideo.c`).
+3. Cuidado com o DRM master: rodando pelo menu Ports a ES sai e libera o DRM; por SSH com a ES
+   viva, o KMSDRM falha ("kmsdrm not available") — pedir para rodar pelo menu Ports.
+4. Meta de aceite no dArkOSen: imagem na tela (640x480, aspect 4:3, `screens = one`) com fps
+   medido (esperado: jogavel em cenas leves, provavelmente lento em batalha — o llvmpipe e CPU
+   Cortex-A35 @1.3 GHz).
+5. No fim, dizer claramente no docs se isso ficou jogavel ou nao.
 
-Escolha UM caminho e registre no fim o que fez:
+### C. Coisas que nao valem gastar tempo
 
-- **A (recomendado): wrapper de pkg-config.** Compile um pequeno EXE com o clang64
-  (`clang.exe x.c -o pkg-config-sysroot.exe`, alvo x86_64-w64-windows-gnu) que:
-  chama `pkgconf.exe --with-path=<sysroot>/usr/lib/aarch64-linux-gnu/pkgconfig
-  --with-path=<sysroot>/usr/lib/pkgconfig --with-path=<sysroot>/usr/share/pkgconfig <args>` e
-  reescreve a saída prefixando com `<sysroot>` qualquer `-I/...`, `-L/...`, `-isystem /...` e
-  `-l...` que não seja caminho absoluto do host; para `--variable=...` devolva o caminho com o
-  prefixo do sysroot. Aponte `-DPKG_CONFIG_EXECUTABLE=<exe>` no configure (ou ponha no
-  toolchain como `PKG_CONFIG_EXECUTABLE`).
-  (Alternativa equivalente: `PKG_CONFIG_ARGN` com os `--with-path` + `CMAKE_PREFIX_PATH` com o
-  sysroot, se o SDL3/FetchContent aceitar — mas o prefixo do sysroot continua sendo necessário.)
-- **B: `-DCMAKE_DISABLE_FIND_PACKAGE_PkgConfig=ON`** e deixar o SDL3 cair em `find_path`/
-  `find_library`. Para isso adicione ao toolchain `set(CMAKE_LIBRARY_ARCHITECTURE aarch64-linux-gnu)`
-  e confira se o SDL3 realmente acha tudo (o SDL3 exige **X11 ou Wayland** ligado no Linux — não dá
-  para compilar só com KMSDRM/offscreen).
+- Tentar Vulkan na Mali do dArkOSen: o blob e 1.0.108 sem swapchain (medido).
+- Rodar o SDL3 como esta com `SDL_VIDEODRIVER=kmsdrm`: o driver nem esta no build e o SDL3 nao
+  cria superficie Vulkan no KMSDRM.
+- Mexer no `prepare.py` de novo sem motivo (15 min, MSVC, resultado ja em `build/port/gen-arm64`).
 
-### 2. Wayland (alvo real: Arch R usa sway)
+## Ferramentas e caminhos (nao troque os caminhos)
 
-`SDL_WAYLAND=ON` exige `wayland-scanner` **rodando no host** (Windows). O MSYS2 não tem o pacote
-(`mingw-w64-x86_64-wayland` não existe; `pacman -Ss wayland` veio vazio). Opções:
-- compilar `wayland-scanner` do fonte do wayland 1.23 para Windows x86_64 com o clang64 (precisa de
-  expat para Windows — `pacman -S mingw-w64-clang-x86_64-expat`), e passar
-  `-DWAYLAND_SCANNER=<caminho do exe>` + os caminhos dos XMLs de `wayland-protocols` do sysroot
-  (`<sysroot>/usr/share/wayland-protocols`); ou
-- primeiro fazer o configure/boot com X11 (só para validar o build; o Arch R usa Wayland).
+- CMake: `C:\Users\Admin\tools\cmake-3.31.6-windows-x86_64\bin\cmake.exe`
+- Ninja: `C:\Users\Admin\tools\ninja-win\ninja.exe` (o ninja do MSYS2 roda por /bin/sh e quebra caminhos do Windows)
+- Clang/lld: `C:\msys64\clang64\bin\`
+- pkg-config: `C:\msys64\mingw64\bin\pkg-config.exe` (o de `/usr/bin` ignora PKG_CONFIG_*)
+- wayland-scanner (host): `C:\Users\Admin\tools\wayland-scanner\wayland-scanner.exe`
+- sysroot: `C:\Users\Admin\r36s-sysroot\rootfs`
+- R36S (dArkOSen): `ssh ark@10.44.44.1` (senha `ark`; chave do laptop cadastrada) com
+  **USB Network Mode universal** ligado no aparelho (10.44.44.1; o PC pega 10.44.44.66 por DHCP).
+  `/roms` = cartao. Rodar o port por SSH com a ES viva so funciona com offscreen+llvmpipe.
+- Shell neste host: exporte sempre antes:
+  `export USERPROFILE='C:\Users\Admin' HOMEDRIVE=C: HOMEPATH='\Users\Admin' USERNAME=Admin`
+  (cmake/ninja nativos, python e git precisam).
 
-### 3. Configure (comando base, ajuste com a solução do item 1/2)
+## Git (repo `C:\Users\Admin\khdays-r36s`)
 
 ```
-export USERPROFILE='C:\Users\Admin' HOMEDRIVE=C: HOMEPATH='\Users\Admin' USERNAME=Admin
-CM=C:/Users/Admin/tools/cmake-3.31.6-windows-x86_64/bin/cmake.exe
-"$CM" -G Ninja -B build/port/obj-r36s -S port \
-  -DCMAKE_TOOLCHAIN_FILE=C:/Users/Admin/khdays-358-android/port/tools/tc-aarch64-linux.cmake \
-  -DKHDAYS_GEN=C:/Users/Admin/khdays-358-android/build/port/gen-arm64 \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_MAKE_PROGRAM=C:/Users/Admin/tools/ninja-win/ninja.exe \
-  -DSDL_X11=OFF -DSDL_WAYLAND=ON -DSDL_KMSDRM=ON -DSDL_VULKAN=ON -DSDL_ALSA=ON \
-  -DSDL_PULSEAUDIO=OFF -DSDL_PIPEWIRE=OFF -DSDL_JACK=OFF -DSDL_LIBUDEV=OFF -DSDL_DBUS=OFF \
-  -DSDL_OPENGL=OFF -DSDL_OPENGLES=OFF
+export USERPROFILE='C:\Users\Admin' HOMEDRIVE=C: HOMEPATH='\Users\Admin' USERNAME=Admin GIT_TERMINAL_PROMPT=0
+git add -A && git commit -m "docs: ..." && git push origin main
 ```
-(Não use `CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY`: o teste `-Wl,--version-script` do SDL3
-precisa linkar de verdade.)
-Critério de sucesso: `Generating done` + `build.ninja` em `build/port/obj-r36s`.
+`origin` empurra para GitHub (CloudP4bbs/khdays-r36s) e Gitea local
+(http://100.115.3.49:3000/paulor/khdays-r36s). O git do MSYS2 le `/c/msys64/home/Admin/.gitconfig`
+e `/c/msys64/home/Admin/.git-credentials` (nao `C:\Users\Admin\...`): se pedir usuario, copie
+`C:\Users\Admin\.git-credentials` para `C:\msys64\home\Admin\.git-credentials` e confira que a linha
+do Gitea tem host `100.115.3.49:3000` (sem `%3a`).
+No fork (`khdays-358-android`, branch `r36s-linux`) os commits sao locais (o fork e de terceiro).
 
-### 4. Compilar
+## Registro obrigatorio (pedido do usuario)
 
-`"$CM" --build build/port/obj-r36s -j 4` — são ~24k fontes geradas; conte horas e rode em
-background com log (não em foreground). Espere erros de compilação do código POSIX (o fork nunca
-compilou para Linux aarch64): anote cada erro, corrija no mínimo (guarde o `git diff`), e rode de
-novo. O alvo é `khdays-native` (executável Linux aarch64; no Android vira `libmain.so`).
-
-### 5. Teste no R36S (quando houver cartão Arch R)
-
-- O device hoje responde em `ssh ark@10.44.44.1` (senha `ark`; chave do laptop já cadastrada) com
-  USB Network Mode universal ligado; os dados do jogo ficam em `/roms` (cartão). O port precisa da
-  ROM do DS do usuário (pastas `data/`, etc. — ver README do khdays-port).
-- No Arch R: copiar o binário para a pasta do port em `/roms/ports/` e rodar sob sway; primeiro o
-  `probe/probe.c` (SDL3 GPU) se quiser validar device Vulkan; no dArkOSen já se sabe que não roda.
-- Config de vídeo recomendada: `screens=one`, `internal_resolution=1` (ou 2), `antialiasing=off`,
-  `picture_pace=ds` (30 fps), `hd_graphics` off.
-
-## Armadilhas já pagas (não repita)
-
-- Caminhos de ferramenta com barra normal em variables do CMake (`C:/...`) e **ninja nativo**.
-- `ld.lld` não abre symlink do sysroot → materializar (já feito) e `lib` é junção para `usr/lib`.
-- `clang` do MSYS2 usa compiler-rt/libc++ por padrão → precisa `-rtlib=libgcc -unwindlib=libgcc
-  -stdlib=libstdc++` (já está no toolchain).
-- `prepare.py` exige as variáveis de ambiente do perfil Windows (comando no item 1).
-- Não rode `prepare.py` de novo "por garantia" (15 min, MSVC pesado).
-- O device é dArkOSen (Mali Vulkan 1.0 sem swapchain): qualquer teste de Vulkan ali não valida o
-  renderer — sirva-se do cartão Arch R.
-
-## Registro do trabalho
-
-- Commits no fork: `945cd53` (lock + toolchain) na branch `r36s-linux` (só local, o fork é de
-  terceiro — não abra PR sem o usuário pedir).
-- Projeto/relatório: repo `C:\Users\Admin\khdays-r36s` (remotes `origin` = GitHub
-  CloudP4bbs/khdays-r36s, `local` = Gitea `http://100.115.3.49:3000/paulor/khdays-r36s`).
-  Para commitar lá, precisa das variáveis de ambiente do perfil (acima) para o git achar
-  `~/.git-credentials`. `git push origin main` empurra para os dois.
-- Anote cada decisão nova em `docs/progresso-build.md` no repo khdays-r36s.
+Cada avanco: secao nova em `docs/progresso-build.md` com o que foi tentado, comandos, resultado
+medido (numeros, nao adjetivos), o que falhou e o proximo passo. Anexe artefatos uteis em
+`docs/` (logs, frames PNG). Atualize este `INSTRUCOES-GEMINI.md` quando o plano mudar.

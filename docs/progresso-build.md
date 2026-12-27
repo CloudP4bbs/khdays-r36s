@@ -153,3 +153,24 @@ Pelo menu Ports (script `khdays.sh`, video `offscreen` + Vulkan llvmpipe) o port
   pelo pkg-config mingw64) - mas ligar KMSDRM nao resolveria a apresentacao Vulkan.
 - Proximo passo: cartao **Arch R 3.3.x** (Wayland/sway; libmali com Vulkan 1.3 + WSI). O mesmo
   `/roms/khdays` + `khdays.sh` rodam direto no caminho Wayland do script.
+
+## 7. Sem imagem na tela ainda — plano (27/12/2026, tarde)
+
+O usuario rodou pelo menu Ports: musica do menu toca, botoes "nao fazem nada", sem imagem.
+Esperado: o `khdays.sh` roda em `offscreen` (sem janela) porque o dArkOSen nao tem como apresentar
+(ele nao tem Wayland e o renderer e SDL3 GPU vulkan-only). Pontos que fecham o diagnostico:
+
+- `SDL_vulkan.c` do SDL3 3.4.12 nao tem apresentacao Vulkan em KMSDRM;
+- blob Mali do dArkOSen = Vulkan 1.0.108 sem swapchain;
+- SDL3 do build sem KMSDRM (`SDL_OPENGL/OFF` fez o check exigir `HAVE_OPENGL_EGL` falhar), mas
+  ligar KMSDRM nao resolveria a apresentacao Vulkan;
+- `screens = one` ja e padrao; ajuste recomendado na tela 4:3: `[video] aspect = 4:3`
+  (settings.ini do cartao atualizado com `log = on`, `screens = one`, `aspect = 4:3`).
+
+Dois caminhos para o Gemini (detalhes em `docs/instrucoes-gemini.md`, v2, tambem copiado para o
+cartao em `/roms/khdays/INSTRUCOES-GEMINI.md` e `/roms/ports/INSTRUCOES-GEMINI.md`):
+A) cartao Arch R 3.3.x (Wayland/sway; medir Vulkan primeiro com scripts/vulkan-r36s.sh) — o
+   `khdays.sh` ja usa o caminho Wayland quando `WAYLAND_DISPLAY` existe;
+B) no dArkOSen: SDL3 com KMSDRM (precisa `-DSDL_OPENGL=ON`/`SDL_OPENGLES=ON`) + caminho de
+   apresentacao por CPU (ler o quadro do SDL3 GPU — o mesmo readback do KHDAYS_SHOTS_HD — e por
+   num dumb buffer DRM/pageflip), usando o Vulkan llvmpipe que deu ~60 fps na abertura.
