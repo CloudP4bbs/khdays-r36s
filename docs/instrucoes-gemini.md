@@ -163,3 +163,13 @@ Antes de continuar, conserte o que a revisao apontou (detalhes na secao 9):
 - Faltam secoes no doc para o resultado das 12:00 e para o fedcaa0; secao 8 desatualizada;
   codigo morto do presenter ainda la; com `redraw()` pulado some o menu de ajustes/overlay do port.
 - Proximo teste: Ports > khdays com o binario 14:03; ler `khdays-run.log` (sobrevive? fps? 3D?).
+
+## Revisao 3 (Hermes, 27/12) — leia a secao 11 do docs/progresso-build.md
+
+O fedcaa0 NAO resolveu o OOM: o binario 14:03 rodado no aparelho morreu igual (rc=137) em ~10 s;
+fps 17.5/14.8 (igual a antes), memoria disponivel 465 MB -> 4 MB em ~2,4 s de jogo
+(session-20261227-120642.log). Pular o redraw nao mudou nada -> o vazamento (~2-3 MB/quadro) esta
+no que sobrou: a referencia 2D por quadro (draw_reference_2d/gpu2d forcada pelo reference_draws do
+modo drm), o blit DRM, ou algo no capture/ui_frame. Bisseccao sugerida na secao 11 (rodar sem
+KHDAYS_GFX=reference; com reference sem drm; sem o blit; logar RSS/maps a cada 5 s; KHDAYS_PROFILE).
+

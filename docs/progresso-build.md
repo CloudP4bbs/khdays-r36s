@@ -297,3 +297,35 @@ proprio port desligado). A linha no `khdays.sh` esta correta; nao precisa remove
 **Proximo teste:** rodar Ports > khdays com o binario 14:03; ler `khdays-run.log` (esperar
 `first DS frame presented (256x192 upper -> 640x480)`, linhas `N fps`, e ver se sobrevive — sem
 OOM) e conferir na tela se tem 3D ou so 2D.
+
+## 11. fedcaa0 NAO resolveu o OOM (execucao das 12:06 no aparelho; Hermes, 27/12 ~14:15)
+
+Binario 14:03 (fedcaa0, md5 df0410de...) rodado pelo menu Ports: morreu igual.
+- `khdays-run.log` 12:06:42: `first DS frame presented (256x192 upper -> 640x480)`,
+  `17.5 fps (88 quadros em 5,03 s)`, `14.8 fps (74 em 5,01 s)`, depois `Killed`, `rc=137`.
+- Sessao (session-20261227-120642.log): memoria disponivel 465 MB no boot -> 280 (f13) -> 194 (f61)
+  -> 140 (f82) -> **4 MB (f141, ~2,4 s de jogo)** -> fica em 4-9 MB, ate o OOM. `stall` de 50 ms
+  todo frame. (GlobalMemoryStatusEx do shim POSIX = sysconf(_SC_AVPHYS_PAGES): e pressao real, nao
+  cache.)
+- Ou seja: pular o `redraw()` (llvmpipe) nao mudou o fps (17.5/14.8 antes e agora) nem o
+  vazamento. O custo e o vazamento devem estar no caminho que sobrou: a referencia 2D software
+  (`draw_reference_2d`/gpu2d por quadro, forcada pelo `reference_draws` quando drm liga) + o blit
+  DRM. O OOM ja existia no run anterior (12:00) com o redraw ainda rodando, entao a causa nao e o
+  llvmpipe.
+
+### Como bissecar (para o Gemini)
+
+1. Rodar sem `KHDAYS_GFX=reference` (port2d_mode=1) em modo `KHDAYS_PRESENT=drm`: se ainda OOM, o
+   reference nao e o culpado; se nao, e o reference.
+2. Rodar `KHDAYS_GFX=reference` SEM `KHDAYS_PRESENT=drm` (offscreen, sem blit DRM): isola drm x
+   reference.
+3. Em `KHDAYS_PRESENT=drm`, desligar `khdays_drm_present_screens` (ou o blit) por um teste: separa
+   presenter x referencia.
+4. Instrumentar toda 5 s um resumo de memoria: `khdays_log_memory()` / `/proc/self/smaps_rollup`
+   (Rss/Anonymous/Pss) e `ls /proc/self/maps` contado — pra ver se cresce em anon, em mappings
+   `(unnamed)` (heap/memfd do port) ou no kernel (dumb buffers/dma). `KHDAYS_PROFILE=1` tambem
+   imprime tempos por 300 quadros (docs/RENDERING.md).
+5. Procurar alocacao por quadro no caminho da referencia: `draw_reference_2d` -> `khdays_gpu2d_frame_ex`
+   (gpu2d.c), `capture_2d(p, in)`, `ui_frame(p, in, reference, frame)` (elementos), `p->screens`
+   etc. O crescimento e de ~2-3 MB por quadro — algo do tamanho de uma superficie 640x480 ou um
+   array grande alocado e nao liberado a cada referencia/quadro.
