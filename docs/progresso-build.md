@@ -71,3 +71,47 @@ CM=C:/Users/Admin/tools/cmake-3.31.6-windows-x86_64/bin/cmake.exe
   -DSDL_PULSEAUDIO=OFF -DSDL_PIPEWIRE=OFF -DSDL_JACK=OFF -DSDL_LIBUDEV=OFF -DSDL_DBUS=OFF \
   -DSDL_OPENGL=OFF -DSDL_OPENGLES=OFF
 ```
+
+## 4. Build concluido com sucesso (27/12/2026)
+
+`khdays-native` compilou e linkou inteiro em **7m02s** (`24.827` passos do ninja, exit 0):
+
+- **Arquivo gerado**: `build/port/obj-r36s/khdays-native` (`42.103.600` bytes / ~40,2 MB).
+- **Formato**: `ELF64`, little-endian, `DYN` (PIE), `AArch64`, entry `0x1009c00`.
+- **Dependencias dinamicas (`NEEDED`)**: apenas `libm.so.6`, `libstdc++.so.6`, `libgcc_s.so.1`,
+  `libc.so.6` (SDL3 carrega Wayland, ALSA e Vulkan via `dlopen`).
+- **Backends SDL3 habilitados**:
+  - Video: `dummy offscreen wayland(dynamic)`
+  - Render/GPU: `gpu vulkan`
+  - Audio: `alsa(dynamic) disk dummy`
+  - Joystick: `hidapi linux virtual`
+  - Camera: `dummy v4l2`
+
+### O que destravou o build
+
+1. **pkg-config sem wrapper customizado**: o `pkg-config` nativo do MSYS2 **mingw64**
+   (`C:/msys64/mingw64/bin/pkg-config.exe`) ja respeita `PKG_CONFIG_SYSROOT_DIR` e
+   `PKG_CONFIG_LIBDIR`. Foi preciso apenas `PKG_CONFIG_ARGN="--dont-define-prefix"` em
+   `port/tools/tc-aarch64-linux.cmake` para evitar realocacao do `prefix` para `.../usr/lib` e
+   duplo prefixo em `${pc_sysrootdir}`.
+2. **Runtime libs e `libffi-dev` no sysroot**: os `.so` de runtime estavam com symlinks pendentes
+   e `wayland-client.pc` exige `libffi` (`Requires.private`). Instalados via `Packages.xz` do
+   Debian trixie arm64 (`libffi-dev`, `libffi8`, `libwayland-client0`, `libwayland-cursor0`,
+   `libwayland-egl1`, `libxkbcommon0`, `libdrm2`, `libgbm1`, `libegl1`, `libglvnd0`,
+   `libasound2t64`, `libvulkan1`), com symlinks materializados.
+3. **`wayland-scanner.exe` para o host Windows**: baixado `wayland_1.23.1.orig.tar.gz` do Debian e
+   compilado estaticamente com `clang64` + `expat` do `mingw64` (`-DXML_STATIC`,
+   `-Wl,-Bstatic -lexpat -Wl,-Bdynamic`) em `C:\Users\Admin\tools\wayland-scanner\wayland-scanner.exe`
+   (`297 KB`, reporta `wayland-scanner 1.23.1`).
+4. **C++ `libstdc++` no cross**: adicionado `--gcc-install-dir=${KHDAYS_GCC_DIR}` a
+   `CMAKE_CXX_FLAGS_INIT` em `port/tools/tc-aarch64-linux.cmake` (antes estava apenas nos flags de
+   link).
+5. **Compatibilidade Linux/glibc/GCC 14** (20 insercoes, 9 remocoes no total):
+   - `port/CMakeLists.txt`: `add_compile_definitions(_GNU_SOURCE)` sob `if(KHDAYS_LINUX_AARCH64)`
+     (glibc exige `_GNU_SOURCE` para `gettid()`, `dladdr()`/`Dl_info` e
+     `PTHREAD_RECURSIVE_MUTEX_INITIALIZER_NP`).
+   - `assets/src/gltf.cpp`: `std::vector<std::pair<std::string, Json>>` trocado por vetores
+     paralelos `member_keys`/`member_values` (GCC 14 `libstdc++` exige tipo completo em `std::pair`).
+6. **`FetchContent` com `git`**: passado `-DGIT_EXECUTABLE=C:/msys64/usr/bin/git.exe` com
+   `C:\msys64\usr\bin` no `PATH`.
+
