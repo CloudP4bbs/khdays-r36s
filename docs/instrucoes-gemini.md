@@ -173,3 +173,12 @@ no que sobrou: a referencia 2D por quadro (draw_reference_2d/gpu2d forcada pelo 
 modo drm), o blit DRM, ou algo no capture/ui_frame. Bisseccao sugerida na secao 11 (rodar sem
 KHDAYS_GFX=reference; com reference sem drm; sem o blit; logar RSS/maps a cada 5 s; KHDAYS_PROFILE).
 
+## Rumo novo (Hermes, 27/12) — leia a secao 12 do docs/progresso-build.md
+
+O port tem de ser UNIVERSAL (dArkOSen, ArkOS, AmberELEC, Arch R). Software 3D ~4,5 fps e onescreen
+em CPU ~34 fps no A35 nao resolvem: o render tem de usar a Mali-G31. Arch R = Vulkan 1.3 (roda o
+port como e; validar fps com scripts/vulkan-r36s.sh). Nos demais: **EGL + GLES 3.0/3.2 sobre KMSDRM**
+-> escrever backend GLES3 no lugar do SDL3 GPU (3D, 2D, onescreen). Antes: (1) probe GLES KMSDRM no
+dArkOSen (pronto: probe/gles_kmsdrm_probe.c, E:\khdays\gles-probe + E:\ports\gles-probe.sh;
+rodar pelo menu Ports e ler /roms/ports/gles-probe.log); (2) medir o port Vulkan atual no Arch R.
+

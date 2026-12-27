@@ -375,4 +375,37 @@ Log `E:\ports\khdays-run.log` (12:12:55 no relogio do aparelho, `14:15` no PC):
   **Caminho A: cartao Arch R 3.3.x** (Wayland/sway + Mali Vulkan 1.3 com swapchain) usando este
   mesmo binario `khdays-native` sem `KHDAYS_PRESENT=drm`.
 
+## 12. Decisao de rumo: o port tem de ser universal (27/12/2026, ~14:25)
 
+Analise do Gemini (colada pelo usuario) e aceita como direcao:
+- O 3D em software (`khdays_gpu3d_draw`) sozinho deu ~4,5 fps no Cortex-A35 @1,3 GHz; o onescreen
+  em CPU (`compose_cpu.c`) daria o layout de 1 tela mas ainda em ~34 fps -> nao resolve jogabilidade.
+- Para ser universal em qualquer CFW do R36S (dArkOSen, ArkOS, AmberELEC, Arch R) o render precisa
+  usar a GPU Mali-G31. No Arch R (Wayland/sway) e libmali Vulkan 1.3 com swapchain (a confirmar com
+  scripts/vulkan-r36s.sh) -> o port roda como e. Nos outros (sem Wayland, Vulkan 1.0 quebrado) o
+  denominador comum e **EGL + OpenGL ES 3.0/3.2 sobre KMSDRM**.
+- Consequencia: escrever um backend GLES3 para o lugar do SDL3 GPU (Vulkan-only) no rasterizador 3D,
+  no compositor 2D e no onescreen (reaproveitando `onescreen.c`, `ui/compositions/port_days.txt`).
+  Antes disso: (1) validar desempenho no Arch R com o port Vulkan atual (meta de fps/resolucao);
+  (2) validar no dArkOSen o EGL/GLES3 sobre KMSDRM com um probe pequeno.
+- O caminho do presenter DRM/llvmpipe fica como diagnostico/fallback (com o OOM em aberto).
+
+### Probe EGL/GLES3 KMSDRM — feito e no cartao (Hermes)
+
+- Fonte: `probe/gles_kmsdrm_probe.c` no fork (commit novo no branch r36s-linux).
+  Faz: abre /dev/dri/card0, drmSetMaster, acha conector/crtc/modo, gbm_create_device +
+  gbm_surface 640x480 XRGB8888, EGL (eglGetPlatformDisplayEXT GBM, fallback eglGetDisplay),
+  imprime EGL_VENDOR/VERSION/CLIENT_APIS/EXTENSIONS, escolhe config ES3 (fallback ES2), cria
+  contexto, imprime GL_VENDOR/RENDERER/VERSION/SHADING_LANGUAGE_VERSION, GL major/minor e a lista
+  de extensoes, desenha 200 quadros de um triangulo com shader #version 300 es medindo fps,
+  apresenta 1 quadro na tela (drmModeAddFB + drmModeSetCrtc) e fica 5 s com a imagem; restaura o
+  CRTC anterior e drmDropMaster.
+- Compilado (clang64 cross + sysroot) e copiado para o cartao: `E:\khdays\gles-probe` (22 KB) e
+  `E:\ports\gles-probe.sh` (log em `/roms/ports/gles-probe.log`; tambem em `scripts/gles-probe.sh`
+  deste repo). Para compilar o probe no sysroot faltaram: `KHR/khrplatform.h` (baixado do Khronos
+  para `<sysroot>/usr/include/KHR/`) e `libGLESv2.so.2` (extraidos `libgles2`, `libegl1`,
+  `libgbm1` dos debs trixie arm64).
+- Rodar: menu Ports > gles-probe. Espera-se: log com vendor/renderer/versao GLES e fps (o de
+  tela deve mostrar o triangulo colorido por 5 s).
+- O que o resultado decide: qual GLES a libmali do dArkOSen entrega (GLES 3.2? extensoes?) e se
+  EGL+GBM+KMSDRM funcionam sem a ES (drmsetmaster ok).
