@@ -329,3 +329,31 @@ Binario 14:03 (fedcaa0, md5 df0410de...) rodado pelo menu Ports: morreu igual.
    (gpu2d.c), `capture_2d(p, in)`, `ui_frame(p, in, reference, frame)` (elementos), `p->screens`
    etc. O crescimento e de ~2-3 MB por quadro — algo do tamanho de uma superficie 640x480 ou um
    array grande alocado e nao liberado a cada referencia/quadro.
+
+## 12. Causa raiz do OOM encontrada: `khdays_present_package()` ainda rodava no llvmpipe (27/12/2026)
+
+Inspecionando `window.c:1349` + `gpu_present.c:2003`:
+- Mesmo com `redraw()` retornando cedo no `fedcaa0`, o `window.c` ainda chamava
+  `khdays_present_package(packages[host_slot])` em todo `frame_event`.
+- `khdays_present_package()` chama `present(p, 1)`, que continuava renderizando pela GPU/llvmpipe
+  a cada quadro sem que `SDL_RenderPresent()` jamais fosse chamado para dar flush/liberar os
+  command buffers do Vulkan (~2,3 MB/quadro vazando -> OOM em ~15 s, e CPU tomada -> 14-18 fps).
+
+### Correcoes aplicadas (fork `khdays-358-android`, branch `r36s-linux`)
+1. `port/host/app/window.c`: em `event.type == frame_event`, pular `khdays_present_package()` e
+   `khdays_present_screens()` quando `khdays_drm_present_enabled()` estiver ativo.
+2. `port/runtime/display/display.c`: adicionado `&& !khdays_drm_present_enabled()` em
+   `draw_3d_for_next()` para forcar o 3D em software (`layer3d`) no modo DRM.
+3. `port/host/render/drm_present.c` / `.h`:
+   - removido codigo morto (`khdays_drm_present_frame`, `blit_surface_to_dumb`, traces de
+     `FlushRenderer`/`ReadPixels`);
+   - adicionado log de memoria a cada 5 s (`drm_present: mem rss=... anon=...`, lendo
+     `/proc/self/smaps_rollup`).
+4. Binario recompilado e copiado para `E:\khdays\khdays-native`.
+
+### Proximo teste
+Rodar **Ports -> khdays** no R36S e conferir em `/roms/ports/khdays-run.log`:
+- `drm_present: first DS frame presented (256x192 upper -> 640x480)`
+- `drm_present: N fps` + `drm_present: mem rss=... anon=...` estavel (sem OOM)
+- se o 3D aparece no mundo/tela titulo.
+
