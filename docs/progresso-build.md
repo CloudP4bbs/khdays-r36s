@@ -536,3 +536,35 @@ Nao testado no aparelho ainda — proximo passo: rodar Ports > khdays e ler `E:\
 fps; problemas provaveis: shader grande (compose2d inteiro, 1,5 MB de GLSL) recusado/lento no compilador
 Mali -> habilitar as partes (compose2d_wide/plain/split ja estao na tabela; `make_compose_parts` hoje so
 no __ANDROID__); pipeline grafico ausente; estado GL do renderer do SDL sujo).
+
+## 16. Primeira execucao do backend GLES no aparelho (27/12/2026, 13:14 no relogio do R36S)
+
+Logs: `E:\ports\khdays-run.log` e `saves/logs/session-20261227-131422.log`.
+- **GLES funcionou**: `gles: Mali-G31, OpenGL ES 3.2 v1.r13p0-01rel0...`, `host: the picture goes through the
+  graphics card: opengles on Mali-G31 (driver OpenGL ES)`, janela 640x480, jogo rodou ~4369 quadros
+  (ate scene 11) sem crash e **sem OOM**: 320-346 MB livres o tempo todo (o vazamento do caminho
+  llvmpipe/DRM nao existe aqui). `speed: 30 pictures a second, the game's VBlanks 59-61`.
+- **O que falhou**: o compose2d inteiro e outros 2 shaders nao foram achados na tabela:
+  `shader not in the GLSL table (spirv 500848 B, hash 470c22ea84499a25)` (compose2d_cs),
+  `(6268 B, 5d8c83b90ad37240)` (native3d_pack_image_cs) e `(7764 B, 004e1d80f51921dc)` (native3d_rear_ps).
+  Causa: a tabela foi gerada com o dxc do SDK 1.4.370.0 (mais novo) e o port carrega o SPIR-V commitado,
+  compilado com dxc 1.9.0.5512 — bytes diferentes, hash diferente. Os que bateram (onescreen, layers...)
+  foram feitos com o mesmo compilador. Resultado: "the port's 2D: compose refused, onescreen made, layers
+  made" -> `port2d_ready = 0` -> a 2D caiu no caminho de referencia em CPU (por isso os stalls de 80-170 ms
+  e "the card's 2D composed 0 pictures").
+- Shaders graficos (native3d/pieces) recusados pela Mali: `GL_NV_shader_noperspective_interpolation` nao
+  suportada (noperspective), `location = 4` acima do maximo de 4 draw buffers (o ps de 5 alvos do native3d),
+  e o shim recusa pipelines graficos (esperado; o 3D cai no raster3d.hlsl de compute).
+
+### Correcao (feita, binario 15:21 no cartao, md5 74120655..., 53.212.072 bytes)
+
+- `build_shaders_gles.py` agora LE o SPIR-V dos `port/host/render/generated/*.h` commitados (em vez de rodar
+  dxc de novo), converte cada um com `spirv-cross --es --version 320` e indexa pelo tamanho + FNV-1a desses
+  bytes exatos. Tira tambem o `noperspective`/extensao NV dos shaders graficos (GLSL ES nao tem).
+  41 shaders, hashes conferem com os do port (compose2d_cs = 470c22ea84499a25 ...).
+- `gfx_render.c`: as tres partes do compose2d (`make_compose_parts`, `compose_too_big_here`) e os includes
+  `compose2d_{wide,plain,split}_cs.h` passam a valer tambem com `KHDAYS_GPU_GLES`; o device se chama "Mali-G31",
+  entao `compose_too_big_here()`=1 e o port vai direto para as partes (como no Android/Mali: o shader inteiro
+  leva o compilador da Mali a >3 GB de RAM).
+- Aguardando teste: rodar Ports > khdays e ver o log (esperar `host: the 2D's shader, part ... made` x3,
+  `host: the 2D is the port's own renderer's`, "the card's 2D composed N pictures", fps).
