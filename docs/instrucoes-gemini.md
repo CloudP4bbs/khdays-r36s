@@ -130,3 +130,19 @@ No fork (`khdays-358-android`, branch `r36s-linux`) os commits sao locais (o for
 Cada avanco: secao nova em `docs/progresso-build.md` com o que foi tentado, comandos, resultado
 medido (numeros, nao adjetivos), o que falhou e o proximo passo. Anexe artefatos uteis em
 `docs/` (logs, frames PNG). Atualize este `INSTRUCOES-GEMINI.md` quando o plano mudar.
+
+## Revisao do presenter DRM (Hermes, 27/12/2026) — leia a secao 9 do docs/progresso-build.md
+
+Antes de continuar, conserte o que a revisao apontou (detalhes na secao 9):
+1. **3D fica de fora**: em `KHDAYS_PRESENT=drm` o `draw_3d_for_next` (display.c) deixa
+   `software_3d_off = 1`, entao `layer3d` vai zerado e a tela mostrada (`p->screens`, referencia
+   2D) nao tem o 3D. Para o 3D aparecer, incluir `khdays_drm_present_enabled()` na condicao que
+   liga o 3D software (`khdays_gpu3d_draw`), aceitando o custo no A35, ou confirmar que o foco e
+   validar o 2D e seguir para o Arch R.
+2. `KHDAYS_GFX=reference` nao existe no codigo (so `check` e `savings`): tirar do `khdays.sh`.
+3. Limpar o codigo morto do presenter (`khdays_drm_present_frame`, `blit_surface_to_dumb`,
+   traces `enter frame #N`) e atualizar a secao 8 do doc (esta descreve o caminho antigo).
+4. Opcional: nao pedir 2D/3D a GPU em modo `KHDAYS_PRESENT=drm` (evita gastar llvmpipe a toa) e
+   considerar compor a one-screen em CPU em vez de empilhar as duas telas DS.
+5. Teste pendente no aparelho: Ports > khdays com o binario novo (13:57) e ler o log
+   (`drm_present: first DS frame presented ...` + `drm_present: N fps`).
