@@ -7,3 +7,4 @@ gccroot/
 probe-host
 probe-arm64
 *.log
+!docs/vulkan-info-*.log
