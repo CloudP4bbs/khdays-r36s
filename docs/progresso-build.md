@@ -210,3 +210,47 @@ um presenter DRM/KMS direto e opcional, ativado por `KHDAYS_PRESENT=drm` (ou `cp
      (linhas `drm_present:` com modo detectado, formato do surface e FPS real).
   3. Anotar aqui se ficou jogavel ou se precisa otimizacao (ou seguir para o Caminho A: Arch R).
 
+## 9. Revisao do trabalho do Gemini (27/12/2026, Hermes)
+
+Revisados os commits 12d241c ("DRM dumb-buffer CPU presenter") e 793e81a ("present software DS
+screens directly from display.c") no fork, e o doc 8e40f6f aqui.
+
+**O que esta bom:** o primeiro presenter (readback `SDL_RenderReadPixels` do renderer offscreen)
+funcionou ate travar no llvmpipe na 1a chamada (log do cartao: `drm_present: enter frame #1` e
+nada mais, 13:54). O Gemini diagnosticou e trocou por apresentacao direta das telas DS
+(`khdays_drm_present_screens`, chamada em `display.c` apos `draw_reference_2d`) com dumb buffers
+DRM + pageflip/set_crtc; `libdrm.so.2` carregado por dlopen (sem DT_NEEDED novo; nao quebra o
+caminho Windows/Android: `drm_present.h` tem stubs e o .c e guardado por `__linux__ &&
+!__ANDROID__`). Build ok, binario do cartao = build (md5 3d2d49b7..., 42.115.144 bytes, 13:57).
+Ainda NAO foi rodado no aparelho (o log do cartao e o da execucao que travou, 11:53 no relogio do
+aparelho).
+
+**Problemas/observacoes (na ordem de importancia):**
+1. **Sem 3D na imagem apresentada.** `p->screens` e a referencia 2D (port/gpu) composta com
+   `layer3d`; mas em modo normal `draw_3d_for_next` deixa `software_3d_off = 1` (o 3D quem desenha
+   e a GPU, pelo `gpu_present`), entao `KD_3D` vai zerado e a tela mostrada deve ter so 2D
+   (fundo, sprites, HUD, texto) sem o mundo/personagens 3D. O splash nao revela (e 2D). Para
+   incluir o 3D na apresentacao por CPU: forcar o 3D software no mesmo caminho (ex.: incluir
+   `khdays_drm_present_enabled()` na condicao de `draw_3d_for_next` em display.c, que põe
+   `software_3d_off = 0` e chama `khdays_gpu3d_draw`), aceitando o custo no A35; ou aceitar o
+   caminho so-2D para validar e ir para o cartao Arch R.
+2. **`KHDAYS_GFX=reference` nao existe no codigo** (so `check` e `savings` sao lidos em
+   `gfx_render.c:1699` e `display.c:648`). A linha no `khdays.sh` e inofensiva mas enganosa:
+   remover.
+3. **Doc desatualizado:** a secao 8 diz que `window.c` chama `khdays_drm_present_frame(renderer)`
+   no redraw (e cita binario 42.112.400 bytes); depois do 793e81a o `redraw()` nao chama nada
+   (so pula `SDL_RenderPresent`) e a apresentacao vem de `display.c`.
+4. **Codigo morto:** `khdays_drm_present_frame`, `blit_surface_to_dumb`, `SDL_FlushRenderer` e os
+   traces `enter frame #N` ficaram sem uso; contem justamente o caminho que pendurou o llvmpipe.
+   Apachear ou remover.
+5. **One-screen nao usado:** a apresentacao mostra as duas telas DS empilhadas (256x384 -> 640x480
+   com barras, ~2:3), ignorando o compositor de uma tela do port (`screens = one`). Serve para
+   "ver imagem", nao e o one-screen. `KHDAYS_DRM_LAYOUT=upper` mostra so a de cima.
+6. **GPU continua renderizando a cada quadro** (llvmpipe, ~impossivel de nao custar CPU) mesmo com
+   `SDL_RenderPresent` pulado. Em `KHDAYS_PRESENT=drm` valeria nao pedir 2D/3D a GPU (so a
+   referencia), para ver o fps real possivel.
+7. `khdays.sh.bak` (versao anterior) ficou no cartao em `/roms/ports/`.
+
+**Proximo teste (precisa do aparelho):** rodar Ports > khdays com o binario novo; esperar log com
+`drm_present: first DS frame presented (256x384 both -> 640x480)` e linhas `drm_present: N fps`
+a cada 5 s; confirmar na tela se aparece so 2D (prova o item 1) e medir fps.
