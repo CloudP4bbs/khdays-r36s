@@ -568,3 +568,50 @@ Logs: `E:\ports\khdays-run.log` e `saves/logs/session-20261227-131422.log`.
   leva o compilador da Mali a >3 GB de RAM).
 - Aguardando teste: rodar Ports > khdays e ver o log (esperar `host: the 2D's shader, part ... made` x3,
   `host: the 2D is the port's own renderer's`, "the card's 2D composed N pictures", fps).
+
+## 17. SSH no aparelho (Modo USB Network) e o backend GLES rodando de verdade (27/12/2026, 13:40-14:15 no aparelho)
+
+**Fluxo novo, sem tirar o cartao**: R36S em Modo USB Network -> 10.44.44.1, ssh `ark@` por chave. Parar a ES
+(`kill` no emulationstation.sh e no emulationstation, pid por /proc/*/cmdline), copiar o binario
+(`ssh ark@10.44.44.1 "cat > /roms/khdays/khdays-native.new && mv ..."`), rodar
+`SDL_VIDEODRIVER=kmsdrm timeout N ./khdays-native > /roms/ports/khdays-run.log 2>&1` e ler os logs. No fim,
+religar a ES: `sudo -n sh -c 'nohup /usr/bin/emulationstation/emulationstation.sh >/dev/null 2>&1 &'`.
+O aparelho tem sudo sem senha.
+
+**O OOM do split (medido)**: o compilador GLES da Mali consome ~680x-950x o tamanho do GLSL:
+- wide (694 KB de GLSL): 4,3 s, pico 787 MB? nao: pico 582 MB (rss 495 MB), disponivel 691->321 MB
+- plain (579 KB): 2,6 s
+- split (857 KB): > 800 MB -> OOM killer (rss 776 MB, total-vm 3,98 GB), rc=137
+- as pequenas (3D 252 KB etc.) < 1 s, e `malloc_trim(0)` depois de cada compile devolve a memoria (rss volta
+  a ~55 MB): sem trim ela ficava retida (rss 495 MB apos o wide).
+- Tentei swap de 1,5 GB em arquivo no SD via loop+exFAT: o aparelho travou (kernel 4.4, nao repetir). Swap
+  existente e zram0 512 MB.
+
+**Correcoes que fizeram o split caber**:
+- Nova variante `COMPOSE2D_PART_SPLIT_ON` (define novo em compose2d.hlsl com KD_SPLIT_ON(flags) = true): o
+  compilador descarta o outro ramo -> SPIR-V 259.152 B, GLSL ES 711.323 B (era 857 KB). Header proprio
+  `generated/compose2d_spliton_cs.h` (feito a mao com dxc -D COMPOSE2D_PART_SPLIT -D COMPOSE2D_PART_SPLIT_ON),
+  usado so no GLES; a tabela GLSL agora tem 42 shaders.
+- No GLES: sem parte wide (4:3 nao usa; compose_for cai em split/plain se vier wide), split+plain em sequencia,
+  `malloc_trim(0)` na shim apos cada compile/link, `SDL_CreateGPUShader` (shaders graficos: native3d/pieces)
+  recusa na hora sem compilar.
+- Resultado no aparelho: split compila em 5,8 s (pico 787 MB, rss 555 -> 53 MB depois do trim), plain 2,8 s,
+  onescreen 0,8 s, spread2d 0,75 s; "host: the 2D is the port's own renderer's"; "one screen: frame 0, intro
+  []", "one screen: frame 601, title []"; "the 2D a DS dot at a time (KHDAYS_2D_SPARSE): on". Sem OOM: 650-676
+  MB livres durante o jogo.
+
+**Desempenho (medido com KHDAYS_GPU_TIME=1, que serializa e infla os tempos; sem ele +25%)**:
+- 2x/2x: 2D A ~31 ms, 2D B ~44 ms, 3D ~16 ms -> ~9-13 pictures/s. `internal_resolution = 1` (so a A) -> 2D A
+  10 ms, 3D 5.4 ms, B continua 2x (lower_resolution minimo era 2).
+- `lower_resolution = 1` liberado no GLES (profile.c valid_screen_resolution e parser): "the 2D at 1x (the
+  lower screen's at 1x), the 3D at 1x" -> **27 pictures/s** no titulo (era 9-13), com
+  `internal_resolution = 1` e `lower_resolution = 1` no settings.ini. KHDAYS_2D_SPARSE=0 nao mudou nada.
+- A shim custa pouco: 1,7 dispatches/quadro, 0,5-0,7 ms de dispatch+barrier por quadro, copy 0,01 ms
+  (contadores `gles: 60 frames: ...` no log).
+- Com o KHDAYS_GPU_TIME o top mostra 100% de um nucleo: o gargalo e CPU (jogo + port) e o compose no A35, nao
+  a shim. Sem ele: 27 fps a 1x/1x.
+- Travadas restantes: ~250 ms na troca de cena/titulo (f573) e "longest wait 57 ms"; boot ate o 1o quadro ~59 s
+  (dos quais ~13 s de compilacao de shader: cache de programas GL_OES_get_program_binary e o proximo passo).
+
+Estado no cartao: /roms/khdays/khdays-native = 53.613.920 B, md5 d7202a35...; settings.ini com
+internal_resolution = 1 e lower_resolution = 1; ES religado. Fork commit 5984f36.
