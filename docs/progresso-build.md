@@ -174,3 +174,39 @@ A) cartao Arch R 3.3.x (Wayland/sway; medir Vulkan primeiro com scripts/vulkan-r
 B) no dArkOSen: SDL3 com KMSDRM (precisa `-DSDL_OPENGL=ON`/`SDL_OPENGLES=ON`) + caminho de
    apresentacao por CPU (ler o quadro do SDL3 GPU — o mesmo readback do KHDAYS_SHOTS_HD — e por
    num dumb buffer DRM/pageflip), usando o Vulkan llvmpipe que deu ~60 fps na abertura.
+
+## 8. Caminho B implementado: apresentacao direta via DRM dumb buffers (27/12/2026)
+
+Em vez de religar EGL/GLES no SDL3 (o que nem habilitaria Vulkan em KMSDRM), foi implementado
+um presenter DRM/KMS direto e opcional, ativado por `KHDAYS_PRESENT=drm` (ou `cpu`):
+
+- **Novos arquivos no fork** (`khdays-358-android`, branch `r36s-linux`):
+  - `port/host/render/drm_present.h` e `port/host/render/drm_present.c`:
+    - carrega `libdrm.so.2` dinamicamente via `SDL_LoadObject` (zero `DT_NEEDED` extra — o mesmo
+      binario continua rodando no Arch R/Wayland);
+    - abre `/dev/dri/card0..3` no primeiro conector `DRM_MODE_CONNECTED` com modo preferido;
+    - cria 2 dumb buffers `XRGB8888` (`DRM_IOCTL_MODE_CREATE_DUMB` + `drmModeAddFB` + `mmap`);
+    - a cada frame chama `SDL_RenderReadPixels(renderer, NULL)` (em `offscreen` + `llvmpipe`, le
+      direto do `data->backbuffer.texture`), converte/escala mantendo aspect ratio (centralizado
+      com barras pretas) e apresenta via `drmModePageFlip` (com fallback automatico para
+      `drmModeSetCrtc` se pageflip falhar);
+    - loga FPS real apresentado a cada 5 s no `stderr` (`khdays-run.log`);
+    - restaura o CRTC anterior e libera o DRM master ao encerrar.
+  - `port/host/app/window.c`: chama `khdays_drm_present_open()`, `khdays_drm_present_frame(renderer)`
+    (no lugar de `SDL_RenderPresent` quando `KHDAYS_PRESENT=drm`) e `khdays_drm_present_close()`.
+  - `port/CMakeLists.txt`: adiciona `host/render/drm_present.c` (com include
+    `${CMAKE_SYSROOT}/usr/include/libdrm`) sob `KHDAYS_LINUX_AARCH64`.
+- **Build incremental**: `khdays-native` recompilado e linkado (`42.112.400` bytes, +8,8 KB);
+  `NEEDED` mantido apenas em `libm.so.6`, `libstdc++.so.6`, `libgcc_s.so.1`, `libc.so.6`.
+- **Cartao dArkOSen (`E:`) atualizado**:
+  - `E:\khdays\khdays-native` substituido pelo novo binario.
+  - `E:\ports\khdays.sh` atualizado (backup em `E:\ports\khdays.sh.bak`, LF): quando
+    `WAYLAND_DISPLAY` esta vazio, executa `SDL_VIDEODRIVER=offscreen
+    VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json KHDAYS_PRESENT=drm ./khdays-native`
+    (sem o `timeout 150` do teste anterior).
+- **Proximo passo (teste no aparelho)**:
+  1. Ejetar `E:`, ligar no R36S (dArkOSen) e rodar **Ports -> khdays**.
+  2. Conferir imagem na tela, resposta dos botoes e o log `/roms/ports/khdays-run.log`
+     (linhas `drm_present:` com modo detectado, formato do surface e FPS real).
+  3. Anotar aqui se ficou jogavel ou se precisa otimizacao (ou seguir para o Caminho A: Arch R).
+
