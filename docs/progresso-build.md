@@ -463,3 +463,21 @@ ArkOS/AmberELEC, todos com libmali). O Arch R continua como referencia Vulkan (v
   (GL_OES_shader_image_atomic), sem descriptor arrays.
 - Ordem sugerida: (1) shim + present GLES com o compose2d (2D) na tela; (2) raster3d + native3d;
   (3) onescreen/composicao e HD/pieces; (4) medir no A35 (meta: 30+ fps no jogo).
+
+## 14. Shaders do port em GLSL ES 3.20: TODOS os 41 validam (27/12/2026, ~15:05)
+
+- Vulkan SDK instalado no laptop (winget KhronosGroup.VulkanSDK -> **1.4.370.0** em C:\VulkanSDK,
+  com dxc.exe, spirv-cross.exe, glslangValidator.exe). Antes nao havia nenhum deles aqui.
+- Teste (nao mudou nada no repo do fork): para cada `port/shaders/*.hlsl`, cada estagio
+  (vs_main/ps_main/cs_main com -D STAGE_xx) e cada PART (compose2d/compose2d_sparse wide/plain/
+  split e onescreen plain): `dxc -spirv -fspv-target-env=vulkan1.1` -> `spirv-cross --es
+  --version 320` -> `glslangValidator -S vert|frag|comp`.
+  Resultado: **41 de 41 OK** (sem erro de GLSL; so warnings de `<<`/`>>` sem sufixo no HLSL).
+- O que o GLSL gerado usa (compose2d): `#version 320 es`, `layout(local_size_x=8, layout_y=8)` (=64
+  threads, cabe no limite 128), SSBOs `std430 binding=0..7` (ByteAddressBuffer, bg_mem, obj_mem,
+  bgext_mem, objext_mem, vram_mem, layer3d_mem, hd), bloco `std140 binding=0` (Params), e
+  `image2D` com formatos `r32ui`/`rgba8` (color3d, attr3d, out_screen, hud_*, layers1x, pre).
+  No GL os namespaces sao separados (SSBO/UBO/image), entao os bindings 0..N nao colidem.
+- Consequencia: o backend GLES3 nao precisa de shader novo escrito a mao — e o mesmo HLSL, com
+  SPIR-V -> GLSL ES 3.20 gerado no PC no `build_shaders.py` (novo alvo, commitado como os outros)
+  e um shim SDL_GPU->GLES no port (so Linux aarch64).
