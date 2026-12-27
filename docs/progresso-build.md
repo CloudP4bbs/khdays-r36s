@@ -357,3 +357,22 @@ Rodar **Ports -> khdays** no R36S e conferir em `/roms/ports/khdays-run.log`:
 - `drm_present: N fps` + `drm_present: mem rss=... anon=...` estavel (sem OOM)
 - se o 3D aparece no mundo/tela titulo.
 
+## 13. Resultado do teste do commit 7e59b8d no R36S (dArkOSen, 27/12/2026)
+
+Log `E:\ports\khdays-run.log` (12:12:55 no relogio do aparelho, `14:15` no PC):
+- **OOM 100% resolvido**: rodou sem cair por mais de **2 minutos**, passando do **`frame 7080`**
+  (antes morria por OOM `rc=137` em ~15 s / frame ~540-716).
+- **3D em software ativado** (`gpu3d: anti-aliasing (drawn without it)`), porem o custo na CPU
+  Cortex-A35 @ 1.3 GHz e alto:
+  - abertura 2D: `13.5 fps (68 frames in 5.05s)`
+  - cena titulo 3D: **`4.5 fps` estavel** (`22-23 frames` a cada `5.0-5.1s`)
+- **Tela exibida**: apenas a tela superior crua do DS (`256x192 upper -> 640x480`). O compositor
+  `screens = one` do `Yokimitsuro/khdays-port` (`onescreen.c` + `gfx_render.c`) **nao roda** nesse
+  modo porque foi contornado para fugir da falta de Wayland/swapchain Vulkan no dArkOSen — por isso
+  elementos da tela de baixo nao aparecem compostos na tela unica.
+- **Conclusao**: no dArkOSen o port **boota, tem audio, imagem 2D+3D e nao vaza memoria**, mas nao
+  fica jogavel em CPU (`4.5 fps`) e nao tem o modo `one-screen` da GPU. O proximo passo real e o
+  **Caminho A: cartao Arch R 3.3.x** (Wayland/sway + Mali Vulkan 1.3 com swapchain) usando este
+  mesmo binario `khdays-native` sem `KHDAYS_PRESENT=drm`.
+
+
