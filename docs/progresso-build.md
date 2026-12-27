@@ -131,3 +131,25 @@ CM=C:/Users/Admin/tools/cmake-3.31.6-windows-x86_64/bin/cmake.exe
   segura o DRM master e o SDL3 foi buildado com Wayland+KMSDRM: falta sessao Wayland).
   -> Binario e dados validados no aparelho; o unico bloqueio para ver a tela e o cartao dArkOSen
   (sem Wayland e com Mali Vulkan 1.0 sem swapchain). Proximo passo: cartao Arch R 3.3.x.
+
+## 6. Primeiro boot completo no R36S (dArkOSen, CPU): o jogo roda (27/12/2026, ~13:36)
+
+Pelo menu Ports (script `khdays.sh`, video `offscreen` + Vulkan llvmpipe) o port subiu tudo:
+
+- `host: the picture goes through the graphics card: vulkan on llvmpipe ...`, shaders compilados,
+  "the 2D is the port's own renderer's", "gamepad connected: GO-Super Gamepad".
+- Log de sessao (`saves/logs/session-20261227-113536.log`, `log = on`): janela 684x384 (interno 2x),
+  "one screen", overlay 1/28, heaps do port; memoria total 409 MB de 895 MB.
+- **Frames salvos** (KHDAYS_SHOTS=30,90,180) em `/roms/khdays/shots/frame_000N.bmp` (256x384 RGB):
+  o frame 180 e a tela de abertura Disney Interactive Studios / Square Enix (copias em
+  `docs/frames-darkosen/`). O usuario ouviu a musica do menu e nao viu imagem porque o video era
+  `offscreen` (sem janela).
+- Desempenho no llvmpipe (CPU): ~3600 frames em 60 s de jogo (~60 fps na tela de abertura), 2x interno.
+- Botões "sem acao": esperado com video offscreen (sem janela/eventos de video).
+- Tela no dArkOSen: impossivel com este renderer. SDL3 GPU e so Vulkan; o SDL3 nao tem
+  apresentacao Vulkan no KMSDRM (sem VK_KHR_display/acquire_drm no SDL_vulkan.c) e o blob Mali do
+  dArkOSen e Vulkan 1.0.108 sem VK_KHR_swapchain. O build do SDL3 saiu com KMSDRM desligado (o
+  check exige HAVE_OPENGL_EGL, e SDL_OPENGL/OPENGLES ficaram OFF; `libdrm` e `gbm` foram achados
+  pelo pkg-config mingw64) - mas ligar KMSDRM nao resolveria a apresentacao Vulkan.
+- Proximo passo: cartao **Arch R 3.3.x** (Wayland/sway; libmali com Vulkan 1.3 + WSI). O mesmo
+  `/roms/khdays` + `khdays.sh` rodam direto no caminho Wayland do script.
