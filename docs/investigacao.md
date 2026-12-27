@@ -80,3 +80,29 @@ movimento, direito = câmera analógica (o port já tem "analog camera" e câmer
 
 `scripts/vulkan-r36s.sh`: rodar pelo menu Ports (ou SSH) grava `vulkan-info.log` com uname,
 os-release, lista de ICDs e `vulkaninfo --summary`.
+
+## Resultado medido no cartão dArkOSen (27/12/2026)
+
+Log completo em [`vulkan-info-darkosen.log`](vulkan-info-darkosen.log), rodado por SSH
+(`ssh ark@10.44.44.1`, USB Network Mode universal). Cartão: Debian 13 trixie (13.7), kernel
+4.4.189 aarch64, perfil `RG351MP rotated`, sessão **KMSDRM** (EmulationStation direto, sem
+sway/Xorg; `SDL_VIDEODRIVER` não está no ambiente global), `libvulkan1 1.4.309`,
+`vulkan-tools 1.4.304`, `mesa-vulkan-drivers 25.0.7`.
+
+| device | ICD | apiVersion | extensões de device | VK_KHR_swapchain |
+|---|---|---|---|---|
+| Mali-G31 | `mali_icd.json` -> `libMali.so` -> `libmali-bifrost-g31-rxp0-gbm.so` | **1.0.108** | 15 | **não** |
+| llvmpipe (CPU) | `lvp_icd.json` | 1.4.305 | 153 | sim |
+
+- O blob da Mali no dArkOSen é **Vulkan 1.0** e não tem swapchain/WSI (`present support = false`
+  na única fila): não serve para o renderer SDL3 GPU do port. Confirma que o dArkOSen não é base.
+- `panfrost_icd.json` existe (Mesa 25.0.7) mas o kernel 4.4 usa `rockchip-drm`/kbase
+  (`mali ff400000.gpu`), sem PanVK: nenhum device do panfrost foi enumerado.
+- `llvmpipe` (Vulkan 1.4 por CPU) existe e tem swapchain — serve só para validar pipeline, não
+  para jogar (A35 é lento demais para rasterizar em software).
+- As extensões de instância (`VK_KHR_wayland_surface`, `xcb`, `xlib`, `VK_EXT_headless_surface`)
+  vêm do loader, não do device: presença delas não diz que a GPU consegue apresentar.
+- Medição de campo do USB Network Mode: cabo USB-C de dados + porta OTG; com o modo universal
+  iniciado depois de o cabo entrar, o Windows pega 10.44.44.x por DHCP sozinho (adapter
+  "Remote NDIS based Internet Sharing Device", MAC host `42:61:72:6b:6f:54`). Modo iniciado
+  antes de plugar o cabo deixou a placa em 169.254 e ARP sem resposta — reiniciar a opção 2.

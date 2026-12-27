@@ -5,8 +5,10 @@ Port do **khdays** (recompilação nativa do Kingdom Hearts 358/2 Days do Ninten
 (renderer SDL3 GPU + Vulkan, câmera analógica, resolução interna maior, widescreen, texturas HD) e o
 decomp [khdays-decomp](https://github.com/Yokimitsuro/khdays-decomp).
 
-**Estado:** investigação feita e cadeia de build validada; o port em si ainda **não** foi construído.
-O próximo passo prático é rodar o diagnóstico de Vulkan no cartão (`scripts/vulkan-r36s.sh`).
+**Estado:** investigação feita, cadeia de build validada e diagnóstico de Vulkan **medido no
+cartão dArkOSen** (27/12/2026): o blob da Mali é Vulkan 1.0.108 sem `VK_KHR_swapchain`, então o
+dArkOSen não serve de base; o port em si ainda **não** foi construído. Próximo passo: repetir o
+diagnóstico no cartão Arch R 3.3.x (o mesmo `scripts/vulkan-r36s.sh`) e seguir o `docs/plano-port.md`.
 
 Nenhum arquivo do jogo está aqui: é preciso a ROM do DS (EU ou NA) do próprio usuário.
 
@@ -37,9 +39,20 @@ docs/     investigacao.md (o que foi verificado) e plano-port.md (passo a passo)
 ## Primeiro passo no cartão
 
 Copie `scripts/vulkan-r36s.sh` para `/roms/ports/` (ou uma pasta dentro de ports), rode pelo menu
-Ports e leia `vulkan-info.log` (ou rode por SSH). O log mostra se há device Vulkan utilizável
-(mali/panfrost) e quais extensões de surface existem. Resultado esperado no Arch R: device Mali-G31
-com `apiVersion 1.3.x` e extensão de surface do Wayland.
+Ports e leia `vulkan-info.log`. O log mostra session/KMSDRM, ICDs, `vulkaninfo --summary`, as
+extensões de instância e, por GPU, o número de extensões de device e se há `VK_KHR_swapchain`.
+
+Alternativa sem tirar o cartão (USB Network Mode universal no aparelho, cabo de dados na porta
+OTG): o Windows pega 10.44.44.x por DHCP e dá para rodar por SSH —
+
+```
+ssh ark@10.44.44.1                  # senha: ark
+bash /roms/ports/vulkan-r36s.sh
+cat /roms/ports/vulkan-info.log
+```
+
+Resultado esperado no Arch R: device Mali-G31 com `apiVersion 1.3.x`, `VK_KHR_swapchain` = SIM e
+WSI de Wayland. No dArkOSen deu Mali-G31 **1.0.108 sem swapchain** (ver `docs/investigacao.md`).
 
 ## Requisitos para continuar o port
 
