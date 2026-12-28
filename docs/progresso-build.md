@@ -675,3 +675,36 @@ Feito nesta rodada:
   e log em `/roms/ports/khdays-diag.log`.
 - Proximo: leitura do mapeamento SDL (log com INPUT_LOG) para dar START ao controle; replay da sessao pelo
   SSH para ver a imagem (`one`) do thoughts/tutorial e profiler os 6 quadros/s.
+
+## 20. Start/Select resolvidos (mapeamento SDL); tela preta depois das cutscenes em investigacao (27/12/2026, 17:45-18:30)
+
+- **Controle**: `pad_probe` (probe/pad_probe.c, compilado aarch64 com o libSDL3.a do port) no R36S via SSH:
+  SDL 3.4.12, joystick "GO-Super Gamepad" GUID 1900bb3e4b4800000011000000010000, 17 botoes brutos,
+  mapeamento embutido do SDL: a:b0,b:b1,x:b2,y:b3,ombros b4/b5,gatilhos b6/b7,dpad b8..b11,analog a0..a3
+  **sem start:, sem back:, sem guide, sem sticks**. (No tools/PortMaster/gamecontrollerdb.txt do cartao o
+  mesmo aparelho tem start:b13,back:b12,guide:b16,leftstick:b14,rightstick:b15.)
+- **Correcao no port** (devices.c `pad_fix_mapping`): antes de SDL_OpenGamepad, se o mapeamento do GUID nao
+  tem start:/back:/guide:/sticks, chama SDL_AddGamepadMapping com os campos que faltam (b13/b12/b16/b14/b15);
+  respeita SDL_GAMECONTROLLERCONFIG se o jogador definiu o seu. Log: "input: the pad's mapping had no
+  Start/Select; fields added:,start:b13,back:b12,guide:b16,leftstick:b14,rightstick:b15".
+  Testado no aparelho: "input: down 15 (SELECT)", "input: down 14 (START)", "host: Select + Start: leaving
+  the game" -> sai limpo (SDL_EVENT_QUIT, o mesmo caminho do fechamento da janela). Diagnostico extra:
+  `KHDAYS_INPUT_LOG=1` (devices.c) imprime o mapping e cada botao; `E:\ports\khdays-pad.sh` roda o probe.
+- **ES que reinicia**: no dArkOSen o menu e `emulationstation.service` (systemd) e reinicia sozinho; para
+  rodar o port por SSH: `sudo -n systemctl stop emulationstation` (e `start`/`restart` no fim). Se so matar
+  o processo, o menu sobe por cima do jogo ("jogo e menu ao mesmo tempo").
+- **Tela preta**: com replay da sessao do usuario (`KHDAYS_REPLAY=replay-now.input`, 60-80 s ate o campo) e
+  `KHDAYS_PRESENT_SHOTS` (novo: salva o backbuffer do window, o que SDL_RenderPresent mostra) comparado com
+  `KHDAYS_SHOTS_HD` "one" (a imagem composta lida do texture):
+  - frames 14/303/804 (logos/titulo, port2d_drawn, one_kind 3): presente OK;
+  - 1402-1500 (filme 802 e day-counter, one_drawn, one_kind 0): presente OK (mean 50 e depois day-counter);
+  - 1701-2000 (filme 818 no campo, one_drawn): "one" tem conteudo (ex.: 64 KB no 2000) e o presente e
+    **preto puro** (2424 B = uniforme). Estado GL no momento: scissor off, viewport 640x480, color mask on,
+    glGetError 0; wrap: SDL_Texture criada para GL texture 17 (256x192) e sempre a mesma (rec yes same). O
+    wrap_recs (refaz a SDL_Texture quando o nome GL muda) foi adicionado mas o preto continua.
+  - Em KHDAYS_GFX=reference (2D do CPU) no mesmo replay: frame 1703 upper 6689 B, 2000 upper 40434 B/lower
+    91369 B -> o 2D de referencia TEM conteudo.
+  - Conclusao parcial: o problema esta na apresentacao por SDL_RenderTexture da textura do GLES (ou em como
+    o 2D compose2d/onescreen preenche a textura nesses quadros) - o backbuffer fica preto com a textura lida
+    tendo conteudo. Hooks de debug deixados no codigo (KHDAYS_PRESENT_SHOTS, KHDAYS_GLES_DEBUG com
+    "gles: texture %u made/released", "gles: wrap: ...").
