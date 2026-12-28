@@ -15,7 +15,10 @@ guide:b16, sticks) -> Start pula cutscene e Select+Start sai do jogo; `KHDAYS_IN
 `KHDAYS_REF_SHOTS`, `KHDAYS_CHECK_SHOTS`, `KHDAYS_SHOTS_SCREENS` para diagnostico.
 Em aberto: (1) o trecho "field [dialog scene]" depois do cartao "DAY 255" (prologo) e uma cena escura do jogo
 (castelo, voz EV_E001) e o 2D do jogo esta preto nas duas telas — falta confirmar se nao falta texto do
-dialogo (o usuario: "a cena nao e preta, deveria aparecer algo"); (2) tutorial/campo lento: ~6-13 quadros/s
+dialogo (o usuario: "a cena nao e preta, deveria aparecer algo"; o decomp mostra o dialogo do evento
+ov023/ov002 desenhado na tela de BAIXO, engine B com DISPCNT_SUB BG1..3, e a composicao de tela unica
+`[field if dialog]` so mostra a tela de cima, `shape upper at bottom` — hipotese a confirmar com imagem);
+(2) tutorial/campo lento: ~6-13 quadros/s
 porque TODO o 3D vai para o compute `raster3d.hlsl` (~75-118 ms/quadro; o shim GLES nao tem render passes,
 `native=0`) — reproduzido em ~45 s com `docs/replay-tut.input` (secao 26; o antigo "GPU 1,1 ms/quadro" era
 medicao invalida); (3) FPS/resolucao (1x/1x; 2x/2x ~10 fps). Historia completa em
