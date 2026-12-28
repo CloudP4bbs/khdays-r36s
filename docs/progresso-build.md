@@ -727,3 +727,22 @@ Feito nesta rodada:
   (BG2 8-bit 256x192 = 48 KB em VRAM); possivel causa: o descritor do compose2d para BG2 bitmap nao cobre
   o banco/offset em que o video e blitado (ou o gate de paginas de VRAM que decide recompor nao ve o blit
   do video, que escreve direto na VRAM sem avisar o gpu2d).
+
+## 22. A tela preta no replay sao os quadros de fade; o filme 818 e o campo aparecem (27/12/2026, 18:45)
+
+- Replay da sessao do usuario com "one" a cada ~40 quadros de 1460 a 2400 (binario 840942b5c, com
+  KHDAYS_SHOTS_SCREENS=1: salva tambem as telas engine A/B; at 1700 "one" == one_upper byte a byte):
+  - 1464..1633 (day-counter) 4 KB (texto no preto); 1673 e 1700: 2134/2145 B = **preto** (fade to black
+    do jogo antes do campo/filme); 1740..2180 (filme 818 no campo): 42-72 KB = **conteudo** (aparece!);
+    2220: 2134 B = preto (fade antes de thoughts); 2260..2380 (thoughts): 15 KB (o monologo escuro com
+    rosto do Roxas + texto, ja visto com visao).
+  - Em check mode (KHDAYS_GFX=check) o "0 pixels differed in 300 frames" reproduz nos primeiros 600 quadros;
+    depois o compare nao e chamado (o one-screen nao passa por port2d_compare) - saber disso evita
+    interpretar os 2 relatorios como cobrindo o filme.
+  - Logo: nao ha perda entre compose e apresentacao nem preto no filme; os quadros pretos coincidem com
+    os fades do jogo. O "tudo preto" do usuario depois de pular e a sequencia de cenas escuras (day-counter
+    em fundo preto, dialogo no campo escuro, thoughts) - e, na sessao 16:06, os 14 min em thoughts a 58 fps
+    continuam estranhos (o jogo parece esperar algo; o log nao mostra leitura de input diferente).
+- Investigacao seguinte: (1) por que thoughts demorou 14 min na sessao 16:06 (falar com o jogo: RTC? audio?
+  comparar com a cena ao vivo); (2) tutorial a 6 fps e a parte realmente preta/lenta - capturar "one" nos
+  quadros 80000+ (replay longo) e ver a secao [tutorial] (shape upper ... cover 3d dim 0.35 + hide3d hud).
