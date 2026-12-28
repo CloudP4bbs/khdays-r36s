@@ -5,10 +5,19 @@ Port do **khdays** (recompilação nativa do Kingdom Hearts 358/2 Days do Ninten
 (renderer SDL3 GPU + Vulkan, câmera analógica, resolução interna maior, widescreen, texturas HD) e o
 decomp [khdays-decomp](https://github.com/Yokimitsuro/khdays-decomp).
 
-**Estado:** investigação feita, cadeia de build validada e diagnóstico de Vulkan **medido no
-cartão dArkOSen** (27/12/2026): o blob da Mali é Vulkan 1.0.108 sem `VK_KHR_swapchain`, então o
-dArkOSen não serve de base; o port em si ainda **não** foi construído. Próximo passo: repetir o
-diagnóstico no cartão Arch R 3.3.x (o mesmo `scripts/vulkan-r36s.sh`) e seguir o `docs/plano-port.md`.
+**Estado (27/12/2026, fim do dia):** o port roda no R36S pelo backend **GLES3 (Mali-G31, KMSDRM)** feito
+pelo Hermes sobre o fork `CloudP4bbs/khdays-358-android` (branch `r36s-linux`): 27-32 quadros/s em 1x/1x,
+tela unica, boot em ~0,2 s (cache de programas GL em `saves/gles-cache`), ~300 MB livres de RAM. Resolvidos:
+texturas imutaveis para `glBindImageTexture` (Mali) + patch do renderer GLES2 do SDL; compose 2D igual ao de
+referencia (0 pixels em 300 quadros fora dos filmes; nos filmes o port compoe em 8 bits de proposito);
+controle: o mapeamento SDL do "GO-Super Gamepad" nao tem start/back e o port completa (start:b13, back:b12,
+guide:b16, sticks) -> Start pula cutscene e Select+Start sai do jogo; `KHDAYS_INPUT_LOG`, `KHDAYS_PRESENT_SHOTS`,
+`KHDAYS_REF_SHOTS`, `KHDAYS_CHECK_SHOTS`, `KHDAYS_SHOTS_SCREENS` para diagnostico.
+Em aberto: (1) o trecho "field [dialog scene]" depois do cartao "DAY 255" (prologo) e uma cena escura do jogo
+(castelo, voz EV_E001) e o 2D do jogo esta preto nas duas telas — falta confirmar se nao falta texto do
+dialogo (o usuario: "a cena nao e preta, deveria aparecer algo"); (2) tutorial a 6 quadros/s (stalls de CPU
+de 50-300 ms, GPU 1,1 ms); (3) FPS/resolucao (1x/1x; 2x/2x ~10 fps). Historia completa em
+`docs/progresso-build.md` secoes 1-25 e `docs/instrucoes-gemini.md`.
 
 Nenhum arquivo do jogo está aqui: é preciso a ROM do DS (EU ou NA) do próprio usuário.
 
