@@ -794,3 +794,22 @@ Casando os quadros do check (session-20261227-185852.log) com a linha do tempo:
   engine A e' a mesma questao de quantizacao (o "fine 8 bits" do compose so deveria valer com mods HD).
 - Isso nao explica por si o "tudo preto" (o one em 5053 e' a cena de sonho escura do jogo), mas aponta onde
   olhar se o filme/dialogo sai errado: compose2d com fine/precisao e brightness.
+
+## 25. FECHADO: os dois avisos do check sao o filme composto de proposito em 8 bits; o "tudo preto" e a cena de sonho do jogo (27/12/2026, 19:2x)
+
+- Em host/render/gfx_render.c (linha ~3337):
+  `if ((khdays_raster3d_fine() || (p->wants & KHDAYS_WANT_MOVIE)) && (e == 1 || raster || !(flags & KDF_BG0_IS_3D)))`
+  `flags |= KDF_FINE;`
+  comentario: "compose in 8 bits per channel (HD graphics, a movie's picture)". Ou seja, durante um filme DS o
+  port compoe o 2D em 8 bits por canal DE PROPOSITO (gradiente do video mais liso); a referencia
+  (khdays_gpu2d_frame_ex) usa os 6 bits do DS expandidos para 8 (gpu2d.c:945 `(r<<2)|(r>>4)`).
+- Os dois unicos avisos do KHDAYS_GFX=check (f5216 engine B, f6417 engine A, ambos durante os filmes 802/818,
+  faixa 256x160 linhas 16..175) sao exatamente esse caso: mine 8244 cores x ref 570 (precisao) e o ruido
+  1-4 do fade em 8 bits x 0 na referencia. NAO sao bug: o check compara estrito e nao sabe do KDF_FINE de
+  proposito.
+- Conclusao da "tela preta": o trecho apos o cartao do dia (campo em "field [dialog scene]", 82,5 s) e a cena
+  de sonho do Day 1 (castelo do World That Never Was sobre nuvens, blocos ciano, voz EV_E001): o 2D do jogo
+  esta preto (engine A/B pretos; o "one" mostra o 3D escuro, mean 14, max 247) e o GPU compoe IGUAL a
+  referencia em tudo fora dos filmes (0 pixels em 300 quadros). Nao ha perda de imagem do port ali.
+- Pendencia real de desempenho: o tutorial (sessao 16:06, f80350+, 6 quadros/s com stalls de 50-300 ms de CPU
+  e GPU 1,1 ms/quadro) - nao reproduzido ainda (precisa de ~22 min de replay ate la).
