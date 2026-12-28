@@ -746,3 +746,32 @@ Feito nesta rodada:
 - Investigacao seguinte: (1) por que thoughts demorou 14 min na sessao 16:06 (falar com o jogo: RTC? audio?
   comparar com a cena ao vivo); (2) tutorial a 6 fps e a parte realmente preta/lenta - capturar "one" nos
   quadros 80000+ (replay longo) e ver a secao [tutorial] (shape upper ... cover 3d dim 0.35 + hide3d hud).
+
+## 23. "Depois do cartao do dia tudo preto com som": e a cena de dialogo escura; e o check acusa divergencia do 2D do GPU em 2 quadros (27/12/2026, 19:0x)
+
+- Sessao ao vivo do usuario (session-20261227-183631): timeline: titulo -> pulou filme 802 -> day-counter #1 (24 s)
+  -> campo (27,6) -> filme 818 (27,8-66,9 s = 39 s, inteiro) -> campo -> thoughts (67,4-70,2, curto porque ele
+  apertou A) -> **day-counter #2 (70,2-82,2 = 12 s, o "DAY 1")** -> campo 82,2 -> "[dialog scene]" 82,5 em diante
+  (sons EV_E001), onde ele viu "tudo preto com som".
+- Replay dessa sessao (replay-live.input, .input da propria sessao; basta ate a leitura 3934) com "one":
+  4030 (thoughts, inicio) preto; 4200 day-counter: upper 15 KB mas "one" preto (fade do cartao); 4950 preto
+  (inicio do dialogo); **5053: "one" = cena escura (mean 14, max 247): castelo gotico lilas sobre nuvens,
+  blocos ciano, SEM caixa de dialogo/texto; upper (engine A 2D) preto; lower = preto com um bloco cinza em L
+  no canto superior direito**; 5157/5255: 54-56 KB (mean ~4-14, escurecendo); 5344: mean 4 (fade out).
+  Visao do one 5053: "castelo/catedral gotica lilas, nuvens escuras, blocos ciano; nenhum texto/retrato".
+- OU SEJA: nesse trecho o jogo desenha a cena de sonho do Roxas (World That Never Was) quase toda preta, com
+  a voz (EV_E001) e sem texto na tela. Nao ha erro do GLES no log. A duvida aberta: o DS deveria mostrar o
+  texto do dialogo no rodape da tela de cima (a composicao [field if dialog] pega "shape upper at bottom")?
+  A engine A 2D composta pelo GPU esta preta nesses quadros; falta confirmar contra a referencia verdadeira.
+- **KHDAYS_GFX=check com screens=stacked** (settings.ini temporariamente) + replay-live + `KHDAYS_CHECK_SHOTS=1`
+  (novo: salva mineA/refA/mineB/refB quando difere):
+  - "0 pixels differed in 300 frames" x2 no inicio (ate ~500 quadros);
+  - **frame 5216, engine B: 40960 pixels diferem** (faixa rows 16..175, 256x160): mine mean 1.91 max 4 vs ref
+    preto puro (0.0) -> o GPU desenha um ruido de 1-4 niveis onde a referencia da zero;
+  - **frame 6417, engine A: 40812 pixels diferem** (mesma faixa 16..175): mine mean 55.15 (8244 cores) vs ref
+    mean 54.29 (570 cores) -> diferenca de precisao/quantizacao (o GPU com mais niveis que a referencia 5-bit
+    do DS?) na mesma faixa de 160 linhas;
+  - a faixa 256x160 (linhas 16..175 = a tela menos 16 linhas em cima e embaixo) e o mesmo recorte nos dois.
+  Numeracao de quadros no check nao e a mesma do modo normal (o relogio do replay anda mais devagar), entao
+  ainda falta casar esses dois quadros com o momento do jogo (o log da sessao do check).
+- Binario com KHDAYS_CHECK_SHOTS (08f88cb7), fork commitado; settings.ini restaurado (screens = one).
