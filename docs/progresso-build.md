@@ -708,3 +708,22 @@ Feito nesta rodada:
     o 2D compose2d/onescreen preenche a textura nesses quadros) - o backbuffer fica preto com a textura lida
     tendo conteudo. Hooks de debug deixados no codigo (KHDAYS_PRESENT_SHOTS, KHDAYS_GLES_DEBUG com
     "gles: texture %u made/released", "gles: wrap: ...").
+
+## 21. Tela preta: a apresentacao e fiel; a imagem composta (2D do GPU) e que sai preta (27/12/2026, 18:35)
+
+- `KHDAYS_PRESENT_TEST=1` (gpu_present.c, dentro de debug_present_shot): no frame 1701 desenha a textura do
+  picture quatro vezes com S/NULL/LINEAR/NEAREST apos cada readback -> os quatro backbuffers saem preto
+  puro (2424 B). Ou seja: o SDL_RenderTexture desenha o que a textura tem; nao ha perda na apresentacao.
+- Conferindo os PNGs "one" da mesma epoca (replay): frame 1650 mean 1.48 (day-counter: texto no preto),
+  frame 1700 mean 1.7 max 12 (quase preto; NAO e a cena), frame 2000 = 64 KB (sala clara do filme 818).
+  O "present" acompanha o "one" (preto quando o one e preto; conteudo quando o one tem conteudo, como no
+  2001 da ultima rodada: present 98 KB). Logo: **o bug esta no 2D do GPU (compose2d/onescreen) para a
+  tela do filme no campo** (DISPCNT A 00211733: BG mode 3, BG0/BG1/BG2 + OBJ; BG2 bitmap 8 bits com
+  paleta estendida, onde o blit do video escreve), enquanto o 2D de referencia (KHDAYS_GFX=reference)
+  tem conteudo nos mesmos quadros (1703 upper 6,7 KB; 2000 upper 40 KB / lower 91 KB).
+- Proximo passo: comparar `KHDAYS_GFX=check` (referencia x GPU) NOS FRAMES DO FILME (replay + KHDAYS_GFX=check
+  com KHDAYS_SHOTS nos frames 1680..2190) para ver a contagem de pixels diferentes e o porque; olhar em
+  gpu2d/gfx_render o caso BG mode 3 com BG2 bitmap 8-bit de paleta estendida (BGEXTCPAL) e o bitmap grande
+  (BG2 8-bit 256x192 = 48 KB em VRAM); possivel causa: o descritor do compose2d para BG2 bitmap nao cobre
+  o banco/offset em que o video e blitado (ou o gate de paginas de VRAM que decide recompor nao ve o blit
+  do video, que escreve direto na VRAM sem avisar o gpu2d).
