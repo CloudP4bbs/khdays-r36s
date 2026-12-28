@@ -1,0 +1,1280 @@
+khdays-native: working folder: the one it was started in (it has data/extracted)
+mods: none in mods
+replay: /roms/khdays/replay-tut.input, 3231 changes up to read 19992, 0 clock readings
+ui: text on, hud on, pause on, camp off, save off, mission off, shop off
+log: this session's log is saves/logs/session-20261227-194257.log (F12 marks it)
+gles: Mali-G31, OpenGL ES 3.2 v1.r13p0-01rel0.8747d14aec16ec21ac2b2da252c4ec5f
+host: the picture goes through the graphics card: opengles on Mali-G31 (driver OpenGL ES)
+gles: program binary cache on (saves/gles-cache, format 0x8f61, 1 formats)
+gles: program from the cache: 131616-718d3cfeecbd188e (131616 B), 0.8 ms
+gles: program from the cache: 18944-42f9e2b1af948f14 (18944 B), 0.1 ms
+gles: program from the cache: 21124-17d6991430e29011 (21124 B), 0.1 ms
+gles: program from the cache: 4060-27d372afaaff8f02 (4060 B), 0.0 ms
+gles: program from the cache: 16236-5fc9d5831b153a61 (16236 B), 0.1 ms
+host: the plain polygons' shaders cannot be made (gles: the GLES backend draws no graphics pipelines (the compute paths are used)): drawn as the others
+gles: program from the cache: 6468-b8930a5016a01e07 (6468 B), 0.0 ms
+gles: program from the cache: 6268-5d8c83b90ad37240 (6268 B), 0.0 ms
+gles: program from the cache: 3808-c3b37afc34ab4f5a (3808 B), 0.0 ms
+host: the card's rasterizer cannot draw the 3D (): raster3d.hlsl draws it
+gles: program from the cache: 259152-3b3b82c29bce3687 (259152 B), 1.4 ms
+host: the 2D's shader, part split: made
+gles: program from the cache: 219080-8c388033f9be7519 (219080 B), 1.2 ms
+host: the 2D's shader, part plain: made
+gles: program from the cache: 3224-2fdad7a269987f1f (3224 B), 0.0 ms
+gles: program from the cache: 104752-4a90ed3f5cd46715 (104752 B), 0.6 ms
+gles: program from the cache: 77128-6d9e76873eef64f3 (77128 B), 0.4 ms
+gles: program from the cache: 3124-c1e26931443f5560 (3124 B), 0.0 ms
+gles: program from the cache: 20288-cb45eda0311d91f6 (20288 B), 0.1 ms
+gles: program from the cache: 10136-5a99eeb221f65cd9 (10136 B), 0.1 ms
+gles: program from the cache: 9784-91b66a52bd3e773d (9784 B), 0.1 ms
+gles: program from the cache: 2116-29b4ee9bc9d2a851 (2116 B), 0.0 ms
+gles: program from the cache: 47864-0cbd9c4855329ded (47864 B), 0.3 ms
+gles: program from the cache: 90220-807011f1862b6473 (90220 B), 0.6 ms
+gles: program from the cache: 30732-6c61a662387891ca (30732 B), 0.2 ms
+host: the animated pictures' quads: refused (gles: the GLES backend draws no graphics pipelines (the compute paths are used)); worked out texel by texel
+host: the 2D is the port's own renderer's
+input: the pad's mapping had no Start/Select; fields added:,start:b13,back:b12,guide:b16,leftstick:b14,rightstick:b15
+host: gamepad connected: GO-Super Gamepad (playing)
+textures: HD parts 3 (KHDAYS_HD_PARTS=)
+one screen: frame 0, intro []
+wait: 1 waits, 0.0 ms running, 0.0 ms waiting in the last second, longest 0.0 ms
+files: 118 reads, 204399 bytes, 1.4 ms; card: 0 commands, 0 bytes, in the last second
+host: the 2D a DS dot at a time (KHDAYS_2D_SPARSE): on
+khdays-native: frame 3, scene 0 (object 00000000, pending 1 arg 0)
+mods: none in mods
+khdays-native: frame 6, scene 1 (object 200bdf60, pending 0 arg 0)
+gpu time: layers A 0.12 ms on average, after 2.55 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 10.21 ms of what was sent before
+gpu time: layers B 0.05 ms on average, after 2.52 ms of what was sent before
+gpu time: 2d B 0.07 ms on average, after 9.82 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.07 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.06 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 4.00 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+khdays-native: frame 60, scene 1 (object 200bdf60, pending 0 arg 0)
+sound: 0 times ran dry, 31 ms queued, 0.63 ms catching the driver up on the game's thread, 3.91 ms in the driver, in the last second
+wait: 58 waits, 61.8 ms running, 948.9 ms waiting in the last second, longest 51.9 ms
+files: 243 reads, 156797 bytes, 2.1 ms; card: 0 commands, 0 bytes, in the last second
+gpu time: layers A 0.05 ms on average, after 2.65 ms of what was sent before
+gpu time: 2d A 0.07 ms on average, after 11.09 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 2.54 ms of what was sent before
+gpu time: 2d B 0.07 ms on average, after 10.71 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 4.20 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: layers A 0.05 ms on average, after 2.71 ms of what was sent before
+gpu time: 2d A 0.09 ms on average, after 11.15 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 2.55 ms of what was sent before
+gpu time: 2d B 0.10 ms on average, after 10.86 ms of what was sent before
+gpu time: 2d 0.05 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 4.09 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 33 ms queued, 0.75 ms catching the driver up on the game's thread, 3.79 ms in the driver, in the last second
+khdays-native: frame 120, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 8.9 ms running, 993.9 ms waiting in the last second, longest 0.4 ms
+gpu time: layers A 0.05 ms on average, after 2.57 ms of what was sent before
+gpu time: 2d A 0.08 ms on average, after 11.10 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 2.58 ms of what was sent before
+gpu time: 2d B 0.12 ms on average, after 10.90 ms of what was sent before
+gpu time: 2d 0.04 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.06 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.08 ms on average, after 4.05 ms of what was sent before
+gpu time: 3D antialiasing 0.06 ms on average, after 0.01 ms of what was sent before
+gpu time: layers A 0.07 ms on average, after 2.67 ms of what was sent before
+gpu time: 2d A 0.24 ms on average, after 11.06 ms of what was sent before
+gpu time: layers B 0.07 ms on average, after 2.54 ms of what was sent before
+gpu time: 2d B 0.07 ms on average, after 10.67 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.06 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 4.06 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 35 ms queued, 1.09 ms catching the driver up on the game's thread, 4.31 ms in the driver, in the last second
+khdays-native: frame 180, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 9.8 ms running, 992.5 ms waiting in the last second, longest 0.8 ms
+gles: 60 frames: 4.9 dispatches/frame, 2.0 copies/frame; per frame: dispatch+barrier 3.70 ms, copy 0.01 ms, submit 0.00 ms
+gpu time: layers A 0.06 ms on average, after 2.74 ms of what was sent before
+gpu time: 2d A 0.08 ms on average, after 10.99 ms of what was sent before
+gpu time: layers B 0.07 ms on average, after 2.58 ms of what was sent before
+gpu time: 2d B 0.07 ms on average, after 10.60 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.08 ms on average, after 4.09 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.01 ms of what was sent before
+gpu time: layers A 0.06 ms on average, after 2.80 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 10.96 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 2.58 ms of what was sent before
+gpu time: 2d B 0.06 ms on average, after 10.76 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 3.99 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 36 ms queued, 1.36 ms catching the driver up on the game's thread, 3.90 ms in the driver, in the last second
+khdays-native: frame 240, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 13.2 ms running, 989.4 ms waiting in the last second, longest 3.7 ms
+gpu time: layers A 0.07 ms on average, after 2.72 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 10.95 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 2.60 ms of what was sent before
+gpu time: 2d B 0.06 ms on average, after 10.63 ms of what was sent before
+gpu time: 2d 0.04 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.07 ms on average, after 3.95 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: layers A 0.11 ms on average, after 2.64 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 10.94 ms of what was sent before
+gpu time: layers B 0.09 ms on average, after 2.45 ms of what was sent before
+gpu time: 2d B 0.07 ms on average, after 10.55 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 3.86 ms of what was sent before
+gpu time: 3D antialiasing 0.04 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 38 ms queued, 0.73 ms catching the driver up on the game's thread, 3.94 ms in the driver, in the last second
+display: 1.43 ms 2D (engine A 0.99, with its records), 0.69 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.3 (at most 30), palettes 0.01, OAM 0.01
+khdays-native: frame 300, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 8.6 ms running, 994.5 ms waiting in the last second, longest 0.4 ms
+gpu time: layers A 0.08 ms on average, after 2.58 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 10.92 ms of what was sent before
+gpu time: layers B 0.09 ms on average, after 2.44 ms of what was sent before
+gpu time: 2d B 0.08 ms on average, after 10.54 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.06 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.07 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 3.90 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: layers A 0.10 ms on average, after 2.48 ms of what was sent before
+gpu time: 2d A 0.07 ms on average, after 10.88 ms of what was sent before
+gpu time: layers B 0.05 ms on average, after 2.35 ms of what was sent before
+gpu time: 2d B 0.07 ms on average, after 10.52 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 3.85 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 39 ms queued, 0.56 ms catching the driver up on the game's thread, 4.03 ms in the driver, in the last second
+khdays-native: frame 360, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 8.6 ms running, 994.4 ms waiting in the last second, longest 0.4 ms
+gles: 60 frames: 5.0 dispatches/frame, 2.0 copies/frame; per frame: dispatch+barrier 2.90 ms, copy 0.01 ms, submit 0.00 ms
+gpu time: layers A 0.05 ms on average, after 2.53 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 10.94 ms of what was sent before
+gpu time: layers B 0.07 ms on average, after 2.36 ms of what was sent before
+gpu time: 2d B 0.07 ms on average, after 10.53 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.06 ms on average, after 0.03 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.07 ms on average, after 3.96 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: layers A 0.06 ms on average, after 2.49 ms of what was sent before
+gpu time: 2d A 0.09 ms on average, after 10.93 ms of what was sent before
+gpu time: layers B 0.05 ms on average, after 2.38 ms of what was sent before
+gpu time: 2d B 0.09 ms on average, after 10.58 ms of what was sent before
+gpu time: 2d 0.04 ms on average, after 0.02 ms of what was sent before
+gpu time: 3D upload 0.06 ms on average, after 0.02 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.07 ms on average, after 3.83 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 17 ms queued, 1.10 ms catching the driver up on the game's thread, 4.10 ms in the driver, in the last second
+khdays-native: frame 420, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 12.6 ms running, 990.3 ms waiting in the last second, longest 3.4 ms
+gpu time: layers A 0.08 ms on average, after 2.42 ms of what was sent before
+gpu time: 2d A 0.08 ms on average, after 10.94 ms of what was sent before
+gpu time: layers B 0.05 ms on average, after 2.36 ms of what was sent before
+gpu time: 2d B 0.07 ms on average, after 10.54 ms of what was sent before
+gpu time: 2d 0.04 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.05 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.07 ms on average, after 3.90 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: layers A 0.05 ms on average, after 2.42 ms of what was sent before
+gpu time: 2d A 0.07 ms on average, after 11.02 ms of what was sent before
+gpu time: layers B 0.05 ms on average, after 2.40 ms of what was sent before
+gpu time: 2d B 0.07 ms on average, after 10.57 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.06 ms on average, after 0.03 ms of what was sent before
+gpu time: 3D shadows 0.05 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 3.99 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 20 ms queued, 0.70 ms catching the driver up on the game's thread, 4.17 ms in the driver, in the last second
+khdays-native: frame 480, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 9.1 ms running, 993.4 ms waiting in the last second, longest 0.4 ms
+gpu time: layers A 0.05 ms on average, after 2.45 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 11.06 ms of what was sent before
+gpu time: layers B 0.05 ms on average, after 2.48 ms of what was sent before
+gpu time: 2d B 0.06 ms on average, after 10.65 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.05 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 3.91 ms of what was sent before
+gpu time: 3D antialiasing 0.05 ms on average, after 0.00 ms of what was sent before
+gpu time: layers A 0.06 ms on average, after 2.44 ms of what was sent before
+gpu time: 2d A 0.07 ms on average, after 10.93 ms of what was sent before
+gpu time: layers B 0.05 ms on average, after 2.43 ms of what was sent before
+gpu time: 2d B 0.06 ms on average, after 10.57 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.05 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.11 ms on average, after 3.93 ms of what was sent before
+gpu time: 3D antialiasing 0.04 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 21 ms queued, 0.90 ms catching the driver up on the game's thread, 4.18 ms in the driver, in the last second
+khdays-native: frame 540, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 8.9 ms running, 994.5 ms waiting in the last second, longest 0.4 ms
+gles: 60 frames: 5.0 dispatches/frame, 2.0 copies/frame; per frame: dispatch+barrier 2.81 ms, copy 0.01 ms, submit 0.01 ms
+gpu time: layers A 0.06 ms on average, after 2.80 ms of what was sent before
+gpu time: 2d A 0.07 ms on average, after 11.21 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 2.51 ms of what was sent before
+gpu time: 2d B 0.06 ms on average, after 10.64 ms of what was sent before
+gpu time: 2d 0.05 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.07 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 4.11 ms of what was sent before
+gpu time: 3D antialiasing 0.04 ms on average, after 0.00 ms of what was sent before
+gpu time: layers A 0.06 ms on average, after 2.70 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 11.07 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 2.63 ms of what was sent before
+gpu time: 2d B 0.06 ms on average, after 10.67 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.05 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.07 ms on average, after 4.15 ms of what was sent before
+gpu time: 3D antialiasing 0.04 ms on average, after 0.00 ms of what was sent before
+one screen: frame 595, title []
+sound: 0 times ran dry, 23 ms queued, 0.32 ms catching the driver up on the game's thread, 4.76 ms in the driver, in the last second
+khdays-native: frame 600, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 36 waits, 497.7 ms running, 506.4 ms waiting in the last second, longest 470.7 ms
+files: 19 reads, 12352 bytes, 1.6 ms; card: 0 commands, 0 bytes, in the last second
+gpu time: layers A 0.06 ms on average, after 1.93 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 11.04 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 2.48 ms of what was sent before
+gpu time: 2d B 0.07 ms on average, after 11.10 ms of what was sent before
+gpu time: 2d 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D upload 0.05 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 11.60 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+display: 1.31 ms 2D (engine A 0.90, with its records), 0.66 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.1 (at most 34), palettes 0.00, OAM 0.01
+gpu time: layers A 0.05 ms on average, after 1.73 ms of what was sent before
+gpu time: 2d A 0.07 ms on average, after 11.16 ms of what was sent before
+gpu time: layers B 0.05 ms on average, after 2.26 ms of what was sent before
+gpu time: 2d B 0.07 ms on average, after 11.46 ms of what was sent before
+gpu time: 2d 0.04 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.05 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 14.33 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.01 ms of what was sent before
+sound: 0 times ran dry, 24 ms queued, 2.53 ms catching the driver up on the game's thread, 5.25 ms in the driver, in the last second
+khdays-native: frame 660, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 101 waits, 61.0 ms running, 941.2 ms waiting in the last second, longest 5.8 ms
+files: 128 reads, 65536 bytes, 12.0 ms; card: 0 commands, 0 bytes, in the last second
+gpu time: layers A 0.05 ms on average, after 2.35 ms of what was sent before
+gpu time: 2d A 0.07 ms on average, after 11.49 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 2.26 ms of what was sent before
+gpu time: 2d B 0.07 ms on average, after 11.53 ms of what was sent before
+gpu time: 2d 0.04 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.07 ms on average, after 5.85 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: layers A 0.05 ms on average, after 2.34 ms of what was sent before
+gpu time: 2d A 0.07 ms on average, after 11.48 ms of what was sent before
+gpu time: layers B 0.05 ms on average, after 2.26 ms of what was sent before
+gpu time: 2d B 0.07 ms on average, after 11.46 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.07 ms on average, after 5.84 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 25 ms queued, 1.72 ms catching the driver up on the game's thread, 5.41 ms in the driver, in the last second
+khdays-native: frame 720, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 103 waits, 48.4 ms running, 954.3 ms waiting in the last second, longest 3.6 ms
+files: 128 reads, 65536 bytes, 11.4 ms; card: 0 commands, 0 bytes, in the last second
+gles: 60 frames: 5.0 dispatches/frame, 2.0 copies/frame; per frame: dispatch+barrier 2.55 ms, copy 0.01 ms, submit 0.00 ms
+gpu time: layers A 0.06 ms on average, after 2.34 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 11.42 ms of what was sent before
+gpu time: layers B 0.05 ms on average, after 2.28 ms of what was sent before
+gpu time: 2d B 0.07 ms on average, after 11.02 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.08 ms on average, after 5.75 ms of what was sent before
+gpu time: 3D antialiasing 0.04 ms on average, after 0.00 ms of what was sent before
+one screen: frame 742, title [title-lit]
+gpu time: layers A 0.06 ms on average, after 2.35 ms of what was sent before
+gpu time: 2d A 0.07 ms on average, after 11.34 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 2.34 ms of what was sent before
+gpu time: 2d B 0.06 ms on average, after 11.12 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.05 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.08 ms on average, after 5.80 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 27 ms queued, 1.97 ms catching the driver up on the game's thread, 5.42 ms in the driver, in the last second
+khdays-native: frame 780, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 105 waits, 79.9 ms running, 923.1 ms waiting in the last second, longest 18.3 ms
+files: 292 reads, 145403 bytes, 12.7 ms; card: 0 commands, 0 bytes, in the last second
+gpu time: layers A 0.06 ms on average, after 2.39 ms of what was sent before
+gpu time: 2d A 0.07 ms on average, after 11.77 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 3.19 ms of what was sent before
+gpu time: 2d B 0.06 ms on average, after 14.70 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.07 ms on average, after 5.69 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: layers A 0.06 ms on average, after 2.40 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 11.94 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 3.60 ms of what was sent before
+gpu time: 2d B 0.06 ms on average, after 17.01 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 5.62 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 28 ms queued, 3.09 ms catching the driver up on the game's thread, 5.27 ms in the driver, in the last second
+khdays-native: frame 840, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 99 waits, 68.2 ms running, 934.7 ms waiting in the last second, longest 5.3 ms
+files: 128 reads, 65536 bytes, 11.4 ms; card: 0 commands, 0 bytes, in the last second
+gpu time: layers A 0.06 ms on average, after 2.50 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 12.00 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 3.68 ms of what was sent before
+gpu time: 2d B 0.06 ms on average, after 17.06 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 5.71 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: layers A 0.06 ms on average, after 2.59 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 11.99 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 3.79 ms of what was sent before
+gpu time: 2d B 0.06 ms on average, after 17.11 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 5.81 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 30 ms queued, 4.73 ms catching the driver up on the game's thread, 5.85 ms in the driver, in the last second
+khdays-native: frame 900, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 98 waits, 62.2 ms running, 940.8 ms waiting in the last second, longest 6.8 ms
+files: 128 reads, 65536 bytes, 11.7 ms; card: 0 commands, 0 bytes, in the last second
+gles: 60 frames: 5.0 dispatches/frame, 2.0 copies/frame; per frame: dispatch+barrier 2.85 ms, copy 0.01 ms, submit 0.00 ms
+gpu time: layers A 0.08 ms on average, after 2.50 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 12.09 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 3.75 ms of what was sent before
+gpu time: 2d B 0.06 ms on average, after 17.02 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+display: 1.79 ms 2D (engine A 1.03, with its records), 0.66 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.1 (at most 9), palettes 0.01, OAM 0.12
+gpu time: 3D upload 0.05 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 5.81 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: layers A 0.06 ms on average, after 2.61 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 12.29 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 3.85 ms of what was sent before
+sound: 0 times ran dry, 32 ms queued, 2.51 ms catching the driver up on the game's thread, 5.22 ms in the driver, in the last second
+gpu time: 2d B 0.08 ms on average, after 17.35 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 5.96 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+khdays-native: frame 960, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 104 waits, 47.0 ms running, 956.2 ms waiting in the last second, longest 4.7 ms
+files: 128 reads, 65536 bytes, 11.4 ms; card: 0 commands, 0 bytes, in the last second
+host: 300 frames drawn, 659 frames the game showed not drawn; 0 at internal resolution 1, prepared in 0.00 ms on average, 0.00 at most
+gpu time: layers A 0.06 ms on average, after 2.74 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 12.37 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 3.97 ms of what was sent before
+gpu time: 2d B 0.08 ms on average, after 17.11 ms of what was sent before
+gpu time: 2d 0.04 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.05 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 5.97 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 33 ms queued, 2.30 ms catching the driver up on the game's thread, 5.93 ms in the driver, in the last second
+khdays-native: frame 1020, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 100 waits, 58.0 ms running, 945.3 ms waiting in the last second, longest 6.0 ms
+files: 130 reads, 66560 bytes, 12.0 ms; card: 0 commands, 0 bytes, in the last second
+gpu time: layers A 0.06 ms on average, after 2.64 ms of what was sent before
+gpu time: 2d A 0.07 ms on average, after 12.52 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 3.85 ms of what was sent before
+gpu time: 2d B 0.07 ms on average, after 17.22 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.05 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.07 ms on average, after 6.12 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: layers A 0.05 ms on average, after 2.68 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 12.47 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 3.92 ms of what was sent before
+gpu time: 2d B 0.06 ms on average, after 17.24 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.05 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 6.10 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 34 ms queued, 1.76 ms catching the driver up on the game's thread, 5.12 ms in the driver, in the last second
+khdays-native: frame 1080, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 97 waits, 57.8 ms running, 945.8 ms waiting in the last second, longest 5.2 ms
+files: 128 reads, 65536 bytes, 11.6 ms; card: 0 commands, 0 bytes, in the last second
+gpu time: layers A 0.06 ms on average, after 2.67 ms of what was sent before
+gpu time: 2d A 0.08 ms on average, after 12.28 ms of what was sent before
+gpu time: layers B 0.05 ms on average, after 3.91 ms of what was sent before
+gpu time: 2d B 0.06 ms on average, after 17.20 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.05 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 6.04 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+gles: 60 frames: 5.0 dispatches/frame, 2.0 copies/frame; per frame: dispatch+barrier 1.75 ms, copy 0.01 ms, submit 0.00 ms
+gpu time: layers A 0.06 ms on average, after 2.60 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 12.28 ms of what was sent before
+gpu time: layers B 0.05 ms on average, after 3.77 ms of what was sent before
+gpu time: 2d B 0.07 ms on average, after 17.18 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.05 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.04 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 5.97 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 36 ms queued, 3.67 ms catching the driver up on the game's thread, 5.35 ms in the driver, in the last second
+khdays-native: frame 1140, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 99 waits, 57.7 ms running, 944.6 ms waiting in the last second, longest 5.3 ms
+files: 128 reads, 65536 bytes, 11.4 ms; card: 0 commands, 0 bytes, in the last second
+gpu time: layers A 0.06 ms on average, after 2.82 ms of what was sent before
+gpu time: 2d A 0.08 ms on average, after 12.38 ms of what was sent before
+gpu time: layers B 0.07 ms on average, after 3.86 ms of what was sent before
+gpu time: 2d B 0.06 ms on average, after 17.16 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.05 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 6.10 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: layers A 0.07 ms on average, after 2.82 ms of what was sent before
+sound: 0 times ran dry, 38 ms queued, 5.36 ms catching the driver up on the game's thread, 5.74 ms in the driver, in the last second
+gpu time: 2d A 0.06 ms on average, after 12.52 ms of what was sent before
+gpu time: layers B 0.07 ms on average, after 4.20 ms of what was sent before
+gpu time: 2d B 0.09 ms on average, after 17.22 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.05 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+khdays-native: frame 1200, scene 1 (object 200bdf60, pending 0 arg 0)
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 6.24 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.01 ms of what was sent before
+wait: 119 waits, 78.6 ms running, 925.0 ms waiting in the last second, longest 6.1 ms
+files: 215 reads, 75152 bytes, 16.4 ms; card: 0 commands, 0 bytes, in the last second
+display: 2.08 ms 2D (engine A 1.01, with its records), 0.69 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.0 (at most 5), palettes 0.00, OAM 0.17
+gpu time: layers A 0.10 ms on average, after 2.86 ms of what was sent before
+gpu time: 2d A 0.08 ms on average, after 12.50 ms of what was sent before
+gpu time: layers B 0.08 ms on average, after 3.91 ms of what was sent before
+gpu time: 2d B 0.13 ms on average, after 17.23 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.04 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.14 ms on average, after 6.20 ms of what was sent before
+gpu time: 3D antialiasing 0.04 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 39 ms queued, 14.54 ms catching the driver up on the game's thread, 7.94 ms in the driver, in the last second
+khdays-native: frame 1260, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 194 waits, 171.0 ms running, 829.2 ms waiting in the last second, longest 6.3 ms
+files: 610 reads, 104856 bytes, 38.2 ms; card: 0 commands, 0 bytes, in the last second
+gpu time: layers A 0.09 ms on average, after 2.72 ms of what was sent before
+gpu time: 2d A 0.09 ms on average, after 12.51 ms of what was sent before
+gpu time: layers B 0.06 ms on average, after 3.85 ms of what was sent before
+gpu time: 2d B 0.08 ms on average, after 17.30 ms of what was sent before
+gpu time: 2d 0.05 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.11 ms on average, after 6.16 ms of what was sent before
+gpu time: 3D antialiasing 0.04 ms on average, after 0.00 ms of what was sent before
+gpu time: layers A 0.06 ms on average, after 2.81 ms of what was sent before
+gpu time: 2d A 0.11 ms on average, after 12.46 ms of what was sent before
+gpu time: layers B 0.07 ms on average, after 2.63 ms of what was sent before
+gpu time: 2d B 0.11 ms on average, after 12.47 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.07 ms on average, after 6.14 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 41 ms queued, 7.53 ms catching the driver up on the game's thread, 7.70 ms in the driver, in the last second
+khdays-native: frame 1320, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 200 waits, 137.0 ms running, 869.1 ms waiting in the last second, longest 5.5 ms
+files: 494 reads, 51344 bytes, 31.1 ms; card: 0 commands, 0 bytes, in the last second
+gles: 60 frames: 5.0 dispatches/frame, 2.0 copies/frame; per frame: dispatch+barrier 1.98 ms, copy 0.01 ms, submit 0.00 ms
+gpu time: layers A 0.07 ms on average, after 2.76 ms of what was sent before
+gpu time: 2d A 0.08 ms on average, after 12.28 ms of what was sent before
+gpu time: layers B 0.10 ms on average, after 2.67 ms of what was sent before
+gpu time: 2d B 0.08 ms on average, after 12.29 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D upload 0.05 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.05 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.07 ms on average, after 6.35 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+khdays-native: frame 1341, scene 11 (object 200bdf60, pending 0 arg 0)
+one screen: frame 1344, movie []
+gpu time: layers B 0.06 ms on average, after 5.53 ms of what was sent before
+gpu time: 2d B 0.07 ms on average, after 15.37 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.06 ms on average, after 4.94 ms of what was sent before
+sound: 0 times ran dry, 19 ms queued, 2.19 ms catching the driver up on the game's thread, 4.61 ms in the driver, in the last second
+khdays-native: frame 1380, scene 11 (object 200bdf60, pending 0 arg 0)
+wait: 57 waits, 309.7 ms running, 692.1 ms waiting in the last second, longest 234.1 ms
+files: 825 reads, 796361 bytes, 7.6 ms; card: 0 commands, 0 bytes, in the last second
+video: 20 frames, decode 52.1 ms, blit 7.1 ms, in the last second
+gpu time: layers B 0.07 ms on average, after 6.21 ms of what was sent before
+gpu time: 2d B 0.06 ms on average, after 16.07 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.06 ms on average, after 4.93 ms of what was sent before
+gpu time: layers B 0.05 ms on average, after 5.88 ms of what was sent before
+gpu time: 2d B 0.06 ms on average, after 16.27 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.06 ms on average, after 4.93 ms of what was sent before
+khdays-native: frame 1427, scene 5 (object 200bdf60, pending 0 arg 0)
+one screen: frame 1427, day-counter []
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.07 ms on average, after 5.00 ms of what was sent before
+sound: 0 times ran dry, 20 ms queued, 0.87 ms catching the driver up on the game's thread, 4.21 ms in the driver, in the last second
+khdays-native: frame 1440, scene 5 (object 200bdf60, pending 0 arg 0)
+wait: 64 waits, 170.4 ms running, 830.9 ms waiting in the last second, longest 86.1 ms
+files: 42 reads, 127880 bytes, 1.9 ms; card: 0 commands, 0 bytes, in the last second
+video: 9 frames, decode 27.3 ms, blit 6.7 ms, in the last second
+gpu time: layers A 0.06 ms on average, after 4.37 ms of what was sent before
+gpu time: 2d A 0.07 ms on average, after 12.77 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 5.37 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.18 ms on average, after 4.97 ms of what was sent before
+gpu time: layers A 0.06 ms on average, after 4.97 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 16.38 ms of what was sent before
+gpu time: 3D upload 0.15 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 5.41 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.06 ms on average, after 4.76 ms of what was sent before
+sound: 0 times ran dry, 22 ms queued, 0.85 ms catching the driver up on the game's thread, 4.06 ms in the driver, in the last second
+khdays-native: frame 1500, scene 5 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 20.0 ms running, 985.7 ms waiting in the last second, longest 1.3 ms
+gpu time: layers A 0.06 ms on average, after 5.21 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 19.22 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 5.31 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.06 ms on average, after 4.77 ms of what was sent before
+gpu time: layers A 0.11 ms on average, after 5.18 ms of what was sent before
+gpu time: 2d A 0.07 ms on average, after 19.60 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 5.33 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.02 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+display: 1.65 ms 2D (engine A 0.83, with its records), 0.68 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 3.0 (at most 95), palettes 0.01, OAM 0.23
+gpu time: one 0.06 ms on average, after 4.83 ms of what was sent before
+sound: 0 times ran dry, 23 ms queued, 0.86 ms catching the driver up on the game's thread, 4.23 ms in the driver, in the last second
+khdays-native: frame 1560, scene 5 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 19.9 ms running, 981.1 ms waiting in the last second, longest 1.4 ms
+gpu time: layers A 0.05 ms on average, after 5.06 ms of what was sent before
+gpu time: 2d A 0.07 ms on average, after 19.28 ms of what was sent before
+gpu time: 3D upload 0.05 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 5.31 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.07 ms on average, after 4.84 ms of what was sent before
+gles: 60 frames: 5.7 dispatches/frame, 2.8 copies/frame; per frame: dispatch+barrier 2.19 ms, copy 0.02 ms, submit 0.00 ms
+gpu time: layers A 0.19 ms on average, after 5.07 ms of what was sent before
+gpu time: 2d A 0.07 ms on average, after 19.33 ms of what was sent before
+gpu time: 3D upload 0.06 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 5.34 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.01 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.06 ms on average, after 4.93 ms of what was sent before
+sound: 0 times ran dry, 26 ms queued, 0.87 ms catching the driver up on the game's thread, 3.79 ms in the driver, in the last second
+khdays-native: frame 1620, scene 5 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 18.9 ms running, 984.0 ms waiting in the last second, longest 1.1 ms
+files: 9 reads, 5864 bytes, 0.1 ms; card: 0 commands, 0 bytes, in the last second
+gpu time: layers A 0.06 ms on average, after 5.07 ms of what was sent before
+gpu time: 2d A 0.07 ms on average, after 19.42 ms of what was sent before
+gpu time: 3D upload 0.05 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 5.34 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.06 ms on average, after 5.10 ms of what was sent before
+scene: KHDAYS_TEST_DAY: day 1
+khdays-native: frame 1650, scene 2 (object 200bdf60, pending 0 arg 0)
+one screen: frame 1649, field [hud]
+gpu time: layers B 0.05 ms on average, after 5.58 ms of what was sent before
+gpu time: 2d B 0.09 ms on average, after 15.16 ms of what was sent before
+sound: 0 times ran dry, 27 ms queued, 2.51 ms catching the driver up on the game's thread, 4.06 ms in the driver, in the last second
+khdays-native: frame 1680, scene 2 (object 200bdf60, pending 0 arg 0)
+one screen: frame 1681, field [dialog scene]
+wait: 53 waits, 271.3 ms running, 754.8 ms waiting in the last second, longest 40.8 ms
+files: 964 reads, 801700 bytes, 10.0 ms; card: 0 commands, 0 bytes, in the last second
+gpu time: layers A 0.05 ms on average, after 4.50 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 16.26 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 36.06 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.05 ms on average, after 4.26 ms of what was sent before
+sound: 0 times ran dry, 28 ms queued, 8.26 ms catching the driver up on the game's thread, 6.38 ms in the driver, in the last second
+khdays-native: frame 1740, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 50 waits, 413.4 ms running, 618.8 ms waiting in the last second, longest 18.2 ms
+gpu time: layers A 0.05 ms on average, after 3.96 ms of what was sent before
+gpu time: 2d A 0.05 ms on average, after 9.24 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 74.34 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+one screen: frame 1781, field [dialog]
+sound: 0 times ran dry, 30 ms queued, 8.15 ms catching the driver up on the game's thread, 6.83 ms in the driver, in the last second
+gpu time: one 0.05 ms on average, after 4.18 ms of what was sent before
+one screen: frame 1795, field [dialog scene]
+khdays-native: frame 1800, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 42 waits, 463.9 ms running, 555.4 ms waiting in the last second, longest 34.9 ms
+files: 35 reads, 22152 bytes, 0.4 ms; card: 0 commands, 0 bytes, in the last second
+one screen: frame 1822, field [dialog]
+gpu time: layers A 0.05 ms on average, after 3.55 ms of what was sent before
+gpu time: 2d A 0.05 ms on average, after 9.02 ms of what was sent before
+one screen: frame 1830, field [dialog scene]
+one screen: frame 1837, field [dialog]
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.04 ms on average, after 79.87 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+one screen: frame 1844, field [dialog scene]
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 31 ms queued, 9.76 ms catching the driver up on the game's thread, 6.60 ms in the driver, in the last second
+display: 2.28 ms 2D (engine A 0.99, with its records), 0.99 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.4 (at most 50), palettes 0.01, OAM 0.01
+khdays-native: frame 1860, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 40 waits, 488.3 ms running, 524.4 ms waiting in the last second, longest 37.4 ms
+gpu time: one 0.04 ms on average, after 4.07 ms of what was sent before
+one screen: frame 1895, field [dialog]
+gpu time: layers A 0.05 ms on average, after 3.74 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 10.79 ms of what was sent before
+one screen: frame 1902, field [dialog scene]
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 32 ms queued, 9.33 ms catching the driver up on the game's thread, 7.33 ms in the driver, in the last second
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 84.13 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+khdays-native: frame 1920, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+wait: 46 waits, 422.7 ms running, 587.2 ms waiting in the last second, longest 18.0 ms
+files: 19 reads, 8650 bytes, 0.1 ms; card: 0 commands, 0 bytes, in the last second
+gpu time: one 0.05 ms on average, after 4.13 ms of what was sent before
+gles: 60 frames: 4.3 dispatches/frame, 2.0 copies/frame; per frame: dispatch+barrier 1.56 ms, copy 0.01 ms, submit 0.00 ms
+one screen: frame 1965, field [dialog]
+gpu time: layers A 0.06 ms on average, after 3.78 ms of what was sent before
+gpu time: 2d A 0.10 ms on average, after 8.55 ms of what was sent before
+one screen: frame 1973, field [dialog scene]
+sound: 0 times ran dry, 34 ms queued, 12.87 ms catching the driver up on the game's thread, 6.81 ms in the driver, in the last second
+khdays-native: frame 1980, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+wait: 37 waits, 482.4 ms running, 520.9 ms waiting in the last second, longest 19.5 ms
+files: 10 reads, 9915 bytes, 0.1 ms; card: 0 commands, 0 bytes, in the last second
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 93.32 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.05 ms on average, after 3.94 ms of what was sent before
+sound: 0 times ran dry, 36 ms queued, 12.04 ms catching the driver up on the game's thread, 6.73 ms in the driver, in the last second
+khdays-native: frame 2040, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 39 waits, 476.4 ms running, 527.3 ms waiting in the last second, longest 20.8 ms
+gpu time: layers A 0.05 ms on average, after 3.63 ms of what was sent before
+gpu time: 2d A 0.05 ms on average, after 10.47 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 131.82 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 37 ms queued, 14.22 ms catching the driver up on the game's thread, 7.01 ms in the driver, in the last second
+khdays-native: frame 2100, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+wait: 41 waits, 470.9 ms running, 531.8 ms waiting in the last second, longest 20.7 ms
+files: 10 reads, 9915 bytes, 0.1 ms; card: 0 commands, 0 bytes, in the last second
+gpu time: one 0.05 ms on average, after 3.92 ms of what was sent before
+one screen: frame 2133, field [dialog]
+sound: 0 times ran dry, 39 ms queued, 16.38 ms catching the driver up on the game's thread, 8.62 ms in the driver, in the last second
+one screen: frame 2154, field [dialog scene]
+display: 2.76 ms 2D (engine A 0.98, with its records), 1.18 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.2 (at most 4), palettes 0.02, OAM 0.00
+khdays-native: frame 2160, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 34 waits, 519.5 ms running, 483.7 ms waiting in the last second, longest 21.6 ms
+gpu time: layers A 0.05 ms on average, after 3.41 ms of what was sent before
+gpu time: 2d A 0.05 ms on average, after 10.41 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.05 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 132.46 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 41 ms queued, 20.80 ms catching the driver up on the game's thread, 8.59 ms in the driver, in the last second
+khdays-native: frame 2220, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: one 0.05 ms on average, after 4.09 ms of what was sent before
+wait: 30 waits, 567.3 ms running, 436.4 ms waiting in the last second, longest 21.1 ms
+files: 3 reads, 725 bytes, 0.1 ms; card: 0 commands, 0 bytes, in the last second
+one screen: frame 2235, field [dialog]
+sound: 0 times ran dry, 19 ms queued, 23.13 ms catching the driver up on the game's thread, 8.78 ms in the driver, in the last second
+gpu time: layers A 0.05 ms on average, after 3.80 ms of what was sent before
+gpu time: 2d A 0.10 ms on average, after 8.52 ms of what was sent before
+khdays-native: frame 2280, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+wait: 30 waits, 577.0 ms running, 423.6 ms waiting in the last second, longest 21.6 ms
+files: 3 reads, 725 bytes, 0.0 ms; card: 0 commands, 0 bytes, in the last second
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 133.83 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+one screen: frame 2296, field [dialog scene]
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.11 ms on average, after 4.12 ms of what was sent before
+sound: 0 times ran dry, 20 ms queued, 25.16 ms catching the driver up on the game's thread, 8.69 ms in the driver, in the last second
+khdays-native: frame 2340, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 30 waits, 574.2 ms running, 430.4 ms waiting in the last second, longest 21.6 ms
+one screen: frame 2357, field [dialog]
+gpu time: layers A 0.10 ms on average, after 3.81 ms of what was sent before
+gpu time: 2d A 0.10 ms on average, after 8.53 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 123.97 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 22 ms queued, 20.67 ms catching the driver up on the game's thread, 9.11 ms in the driver, in the last second
+gpu time: 2d 0.08 ms on average, after 0.00 ms of what was sent before
+khdays-native: frame 2400, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 30 waits, 574.8 ms running, 430.3 ms waiting in the last second, longest 22.4 ms
+one screen: frame 2408, field [dialog scene]
+gpu time: one 0.10 ms on average, after 4.17 ms of what was sent before
+one screen: frame 2417, field [dialog]
+one screen: frame 2434, field [dialog scene]
+one screen: frame 2450, field [hud]
+gpu time: layers A 0.05 ms on average, after 3.37 ms of what was sent before
+gpu time: 2d A 0.06 ms on average, after 8.20 ms of what was sent before
+sound: 0 times ran dry, 24 ms queued, 22.94 ms catching the driver up on the game's thread, 9.12 ms in the driver, in the last second
+display: 2.63 ms 2D (engine A 0.90, with its records), 1.17 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.3 (at most 92), palettes 0.01, OAM 0.00
+one screen: frame 2457, field [hud lower-3d]
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+khdays-native: frame 2460, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: one 0.16 ms on average, after 1.88 ms of what was sent before
+host: 300 frames drawn, 1148 frames the game showed not drawn; 0 at internal resolution 1, prepared in 0.00 ms on average, 0.00 at most
+gpu time: layers B 0.12 ms on average, after 1.38 ms of what was sent before
+gpu time: 2d B 0.25 ms on average, after 6.01 ms of what was sent before
+gpu time: 2d 0.05 ms on average, after 0.01 ms of what was sent before
+gpu time: one 0.22 ms on average, after 1.48 ms of what was sent before
+wait: 36 waits, 773.4 ms running, 492.7 ms waiting in the last second, longest 386.1 ms
+files: 816 reads, 557700 bytes, 25.5 ms; card: 0 commands, 0 bytes, in the last second
+io: a DMA read from outside the bus into 0x06000980; its value is not known, the destination is left unchanged
+sound: 0 times ran dry, 25 ms queued, 27.69 ms catching the driver up on the game's thread, 9.40 ms in the driver, in the last second
+khdays-native: frame 2520, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 28 waits, 682.1 ms running, 325.4 ms waiting in the last second, longest 239.4 ms
+files: 830 reads, 395036 bytes, 7.2 ms; card: 0 commands, 0 bytes, in the last second
+one screen: frame 2557, field [hud]
+one screen: frame 2569, field [hud mission-panel]
+sound: 0 times ran dry, 27 ms queued, 33.74 ms catching the driver up on the game's thread, 9.02 ms in the driver, in the last second
+khdays-native: frame 2580, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: layers B 0.07 ms on average, after 1.76 ms of what was sent before
+gpu time: 2d B 0.65 ms on average, after 7.13 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 110.69 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+gles: 60 frames: 11.4 dispatches/frame, 2.4 copies/frame; per frame: dispatch+barrier 4.99 ms, copy 0.01 ms, submit 0.00 ms
+wait: 23 waits, 722.5 ms running, 331.8 ms waiting in the last second, longest 45.7 ms
+files: 8 reads, 6796 bytes, 0.5 ms; card: 0 commands, 0 bytes, in the last second
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 28 ms queued, 25.97 ms catching the driver up on the game's thread, 9.31 ms in the driver, in the last second
+gpu time: one 0.17 ms on average, after 1.95 ms of what was sent before
+khdays-native: frame 2640, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: layers A 0.05 ms on average, after 3.93 ms of what was sent before
+gpu time: 2d A 0.16 ms on average, after 14.30 ms of what was sent before
+wait: 21 waits, 684.3 ms running, 364.3 ms waiting in the last second, longest 37.3 ms
+gpu time: layers B 0.07 ms on average, after 4.96 ms of what was sent before
+gpu time: 2d B 0.21 ms on average, after 12.04 ms of what was sent before
+sound: 0 times ran dry, 29 ms queued, 30.94 ms catching the driver up on the game's thread, 10.22 ms in the driver, in the last second
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 110.03 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+khdays-native: frame 2700, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+wait: 19 waits, 692.6 ms running, 311.2 ms waiting in the last second, longest 55.1 ms
+gpu time: one 0.16 ms on average, after 1.50 ms of what was sent before
+sound: 0 times ran dry, 31 ms queued, 28.19 ms catching the driver up on the game's thread, 9.89 ms in the driver, in the last second
+gpu time: layers A 0.05 ms on average, after 4.15 ms of what was sent before
+gpu time: 2d A 0.22 ms on average, after 15.01 ms of what was sent before
+khdays-native: frame 2760, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 20 waits, 689.7 ms running, 312.3 ms waiting in the last second, longest 40.6 ms
+gpu time: layers B 0.05 ms on average, after 4.67 ms of what was sent before
+gpu time: 2d B 0.18 ms on average, after 11.78 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 106.45 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 32 ms queued, 37.71 ms catching the driver up on the game's thread, 10.19 ms in the driver, in the last second
+khdays-native: frame 2820, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: 2d 0.03 ms on average, after 0.01 ms of what was sent before
+gpu time: one 0.16 ms on average, after 1.81 ms of what was sent before
+wait: 21 waits, 719.8 ms running, 332.3 ms waiting in the last second, longest 40.4 ms
+gpu time: layers A 0.05 ms on average, after 4.18 ms of what was sent before
+gpu time: 2d A 0.17 ms on average, after 14.61 ms of what was sent before
+display: 3.69 ms 2D (engine A 0.92, with its records), 1.57 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 1.0 (at most 50), palettes 0.01, OAM 0.00
+sound: 0 times ran dry, 33 ms queued, 30.02 ms catching the driver up on the game's thread, 10.17 ms in the driver, in the last second
+khdays-native: frame 2880, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: layers B 0.06 ms on average, after 4.86 ms of what was sent before
+gpu time: 2d B 0.20 ms on average, after 12.01 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 107.86 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+wait: 20 waits, 645.4 ms running, 355.9 ms waiting in the last second, longest 39.3 ms
+sound: 0 times ran dry, 35 ms queued, 28.61 ms catching the driver up on the game's thread, 9.12 ms in the driver, in the last second
+khdays-native: frame 2940, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.31 ms on average, after 1.65 ms of what was sent before
+gpu time: layers A 0.06 ms on average, after 4.43 ms of what was sent before
+wait: 20 waits, 657.1 ms running, 350.1 ms waiting in the last second, longest 35.1 ms
+gpu time: 2d A 0.26 ms on average, after 16.20 ms of what was sent before
+sound: 0 times ran dry, 37 ms queued, 35.91 ms catching the driver up on the game's thread, 9.77 ms in the driver, in the last second
+gpu time: layers B 0.05 ms on average, after 5.27 ms of what was sent before
+gpu time: 2d B 0.30 ms on average, after 12.87 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 116.06 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+wait: 20 waits, 708.6 ms running, 327.3 ms waiting in the last second, longest 46.1 ms
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 16 ms queued, 43.05 ms catching the driver up on the game's thread, 10.33 ms in the driver, in the last second
+khdays-native: frame 3060, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: one 0.27 ms on average, after 1.93 ms of what was sent before
+gpu time: layers A 0.05 ms on average, after 4.30 ms of what was sent before
+gpu time: 2d A 0.20 ms on average, after 15.13 ms of what was sent before
+wait: 20 waits, 700.8 ms running, 303.9 ms waiting in the last second, longest 40.7 ms
+sound: 0 times ran dry, 17 ms queued, 41.27 ms catching the driver up on the game's thread, 10.24 ms in the driver, in the last second
+gpu time: layers B 0.05 ms on average, after 4.73 ms of what was sent before
+gpu time: 2d B 0.18 ms on average, after 11.76 ms of what was sent before
+khdays-native: frame 3120, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 106.56 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.01 ms of what was sent before
+wait: 20 waits, 673.7 ms running, 335.7 ms waiting in the last second, longest 40.8 ms
+sound: 0 times ran dry, 18 ms queued, 35.42 ms catching the driver up on the game's thread, 10.14 ms in the driver, in the last second
+gpu time: one 0.13 ms on average, after 1.53 ms of what was sent before
+khdays-native: frame 3180, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: layers A 0.05 ms on average, after 4.06 ms of what was sent before
+gpu time: 2d A 0.20 ms on average, after 14.85 ms of what was sent before
+wait: 21 waits, 735.9 ms running, 305.7 ms waiting in the last second, longest 42.0 ms
+gpu time: layers B 0.06 ms on average, after 4.79 ms of what was sent before
+gpu time: 2d B 0.19 ms on average, after 12.09 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 20 ms queued, 38.74 ms catching the driver up on the game's thread, 10.19 ms in the driver, in the last second
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 106.11 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+khdays-native: frame 3240, scene 2 (object 200bdf60, pending 0 arg 0)
+gles: 60 frames: 29.0 dispatches/frame, 2.9 copies/frame; per frame: dispatch+barrier 11.78 ms, copy 0.01 ms, submit 0.00 ms
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.15 ms on average, after 2.12 ms of what was sent before
+wait: 19 waits, 682.9 ms running, 327.5 ms waiting in the last second, longest 89.6 ms
+gpu time: layers A 0.05 ms on average, after 4.16 ms of what was sent before
+gpu time: 2d A 0.20 ms on average, after 15.54 ms of what was sent before
+sound: 0 times ran dry, 21 ms queued, 38.24 ms catching the driver up on the game's thread, 10.00 ms in the driver, in the last second
+khdays-native: frame 3300, scene 2 (object 200bdf60, pending 0 arg 0)
+display: 5.10 ms 2D (engine A 1.18, with its records), 1.71 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.1 (at most 1), palettes 0.00, OAM 0.00
+gpu time: layers B 0.05 ms on average, after 4.79 ms of what was sent before
+gpu time: 2d B 0.16 ms on average, after 11.82 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 106.10 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+wait: 20 waits, 724.5 ms running, 307.4 ms waiting in the last second, longest 46.4 ms
+sound: 0 times ran dry, 24 ms queued, 45.70 ms catching the driver up on the game's thread, 10.58 ms in the driver, in the last second
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.15 ms on average, after 1.34 ms of what was sent before
+gpu time: layers A 0.05 ms on average, after 4.29 ms of what was sent before
+gpu time: 2d A 0.17 ms on average, after 15.32 ms of what was sent before
+wait: 20 waits, 713.3 ms running, 306.9 ms waiting in the last second, longest 49.7 ms
+sound: 0 times ran dry, 26 ms queued, 42.02 ms catching the driver up on the game's thread, 10.77 ms in the driver, in the last second
+khdays-native: frame 3420, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: layers B 0.06 ms on average, after 4.84 ms of what was sent before
+gpu time: 2d B 0.16 ms on average, after 11.60 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 114.57 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+wait: 21 waits, 682.3 ms running, 370.2 ms waiting in the last second, longest 37.6 ms
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 26 ms queued, 30.53 ms catching the driver up on the game's thread, 9.34 ms in the driver, in the last second
+khdays-native: frame 3480, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: one 0.16 ms on average, after 1.24 ms of what was sent before
+gpu time: layers A 0.05 ms on average, after 4.14 ms of what was sent before
+gpu time: 2d A 0.21 ms on average, after 15.37 ms of what was sent before
+wait: 19 waits, 711.1 ms running, 310.9 ms waiting in the last second, longest 81.8 ms
+sound: 0 times ran dry, 27 ms queued, 45.58 ms catching the driver up on the game's thread, 10.22 ms in the driver, in the last second
+khdays-native: frame 3540, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: layers B 0.05 ms on average, after 4.96 ms of what was sent before
+gpu time: 2d B 0.18 ms on average, after 12.05 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 108.05 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+wait: 20 waits, 689.1 ms running, 312.4 ms waiting in the last second, longest 38.1 ms
+sound: 0 times ran dry, 30 ms queued, 36.92 ms catching the driver up on the game's thread, 12.09 ms in the driver, in the last second
+gpu time: one 0.15 ms on average, after 1.29 ms of what was sent before
+khdays-native: frame 3600, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: layers A 0.05 ms on average, after 4.21 ms of what was sent before
+gpu time: 2d A 0.18 ms on average, after 15.42 ms of what was sent before
+wait: 20 waits, 708.5 ms running, 308.0 ms waiting in the last second, longest 52.2 ms
+sound: 0 times ran dry, 30 ms queued, 48.86 ms catching the driver up on the game's thread, 9.68 ms in the driver, in the last second
+gpu time: layers B 0.05 ms on average, after 6.66 ms of what was sent before
+gpu time: 2d B 0.21 ms on average, after 12.39 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 113.43 ms of what was sent before
+gpu time: 3D antialiasing 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.15 ms on average, after 1.79 ms of what was sent before
+wait: 20 waits, 687.0 ms running, 318.4 ms waiting in the last second, longest 39.9 ms
+sound: 0 times ran dry, 32 ms queued, 40.73 ms catching the driver up on the game's thread, 9.88 ms in the driver, in the last second
+gpu time: layers A 0.05 ms on average, after 4.12 ms of what was sent before
+gpu time: 2d A 0.20 ms on average, after 15.52 ms of what was sent before
+gpu time: layers B 0.05 ms on average, after 4.80 ms of what was sent before
+gpu time: 2d B 0.23 ms on average, after 11.95 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+display: 5.07 ms 2D (engine A 1.17, with its records), 1.68 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.1 (at most 1), palettes 0.00, OAM 0.00
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 107.26 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+wait: 20 waits, 681.7 ms running, 320.5 ms waiting in the last second, longest 38.4 ms
+sound: 0 times ran dry, 35 ms queued, 43.12 ms catching the driver up on the game's thread, 9.36 ms in the driver, in the last second
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.15 ms on average, after 1.80 ms of what was sent before
+gpu time: layers A 0.06 ms on average, after 4.51 ms of what was sent before
+gpu time: 2d A 0.26 ms on average, after 16.00 ms of what was sent before
+wait: 20 waits, 717.1 ms running, 287.3 ms waiting in the last second, longest 41.1 ms
+sound: 0 times ran dry, 35 ms queued, 50.01 ms catching the driver up on the game's thread, 10.03 ms in the driver, in the last second
+gpu time: layers B 0.05 ms on average, after 4.72 ms of what was sent before
+gpu time: 2d B 0.17 ms on average, after 11.90 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 116.82 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+gles: 60 frames: 29.0 dispatches/frame, 2.8 copies/frame; per frame: dispatch+barrier 10.98 ms, copy 0.01 ms, submit 0.00 ms
+sound: 0 times ran dry, 37 ms queued, 40.08 ms catching the driver up on the game's thread, 9.74 ms in the driver, in the last second
+wait: 21 waits, 707.4 ms running, 344.0 ms waiting in the last second, longest 36.9 ms
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.13 ms on average, after 1.73 ms of what was sent before
+gpu time: layers A 0.11 ms on average, after 4.01 ms of what was sent before
+gpu time: 2d A 0.17 ms on average, after 14.54 ms of what was sent before
+sound: 0 times ran dry, 39 ms queued, 29.95 ms catching the driver up on the game's thread, 10.20 ms in the driver, in the last second
+wait: 20 waits, 700.3 ms running, 335.7 ms waiting in the last second, longest 44.3 ms
+khdays-native: frame 3960, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: layers B 0.05 ms on average, after 4.74 ms of what was sent before
+gpu time: 2d B 0.20 ms on average, after 11.73 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 110.09 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 40 ms queued, 26.34 ms catching the driver up on the game's thread, 9.12 ms in the driver, in the last second
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+wait: 21 waits, 680.8 ms running, 369.0 ms waiting in the last second, longest 37.2 ms
+khdays-native: frame 4020, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: one 0.18 ms on average, after 1.31 ms of what was sent before
+gpu time: layers A 0.05 ms on average, after 4.40 ms of what was sent before
+gpu time: 2d A 0.19 ms on average, after 15.88 ms of what was sent before
+sound: 0 times ran dry, 19 ms queued, 27.88 ms catching the driver up on the game's thread, 9.74 ms in the driver, in the last second
+wait: 20 waits, 669.6 ms running, 335.6 ms waiting in the last second, longest 38.7 ms
+khdays-native: frame 4080, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: layers B 0.05 ms on average, after 5.27 ms of what was sent before
+gpu time: 2d B 0.22 ms on average, after 12.84 ms of what was sent before
+gpu time: 3D upload 0.10 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.04 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 118.59 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 20 ms queued, 25.96 ms catching the driver up on the game's thread, 9.05 ms in the driver, in the last second
+wait: 20 waits, 646.0 ms running, 356.0 ms waiting in the last second, longest 37.5 ms
+khdays-native: frame 4140, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: one 0.17 ms on average, after 1.68 ms of what was sent before
+gpu time: layers A 0.05 ms on average, after 4.24 ms of what was sent before
+gpu time: 2d A 0.26 ms on average, after 15.63 ms of what was sent before
+sound: 0 times ran dry, 21 ms queued, 23.63 ms catching the driver up on the game's thread, 9.48 ms in the driver, in the last second
+wait: 20 waits, 642.0 ms running, 364.0 ms waiting in the last second, longest 36.3 ms
+gpu time: layers B 0.05 ms on average, after 4.95 ms of what was sent before
+khdays-native: frame 4200, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: 2d B 0.19 ms on average, after 12.26 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 111.20 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+display: 5.16 ms 2D (engine A 1.20, with its records), 1.73 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.1 (at most 1), palettes 0.00, OAM 0.00
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 23 ms queued, 31.06 ms catching the driver up on the game's thread, 9.41 ms in the driver, in the last second
+wait: 20 waits, 679.8 ms running, 347.8 ms waiting in the last second, longest 49.0 ms
+gpu time: one 0.17 ms on average, after 1.70 ms of what was sent before
+gpu time: layers A 0.05 ms on average, after 4.25 ms of what was sent before
+gpu time: 2d A 0.19 ms on average, after 15.26 ms of what was sent before
+gpu time: layers B 0.05 ms on average, after 4.86 ms of what was sent before
+sound: 0 times ran dry, 25 ms queued, 35.06 ms catching the driver up on the game's thread, 9.26 ms in the driver, in the last second
+gpu time: 2d B 0.19 ms on average, after 12.07 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.06 ms on average, after 111.27 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+wait: 21 waits, 694.3 ms running, 346.8 ms waiting in the last second, longest 38.8 ms
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.21 ms on average, after 2.37 ms of what was sent before
+sound: 0 times ran dry, 27 ms queued, 29.82 ms catching the driver up on the game's thread, 9.82 ms in the driver, in the last second
+gpu time: layers A 0.05 ms on average, after 4.01 ms of what was sent before
+gpu time: 2d A 0.19 ms on average, after 15.22 ms of what was sent before
+wait: 20 waits, 661.6 ms running, 342.8 ms waiting in the last second, longest 38.7 ms
+gpu time: layers B 0.05 ms on average, after 4.76 ms of what was sent before
+gpu time: 2d B 0.17 ms on average, after 11.98 ms of what was sent before
+gpu time: 3D upload 0.05 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 110.06 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 28 ms queued, 26.56 ms catching the driver up on the game's thread, 9.14 ms in the driver, in the last second
+wait: 20 waits, 682.6 ms running, 340.4 ms waiting in the last second, longest 42.7 ms
+khdays-native: frame 4440, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.14 ms on average, after 1.09 ms of what was sent before
+gpu time: layers A 0.05 ms on average, after 3.95 ms of what was sent before
+gpu time: 2d A 0.18 ms on average, after 14.61 ms of what was sent before
+sound: 0 times ran dry, 29 ms queued, 27.03 ms catching the driver up on the game's thread, 9.78 ms in the driver, in the last second
+khdays-native: frame 4500, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 21 waits, 692.5 ms running, 357.0 ms waiting in the last second, longest 39.5 ms
+gpu time: layers B 0.05 ms on average, after 4.69 ms of what was sent before
+gpu time: 2d B 0.24 ms on average, after 11.65 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 110.14 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+gles: 60 frames: 29.0 dispatches/frame, 2.9 copies/frame; per frame: dispatch+barrier 11.39 ms, copy 0.01 ms, submit 0.00 ms
+sound: 0 times ran dry, 31 ms queued, 21.56 ms catching the driver up on the game's thread, 8.23 ms in the driver, in the last second
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+khdays-native: frame 4560, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 20 waits, 625.1 ms running, 380.8 ms waiting in the last second, longest 35.0 ms
+gpu time: one 0.18 ms on average, after 1.98 ms of what was sent before
+gpu time: layers A 0.05 ms on average, after 4.02 ms of what was sent before
+gpu time: 2d A 0.24 ms on average, after 15.06 ms of what was sent before
+sound: 0 times ran dry, 32 ms queued, 25.86 ms catching the driver up on the game's thread, 8.39 ms in the driver, in the last second
+khdays-native: frame 4620, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: layers B 0.05 ms on average, after 4.75 ms of what was sent before
+gpu time: 2d B 0.20 ms on average, after 11.77 ms of what was sent before
+wait: 21 waits, 672.2 ms running, 376.6 ms waiting in the last second, longest 39.1 ms
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 107.30 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 34 ms queued, 26.81 ms catching the driver up on the game's thread, 9.17 ms in the driver, in the last second
+display: 5.13 ms 2D (engine A 1.18, with its records), 1.72 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.1 (at most 1), palettes 0.00, OAM 0.00
+gpu time: one 0.15 ms on average, after 2.17 ms of what was sent before
+khdays-native: frame 4680, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: layers A 0.05 ms on average, after 4.07 ms of what was sent before
+wait: 19 waits, 672.3 ms running, 331.4 ms waiting in the last second, longest 85.1 ms
+gpu time: 2d A 0.18 ms on average, after 14.28 ms of what was sent before
+sound: 0 times ran dry, 36 ms queued, 34.69 ms catching the driver up on the game's thread, 10.29 ms in the driver, in the last second
+gpu time: layers B 0.05 ms on average, after 4.69 ms of what was sent before
+gpu time: 2d B 0.18 ms on average, after 11.67 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 107.68 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+khdays-native: frame 4740, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 20 waits, 678.9 ms running, 330.2 ms waiting in the last second, longest 38.5 ms
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.16 ms on average, after 2.15 ms of what was sent before
+sound: 0 times ran dry, 36 ms queued, 30.27 ms catching the driver up on the game's thread, 8.94 ms in the driver, in the last second
+gpu time: layers A 0.05 ms on average, after 4.20 ms of what was sent before
+gpu time: 2d A 0.19 ms on average, after 14.70 ms of what was sent before
+khdays-native: frame 4800, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 21 waits, 693.8 ms running, 355.2 ms waiting in the last second, longest 38.1 ms
+gpu time: layers B 0.05 ms on average, after 4.71 ms of what was sent before
+gpu time: 2d B 0.22 ms on average, after 12.08 ms of what was sent before
+gpu time: 3D upload 0.05 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.07 ms on average, after 113.68 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 39 ms queued, 32.45 ms catching the driver up on the game's thread, 9.94 ms in the driver, in the last second
+khdays-native: frame 4860, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 20 waits, 696.6 ms running, 310.1 ms waiting in the last second, longest 39.7 ms
+gpu time: 2d 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: one 0.23 ms on average, after 1.34 ms of what was sent before
+gpu time: layers A 0.05 ms on average, after 4.26 ms of what was sent before
+gpu time: 2d A 0.22 ms on average, after 15.95 ms of what was sent before
+sound: 0 times ran dry, 39 ms queued, 37.88 ms catching the driver up on the game's thread, 9.73 ms in the driver, in the last second
+khdays-native: frame 4920, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 20 waits, 710.6 ms running, 324.5 ms waiting in the last second, longest 53.3 ms
+gpu time: layers B 0.05 ms on average, after 4.88 ms of what was sent before
+gpu time: 2d B 0.22 ms on average, after 12.03 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 108.39 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 41 ms queued, 38.82 ms catching the driver up on the game's thread, 10.36 ms in the driver, in the last second
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+khdays-native: frame 4980, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 20 waits, 706.2 ms running, 332.4 ms waiting in the last second, longest 53.0 ms
+gpu time: one 0.15 ms on average, after 1.59 ms of what was sent before
+gpu time: layers A 0.05 ms on average, after 4.08 ms of what was sent before
+gpu time: 2d A 0.24 ms on average, after 14.74 ms of what was sent before
+sound: 0 times ran dry, 20 ms queued, 34.68 ms catching the driver up on the game's thread, 9.55 ms in the driver, in the last second
+khdays-native: frame 5040, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 20 waits, 677.3 ms running, 323.1 ms waiting in the last second, longest 38.4 ms
+gpu time: layers B 0.05 ms on average, after 4.70 ms of what was sent before
+gpu time: 2d B 0.19 ms on average, after 11.63 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.02 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 118.43 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 21 ms queued, 39.03 ms catching the driver up on the game's thread, 10.24 ms in the driver, in the last second
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+khdays-native: frame 5100, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: one 0.21 ms on average, after 1.90 ms of what was sent before
+wait: 21 waits, 711.8 ms running, 335.9 ms waiting in the last second, longest 38.9 ms
+display: 5.16 ms 2D (engine A 1.20, with its records), 1.76 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.1 (at most 1), palettes 0.00, OAM 0.00
+gpu time: layers A 0.06 ms on average, after 4.06 ms of what was sent before
+gpu time: 2d A 0.20 ms on average, after 15.36 ms of what was sent before
+sound: 0 times ran dry, 23 ms queued, 33.70 ms catching the driver up on the game's thread, 9.11 ms in the driver, in the last second
+khdays-native: frame 5160, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: layers B 0.05 ms on average, after 4.78 ms of what was sent before
+gpu time: 2d B 0.19 ms on average, after 11.89 ms of what was sent before
+gpu time: 3D upload 0.11 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.03 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.01 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 114.75 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+wait: 20 waits, 667.2 ms running, 341.9 ms waiting in the last second, longest 38.6 ms
+gles: 60 frames: 29.0 dispatches/frame, 2.9 copies/frame; per frame: dispatch+barrier 11.16 ms, copy 0.01 ms, submit 0.00 ms
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 25 ms queued, 38.38 ms catching the driver up on the game's thread, 9.80 ms in the driver, in the last second
+gpu time: one 0.15 ms on average, after 1.60 ms of what was sent before
+khdays-native: frame 5220, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: layers A 0.05 ms on average, after 4.20 ms of what was sent before
+gpu time: 2d A 0.17 ms on average, after 14.35 ms of what was sent before
+wait: 20 waits, 709.4 ms running, 327.9 ms waiting in the last second, longest 58.0 ms
+sound: 0 times ran dry, 26 ms queued, 26.52 ms catching the driver up on the game's thread, 8.89 ms in the driver, in the last second
+gpu time: layers B 0.05 ms on average, after 4.78 ms of what was sent before
+gpu time: 2d B 0.27 ms on average, after 11.79 ms of what was sent before
+gpu time: 3D upload 0.04 ms on average, after 0.01 ms of what was sent before
+gpu time: 3D shadows 0.10 ms on average, after 0.00 ms of what was sent before
+gpu time: 3D the card's rasterizer 0.02 ms on average, after 0.00 ms of what was sent before
+khdays-native: frame 5280, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: 3D polygons, some by raster3d.hlsl 0.05 ms on average, after 115.57 ms of what was sent before
+gpu time: 3D antialiasing 0.02 ms on average, after 0.00 ms of what was sent before
+wait: 21 waits, 684.7 ms running, 364.6 ms waiting in the last second, longest 38.1 ms
+gpu time: 2d 0.02 ms on average, after 0.00 ms of what was sent before
+sound: 0 times ran dry, 28 ms queued, 26.70 ms catching the driver up on the game's thread, 9.03 ms in the driver, in the last second
+gpu time: one 0.15 ms on average, after 1.65 ms of what was sent before
+gpu time: layers A 0.05 ms on average, after 4.23 ms of what was sent before
+khdays-native: frame 5340, scene 2 (object 200bdf60, pending 0 arg 0)
+gpu time: 2d A 0.21 ms on average, after 15.59 ms of what was sent before

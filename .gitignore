@@ -8,3 +8,5 @@ probe-host
 probe-arm64
 *.log
 !docs/vulkan-info-*.log
+!docs/tutprobe3.log
+!docs/tutgpu.log

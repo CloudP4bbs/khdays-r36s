@@ -15,9 +15,11 @@ guide:b16, sticks) -> Start pula cutscene e Select+Start sai do jogo; `KHDAYS_IN
 `KHDAYS_REF_SHOTS`, `KHDAYS_CHECK_SHOTS`, `KHDAYS_SHOTS_SCREENS` para diagnostico.
 Em aberto: (1) o trecho "field [dialog scene]" depois do cartao "DAY 255" (prologo) e uma cena escura do jogo
 (castelo, voz EV_E001) e o 2D do jogo esta preto nas duas telas — falta confirmar se nao falta texto do
-dialogo (o usuario: "a cena nao e preta, deveria aparecer algo"); (2) tutorial a 6 quadros/s (stalls de CPU
-de 50-300 ms, GPU 1,1 ms); (3) FPS/resolucao (1x/1x; 2x/2x ~10 fps). Historia completa em
-`docs/progresso-build.md` secoes 1-25 e `docs/instrucoes-gemini.md`.
+dialogo (o usuario: "a cena nao e preta, deveria aparecer algo"); (2) tutorial/campo lento: ~6-13 quadros/s
+porque TODO o 3D vai para o compute `raster3d.hlsl` (~75-118 ms/quadro; o shim GLES nao tem render passes,
+`native=0`) — reproduzido em ~45 s com `docs/replay-tut.input` (secao 26; o antigo "GPU 1,1 ms/quadro" era
+medicao invalida); (3) FPS/resolucao (1x/1x; 2x/2x ~10 fps). Historia completa em
+`docs/progresso-build.md` secoes 1-26 e `docs/instrucoes-gemini.md`.
 
 Nenhum arquivo do jogo está aqui: é preciso a ROM do DS (EU ou NA) do próprio usuário.
 

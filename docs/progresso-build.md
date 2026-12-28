@@ -813,3 +813,67 @@ Casando os quadros do check (session-20261227-185852.log) com a linha do tempo:
   referencia em tudo fora dos filmes (0 pixels em 300 quadros). Nao ha perda de imagem do port ali.
 - Pendencia real de desempenho: o tutorial (sessao 16:06, f80350+, 6 quadros/s com stalls de 50-300 ms de CPU
   e GPU 1,1 ms/quadro) - nao reproduzido ainda (precisa de ~22 min de replay ate la).
+
+## 26. ABERTO: campo/tutorial lento = raster3d.hlsl (compute) no GLES; repro em ~45 s, ~11 quadros/s no campo (27/12/2026, 21:5x)
+
+- **Replay sintetico `docs/replay-tut.input`** (3227 linhas): `replay-live.input` linhas 1..42 (indices 0..41,
+  SEM o `k 3750 8` que pausa) + pulsos de A (`i R 1 1 ...`, solta em R+4) a cada 12 reads, R=860..19988
+  (~2,5 A/s), sem START. No cartao: `/roms/khdays/replay-tut.input`.
+  `KHDAYS_REPLAY=/roms/khdays/replay-tut.input KHDAYS_TEST_DAY=1 KHDAYS_PROFILE=1 timeout 120` -> log
+  `docs/tutprobe3.log` (521 linhas):
+  - f1650 (~27 s) `field [hud]`; f1682..2447 dialogos `field [dialog scene]`/`[dialog]` avancando com A;
+    f2462 `field [hud lower-3d]`; f2572 `field [hud mission-panel]` e fica no campo ate os 120 s.
+    A cena `tutorial [hud]` (que na sessao 16:06 abre em f80350) NAO apareceu em 120 s: nenhuma leitura de
+    `UI/tutorial/root_en.s.z` no log. Falta tempo/entrada ou o script do tutorial so abre no fluxo normal do
+    dia 1 (o `KHDAYS_TEST_DAY=1` foi setado num save que ja passou do tutorial). O campo pesado ja reproduz.
+  - No campo: 60 quadros de GPU a cada 5-6 linhas `wait:` (na abertura 60 quadros = 1 linha/s) -> **~10-12
+    quadros/s**; `wait: 11-15 waits, 785-913 ms running, 174-235 ms waiting`. `gles: 60 frames: 13.0
+    dispatches/frame, 1.3 copies/frame; per frame: dispatch+barrier 74-76 ms, copy 0.01 ms, submit 0.01 ms`
+    (uma linha com `307445734330.03 ms` = wrap de contador unsigned de ns no stats, inofensivo).
+- **Onde vai o tempo** - `KHDAYS_GPU_TIME=10 KHDAYS_PROFILE=1 timeout 90` -> `docs/tutgpu.log` (1280 linhas):
+  - No modo GPU_TIME cada passo e' gravado, esperado com `SDL_WaitForGPUIdle` (glFinish) e submetido num command
+    buffer novo; no shim GLES os comandos ja rodam como sao gravados (gles_gpu.c: "Commands run as they are
+    recorded"). Por isso o `total` do fence da ~0,05-0,25 ms (sobra so submit) e o tempo real sai no
+    `after X ms of what was sent before` do proprio passo; e o modo fica mais lento (campo a ~5,5-6
+    quadros/s, 29 dispatches/quadro em vez de 13 - o split muda o caminho de composicao - ~170-180 ms/quadro).
+  - Campo, ultimos ciclos (media de 10 quadros):
+    `layers A` 4,1-4,2 ms; `2d A` 14,3-15,9; `layers B` 4,7-4,9; `2d B` 11,6-12,0; `2d` 0,00;
+    `3D upload` 0,01; `3D shadows` 0,00; `3D the card's rasterizer` 0,00;
+    **`3D polygons, some by raster3d.hlsl` 107-118 ms (ate 133 ms em ciclos anteriores)**;
+    `3D antialiasing` 0,00; `one` 1,6-1,9. Os passos 3D `upload/shadows/card's rasterizer` sao 0 porque
+    `native=0` (log: `host: the card's rasterizer cannot draw the 3D (): raster3d.hlsl draws it`). O
+    `2D`/`2d A`/`2d B`/`layers` somam ~35 ms **inflados** pelo glFinish/novo command buffer por passo (no
+    menu, com os mesmos valores, o modo GPU_TIME cai para ~20 quadros/s enquanto sem ele fica a 60).
+  - Comparando com o modo normal (sem GPU_TIME): 77 ms/quadro, 13 dispatches/quadro, e 74 ms desses 77
+    medidos em `dispatch+barrier` (glDispatchCompute + glMemoryBarrier) - o driver bloqueia ali esperando o
+    trabalho anterior. O raster3d (um compute por quadro) e' o maior passo de longe; os passes 2D sao baratos
+    nesse modo (menu a 60 fps com dispatch+barrier de 1-2 ms).
+- **Causa**: no shim GLES `SDL_CreateGPUGraphicsPipeline` devolve NULL
+  (`gles: the GLES backend draws no graphics pipelines (the compute paths are used)`) e
+  `SDL_BeginGPURenderPass` responde "render passes are not implemented in the GLES backend". Logo
+  `native=0` em gpu_raster3d.c e **todo** o 3D - mesmo a 1x (`internal_resolution=1`,
+  `lower_resolution=1` no settings.ini do cartao) - vai para `raster3d.hlsl`: workgroup 8x8, cada pixel do
+  tile testa todos os poligonos da lista do tile em `cover()`, sem setup compartilhado (`raster3d_cs` no
+  gles_shaders.h nao tem `shared` nem `barrier`). O `docs/RENDERING.md` (~438-447) descreve uma otimizacao
+  "8x8, poligonos do tile 8 de cada vez com memoria compartilhada" que NAO esta neste raster3d.hlsl
+  (544 linhas, sem groupshared).
+- **Correcao da secao 25**: o "GPU 1,1 ms/quadro" do tutorial (do `KHDAYS_PROFILE_GPU`, fences) e' medicao
+  invalida; o custo real do quadro e' ~75-180 ms conforme o modo, dominado pelo raster3d. O
+  `KHDAYS_PROFILE_GPU` tambem imprime `frame N: WxH ... polygons, tile entries, at most N` (gpu_raster3d.c
+  ~1708) - rodar no campo para ver quantos poligonos/entradas por tile (nao rodado ainda).
+- **Bloqueio no fim da sessao**: o R36S ficou inacessivel (ping 10.44.44.1 100% perda, ssh timeout; PC em
+  10.44.44.66 sem ARP para o aparelho, scan 10.44.44.1-10 sem resposta) - provavel descarga/bateria ou USB.
+  Testes no aparelho parados ate ele voltar.
+- **Proximo passo**:
+  1. com o aparelho de volta: rodar `replay-tut.input` por 240 s (ou achar a entrada que abre o tutorial) para
+     confirmar os numeros na cena `tutorial [hud]`; opcional `KHDAYS_PROFILE_GPU=1` no campo; instrumentar
+     gles_gpu.c para separar `glDispatchCompute` de `glMemoryBarrier` e por programa (confirmar a atribuicao
+     dos 74 ms no modo normal);
+  2. atacar o 3D: (a) implementar render passes/graphics pipelines no shim GLES para ligar o `gpu_native3d.c`
+     (o GLSL ES de `native3d_*_vs/_ps` ja esta em gles_shaders.h; faltam SDL_CreateGPUShader vs/ps,
+     SDL_CreateGPUGraphicsPipeline, Begin/EndGPURenderPass com FBO (color3d/attr3d R32UI + depth/stencil),
+     Bind*, Push*UniformData, DrawGPUPrimitives, SetGPUStencilReference); ou (b) otimizar raster3d.hlsl para
+     Mali (indice por tile com setup compartilhado / tiles menores / menos poligonos por pixel) e regerar o
+     GLSL (build_shaders_gles.py precisa spirv-cross + glslangValidator; o SPIR-V vem de build_shaders.py
+     com dxc); (c) ver as estatisticas de poligonos/tile do KHDAYS_PROFILE_GPU.
+- Artefatos no repo: `docs/tutprobe3.log`, `docs/tutgpu.log`, `docs/replay-tut.input`.

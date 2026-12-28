@@ -1,0 +1,521 @@
+khdays-native: working folder: the one it was started in (it has data/extracted)
+mods: none in mods
+replay: /roms/khdays/replay-tut.input, 3231 changes up to read 19992, 0 clock readings
+ui: text on, hud on, pause on, camp off, save off, mission off, shop off
+log: this session's log is saves/logs/session-20261227-193923.log (F12 marks it)
+gles: Mali-G31, OpenGL ES 3.2 v1.r13p0-01rel0.8747d14aec16ec21ac2b2da252c4ec5f
+host: the picture goes through the graphics card: opengles on Mali-G31 (driver OpenGL ES)
+gles: program binary cache on (saves/gles-cache, format 0x8f61, 1 formats)
+gles: program from the cache: 131616-718d3cfeecbd188e (131616 B), 0.8 ms
+gles: program from the cache: 18944-42f9e2b1af948f14 (18944 B), 0.2 ms
+gles: program from the cache: 21124-17d6991430e29011 (21124 B), 0.1 ms
+gles: program from the cache: 4060-27d372afaaff8f02 (4060 B), 0.0 ms
+gles: program from the cache: 16236-5fc9d5831b153a61 (16236 B), 0.1 ms
+host: the plain polygons' shaders cannot be made (gles: the GLES backend draws no graphics pipelines (the compute paths are used)): drawn as the others
+gles: program from the cache: 6468-b8930a5016a01e07 (6468 B), 0.0 ms
+gles: program from the cache: 6268-5d8c83b90ad37240 (6268 B), 0.0 ms
+gles: program from the cache: 3808-c3b37afc34ab4f5a (3808 B), 0.0 ms
+host: the card's rasterizer cannot draw the 3D (): raster3d.hlsl draws it
+gles: program from the cache: 259152-3b3b82c29bce3687 (259152 B), 1.5 ms
+host: the 2D's shader, part split: made
+gles: program from the cache: 219080-8c388033f9be7519 (219080 B), 1.2 ms
+host: the 2D's shader, part plain: made
+gles: program from the cache: 3224-2fdad7a269987f1f (3224 B), 0.0 ms
+gles: program from the cache: 104752-4a90ed3f5cd46715 (104752 B), 0.6 ms
+gles: program from the cache: 77128-6d9e76873eef64f3 (77128 B), 0.4 ms
+gles: program from the cache: 3124-c1e26931443f5560 (3124 B), 0.0 ms
+gles: program from the cache: 20288-cb45eda0311d91f6 (20288 B), 0.1 ms
+gles: program from the cache: 10136-5a99eeb221f65cd9 (10136 B), 0.1 ms
+gles: program from the cache: 9784-91b66a52bd3e773d (9784 B), 0.1 ms
+gles: program from the cache: 2116-29b4ee9bc9d2a851 (2116 B), 0.0 ms
+gles: program from the cache: 47864-0cbd9c4855329ded (47864 B), 0.3 ms
+gles: program from the cache: 90220-807011f1862b6473 (90220 B), 0.5 ms
+gles: program from the cache: 30732-6c61a662387891ca (30732 B), 0.2 ms
+host: the animated pictures' quads: refused (gles: the GLES backend draws no graphics pipelines (the compute paths are used)); worked out texel by texel
+host: the 2D is the port's own renderer's
+input: the pad's mapping had no Start/Select; fields added:,start:b13,back:b12,guide:b16,leftstick:b14,rightstick:b15
+host: gamepad connected: GO-Super Gamepad (playing)
+textures: HD parts 3 (KHDAYS_HD_PARTS=)
+one screen: frame 0, intro []
+wait: 1 waits, 0.0 ms running, 0.0 ms waiting in the last second, longest 0.0 ms
+files: 118 reads, 204399 bytes, 1.6 ms; card: 0 commands, 0 bytes, in the last second
+host: the 2D a DS dot at a time (KHDAYS_2D_SPARSE): on
+khdays-native: frame 3, scene 0 (object 00000000, pending 1 arg 0)
+mods: none in mods
+khdays-native: frame 7, scene 1 (object 200bdf60, pending 0 arg 0)
+khdays-native: frame 60, scene 1 (object 200bdf60, pending 0 arg 0)
+sound: 0 times ran dry, 32 ms queued, 0.62 ms catching the driver up on the game's thread, 4.02 ms in the driver, in the last second
+wait: 57 waits, 71.7 ms running, 940.1 ms waiting in the last second, longest 60.8 ms
+files: 243 reads, 156797 bytes, 2.6 ms; card: 0 commands, 0 bytes, in the last second
+gles: 60 frames: 2.1 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 3.37 ms, copy 0.01 ms, submit 0.02 ms
+khdays-native: frame 120, scene 1 (object 200bdf60, pending 0 arg 0)
+sound: 0 times ran dry, 33 ms queued, 1.03 ms catching the driver up on the game's thread, 4.07 ms in the driver, in the last second
+wait: 60 waits, 9.5 ms running, 993.9 ms waiting in the last second, longest 0.6 ms
+gles: 60 frames: 1.6 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 0.95 ms, copy 0.01 ms, submit 0.02 ms
+sound: 0 times ran dry, 35 ms queued, 1.44 ms catching the driver up on the game's thread, 4.05 ms in the driver, in the last second
+khdays-native: frame 180, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 9.0 ms running, 994.1 ms waiting in the last second, longest 0.4 ms
+gles: 60 frames: 2.0 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 1.16 ms, copy 0.01 ms, submit 0.02 ms
+sound: 0 times ran dry, 37 ms queued, 0.43 ms catching the driver up on the game's thread, 3.83 ms in the driver, in the last second
+khdays-native: frame 240, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 13.3 ms running, 990.0 ms waiting in the last second, longest 4.1 ms
+gles: 60 frames: 2.0 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 0.67 ms, copy 0.01 ms, submit 0.01 ms
+sound: 0 times ran dry, 38 ms queued, 1.31 ms catching the driver up on the game's thread, 3.88 ms in the driver, in the last second
+display: 1.54 ms 2D (engine A 1.05, with its records), 0.72 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.3 (at most 31), palettes 0.01, OAM 0.01
+khdays-native: frame 300, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 9.3 ms running, 993.8 ms waiting in the last second, longest 0.4 ms
+gles: 60 frames: 1.6 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 0.67 ms, copy 0.01 ms, submit 0.02 ms
+sound: 0 times ran dry, 39 ms queued, 1.23 ms catching the driver up on the game's thread, 3.98 ms in the driver, in the last second
+khdays-native: frame 360, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 9.4 ms running, 993.3 ms waiting in the last second, longest 0.4 ms
+gles: 60 frames: 2.0 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 1.45 ms, copy 0.01 ms, submit 0.02 ms
+sound: 0 times ran dry, 41 ms queued, 0.50 ms catching the driver up on the game's thread, 3.98 ms in the driver, in the last second
+khdays-native: frame 420, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 12.2 ms running, 990.4 ms waiting in the last second, longest 3.3 ms
+gles: 60 frames: 2.0 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 1.14 ms, copy 0.01 ms, submit 0.02 ms
+sound: 0 times ran dry, 43 ms queued, 0.81 ms catching the driver up on the game's thread, 3.85 ms in the driver, in the last second
+khdays-native: frame 480, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 9.3 ms running, 993.4 ms waiting in the last second, longest 0.4 ms
+gles: 60 frames: 1.6 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 0.58 ms, copy 0.01 ms, submit 0.01 ms
+sound: 0 times ran dry, 21 ms queued, 0.60 ms catching the driver up on the game's thread, 3.91 ms in the driver, in the last second
+khdays-native: frame 540, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 8.8 ms running, 994.2 ms waiting in the last second, longest 0.4 ms
+gles: 60 frames: 2.0 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 0.69 ms, copy 0.01 ms, submit 0.01 ms
+one screen: frame 595, title []
+sound: 0 times ran dry, 22 ms queued, 0.78 ms catching the driver up on the game's thread, 4.55 ms in the driver, in the last second
+khdays-native: frame 600, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 35 waits, 493.1 ms running, 511.5 ms waiting in the last second, longest 469.9 ms
+files: 17 reads, 11328 bytes, 1.4 ms; card: 0 commands, 0 bytes, in the last second
+gles: 60 frames: 1.6 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 0.71 ms, copy 0.01 ms, submit 0.02 ms
+display: 1.37 ms 2D (engine A 0.94, with its records), 0.70 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.1 (at most 34), palettes 0.00, OAM 0.01
+sound: 0 times ran dry, 24 ms queued, 2.82 ms catching the driver up on the game's thread, 5.66 ms in the driver, in the last second
+khdays-native: frame 660, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 101 waits, 69.8 ms running, 932.0 ms waiting in the last second, longest 5.5 ms
+files: 128 reads, 65536 bytes, 12.9 ms; card: 0 commands, 0 bytes, in the last second
+host: 300 frames drawn, 363 frames the game showed not drawn; 0 at internal resolution 1, prepared in 0.00 ms on average, 0.00 at most
+gles: 60 frames: 1.7 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 2.21 ms, copy 0.01 ms, submit 0.02 ms
+sound: 0 times ran dry, 26 ms queued, 2.59 ms catching the driver up on the game's thread, 5.44 ms in the driver, in the last second
+khdays-native: frame 720, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 104 waits, 56.0 ms running, 946.4 ms waiting in the last second, longest 4.6 ms
+files: 128 reads, 65536 bytes, 12.4 ms; card: 0 commands, 0 bytes, in the last second
+one screen: frame 743, title [title-lit]
+gles: 60 frames: 2.1 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 1.37 ms, copy 0.01 ms, submit 0.02 ms
+sound: 0 times ran dry, 27 ms queued, 3.65 ms catching the driver up on the game's thread, 5.37 ms in the driver, in the last second
+khdays-native: frame 780, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 100 waits, 99.2 ms running, 905.3 ms waiting in the last second, longest 24.1 ms
+files: 292 reads, 145403 bytes, 15.4 ms; card: 0 commands, 0 bytes, in the last second
+sound: 0 times ran dry, 28 ms queued, 3.36 ms catching the driver up on the game's thread, 5.27 ms in the driver, in the last second
+khdays-native: frame 840, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 102 waits, 55.7 ms running, 948.3 ms waiting in the last second, longest 5.1 ms
+files: 128 reads, 65536 bytes, 12.1 ms; card: 0 commands, 0 bytes, in the last second
+gles: 60 frames: 2.2 dispatches/frame, 1.1 copies/frame; per frame: dispatch+barrier 1.26 ms, copy 0.01 ms, submit 0.02 ms
+sound: 0 times ran dry, 30 ms queued, 4.16 ms catching the driver up on the game's thread, 5.45 ms in the driver, in the last second
+khdays-native: frame 900, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 98 waits, 75.4 ms running, 926.7 ms waiting in the last second, longest 6.8 ms
+files: 128 reads, 65536 bytes, 12.0 ms; card: 0 commands, 0 bytes, in the last second
+gles: 60 frames: 1.8 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 0.88 ms, copy 0.01 ms, submit 0.02 ms
+display: 1.85 ms 2D (engine A 1.05, with its records), 0.74 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.1 (at most 9), palettes 0.01, OAM 0.12
+sound: 0 times ran dry, 32 ms queued, 3.52 ms catching the driver up on the game's thread, 5.09 ms in the driver, in the last second
+khdays-native: frame 960, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 96 waits, 66.2 ms running, 937.9 ms waiting in the last second, longest 6.9 ms
+files: 130 reads, 66560 bytes, 12.7 ms; card: 0 commands, 0 bytes, in the last second
+gles: 60 frames: 1.9 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 1.11 ms, copy 0.01 ms, submit 0.02 ms
+sound: 0 times ran dry, 33 ms queued, 2.81 ms catching the driver up on the game's thread, 5.84 ms in the driver, in the last second
+khdays-native: frame 1020, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 99 waits, 65.3 ms running, 935.9 ms waiting in the last second, longest 6.9 ms
+files: 128 reads, 65536 bytes, 11.6 ms; card: 0 commands, 0 bytes, in the last second
+gles: 60 frames: 1.9 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 0.88 ms, copy 0.01 ms, submit 0.02 ms
+sound: 0 times ran dry, 35 ms queued, 2.57 ms catching the driver up on the game's thread, 5.25 ms in the driver, in the last second
+khdays-native: frame 1080, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 101 waits, 53.1 ms running, 949.1 ms waiting in the last second, longest 5.2 ms
+files: 128 reads, 65536 bytes, 11.2 ms; card: 0 commands, 0 bytes, in the last second
+gles: 60 frames: 1.9 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 0.88 ms, copy 0.01 ms, submit 0.02 ms
+sound: 0 times ran dry, 36 ms queued, 2.30 ms catching the driver up on the game's thread, 5.28 ms in the driver, in the last second
+khdays-native: frame 1140, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 102 waits, 50.0 ms running, 952.9 ms waiting in the last second, longest 4.7 ms
+files: 128 reads, 65536 bytes, 11.6 ms; card: 0 commands, 0 bytes, in the last second
+sound: 0 times ran dry, 38 ms queued, 5.77 ms catching the driver up on the game's thread, 5.63 ms in the driver, in the last second
+khdays-native: frame 1200, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 114 waits, 81.8 ms running, 921.5 ms waiting in the last second, longest 5.7 ms
+files: 203 reads, 73864 bytes, 15.8 ms; card: 0 commands, 0 bytes, in the last second
+gles: 60 frames: 1.9 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 0.92 ms, copy 0.01 ms, submit 0.03 ms
+display: 2.07 ms 2D (engine A 1.05, with its records), 0.66 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.0 (at most 5), palettes 0.00, OAM 0.17
+sound: 0 times ran dry, 17 ms queued, 11.97 ms catching the driver up on the game's thread, 8.32 ms in the driver, in the last second
+khdays-native: frame 1260, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 202 waits, 152.5 ms running, 848.1 ms waiting in the last second, longest 6.6 ms
+files: 614 reads, 106136 bytes, 39.3 ms; card: 0 commands, 0 bytes, in the last second
+gles: 60 frames: 2.2 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 1.57 ms, copy 0.01 ms, submit 0.02 ms
+sound: 0 times ran dry, 41 ms queued, 10.28 ms catching the driver up on the game's thread, 8.28 ms in the driver, in the last second
+khdays-native: frame 1320, scene 1 (object 200bdf60, pending 0 arg 0)
+wait: 201 waits, 160.7 ms running, 841.9 ms waiting in the last second, longest 17.2 ms
+files: 502 reads, 52120 bytes, 35.4 ms; card: 0 commands, 0 bytes, in the last second
+khdays-native: frame 1342, scene 11 (object 200bdf60, pending 0 arg 0)
+one screen: frame 1344, movie []
+gles: 60 frames: 1.7 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 2.45 ms, copy 0.01 ms, submit 0.03 ms
+sound: 0 times ran dry, 20 ms queued, 3.29 ms catching the driver up on the game's thread, 4.84 ms in the driver, in the last second
+khdays-native: frame 1380, scene 11 (object 200bdf60, pending 0 arg 0)
+wait: 56 waits, 309.7 ms running, 695.5 ms waiting in the last second, longest 234.3 ms
+files: 824 reads, 792777 bytes, 7.9 ms; card: 0 commands, 0 bytes, in the last second
+video: 19 frames, decode 48.4 ms, blit 6.9 ms, in the last second
+khdays-native: frame 1428, scene 5 (object 200bdf60, pending 0 arg 0)
+one screen: frame 1428, day-counter []
+sound: 0 times ran dry, 20 ms queued, 1.11 ms catching the driver up on the game's thread, 5.33 ms in the driver, in the last second
+khdays-native: frame 1440, scene 5 (object 200bdf60, pending 0 arg 0)
+wait: 65 waits, 176.0 ms running, 825.8 ms waiting in the last second, longest 85.7 ms
+files: 43 reads, 131464 bytes, 2.1 ms; card: 0 commands, 0 bytes, in the last second
+video: 10 frames, decode 30.9 ms, blit 7.3 ms, in the last second
+gles: 60 frames: 2.5 dispatches/frame, 1.2 copies/frame; per frame: dispatch+barrier 4.06 ms, copy 0.01 ms, submit 0.02 ms
+host: 300 frames drawn, 436 frames the game showed not drawn; 0 at internal resolution 1, prepared in 0.00 ms on average, 0.00 at most
+sound: 0 times ran dry, 23 ms queued, 1.03 ms catching the driver up on the game's thread, 3.92 ms in the driver, in the last second
+khdays-native: frame 1500, scene 5 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 18.8 ms running, 984.9 ms waiting in the last second, longest 1.0 ms
+gles: 60 frames: 2.0 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 1.92 ms, copy 0.01 ms, submit 0.02 ms
+display: 1.68 ms 2D (engine A 0.86, with its records), 0.68 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 3.0 (at most 95), palettes 0.01, OAM 0.23
+sound: 0 times ran dry, 24 ms queued, 0.88 ms catching the driver up on the game's thread, 3.75 ms in the driver, in the last second
+khdays-native: frame 1560, scene 5 (object 200bdf60, pending 0 arg 0)
+wait: 60 waits, 17.4 ms running, 985.6 ms waiting in the last second, longest 0.7 ms
+sound: 0 times ran dry, 26 ms queued, 0.83 ms catching the driver up on the game's thread, 4.34 ms in the driver, in the last second
+khdays-native: frame 1620, scene 5 (object 200bdf60, pending 0 arg 0)
+gles: 60 frames: 2.0 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 1.63 ms, copy 0.01 ms, submit 0.02 ms
+wait: 60 waits, 18.9 ms running, 984.2 ms waiting in the last second, longest 1.3 ms
+files: 9 reads, 5864 bytes, 0.1 ms; card: 0 commands, 0 bytes, in the last second
+scene: KHDAYS_TEST_DAY: day 1
+one screen: frame 1650, field [hud]
+khdays-native: frame 1651, scene 2 (object 200bdf60, pending 0 arg 0)
+sound: 0 times ran dry, 28 ms queued, 2.35 ms catching the driver up on the game's thread, 4.29 ms in the driver, in the last second
+khdays-native: frame 1680, scene 2 (object 200bdf60, pending 0 arg 0)
+one screen: frame 1682, field [dialog scene]
+wait: 53 waits, 251.1 ms running, 754.9 ms waiting in the last second, longest 41.5 ms
+files: 964 reads, 801700 bytes, 10.1 ms; card: 0 commands, 0 bytes, in the last second
+sound: 0 times ran dry, 28 ms queued, 7.03 ms catching the driver up on the game's thread, 6.99 ms in the driver, in the last second
+khdays-native: frame 1740, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 44 waits, 444.4 ms running, 556.7 ms waiting in the last second, longest 22.3 ms
+sound: 0 times ran dry, 30 ms queued, 7.49 ms catching the driver up on the game's thread, 6.74 ms in the driver, in the last second
+khdays-native: frame 1800, scene 2 (object 200bdf60, pending 0 arg 0)
+one screen: frame 1800, field [dialog]
+gles: 60 frames: 2.3 dispatches/frame, 1.0 copies/frame; per frame: dispatch+barrier 2.77 ms, copy 0.01 ms, submit 0.02 ms
+wait: 42 waits, 443.0 ms running, 560.1 ms waiting in the last second, longest 17.8 ms
+files: 35 reads, 22152 bytes, 0.3 ms; card: 0 commands, 0 bytes, in the last second
+one screen: frame 1806, field [dialog scene]
+one screen: frame 1831, field [dialog]
+one screen: frame 1838, field [dialog scene]
+one screen: frame 1845, field [dialog]
+one screen: frame 1852, field [dialog scene]
+sound: 0 times ran dry, 31 ms queued, 11.04 ms catching the driver up on the game's thread, 7.80 ms in the driver, in the last second
+display: 2.23 ms 2D (engine A 0.96, with its records), 1.01 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.4 (at most 50), palettes 0.01, OAM 0.01
+khdays-native: frame 1860, scene 2 (object 200bdf60, pending 0 arg 0)
+one screen: frame 1859, field [dialog]
+wait: 35 waits, 560.6 ms running, 461.4 ms waiting in the last second, longest 39.9 ms
+one screen: frame 1866, field [dialog scene]
+one screen: frame 1873, field [dialog]
+one screen: frame 1880, field [dialog scene]
+one screen: frame 1901, field [dialog]
+one screen: frame 1908, field [dialog scene]
+sound: 0 times ran dry, 34 ms queued, 15.22 ms catching the driver up on the game's thread, 8.21 ms in the driver, in the last second
+one screen: frame 1915, field [dialog]
+khdays-native: frame 1920, scene 2 (object 200bdf60, pending 0 arg 0)
+one screen: frame 1922, field [dialog scene]
+wait: 37 waits, 522.6 ms running, 512.8 ms waiting in the last second, longest 22.6 ms
+files: 19 reads, 8650 bytes, 0.2 ms; card: 0 commands, 0 bytes, in the last second
+one screen: frame 1929, field [dialog]
+one screen: frame 1936, field [dialog scene]
+one screen: frame 1957, field [dialog]
+sound: 0 times ran dry, 34 ms queued, 13.22 ms catching the driver up on the game's thread, 8.53 ms in the driver, in the last second
+khdays-native: frame 1980, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 31 waits, 575.5 ms running, 444.5 ms waiting in the last second, longest 24.5 ms
+one screen: frame 1989, field [dialog scene]
+gles: 60 frames: 2.0 dispatches/frame, 1.1 copies/frame; per frame: dispatch+barrier 1.14 ms, copy 0.01 ms, submit 0.02 ms
+sound: 0 times ran dry, 36 ms queued, 16.31 ms catching the driver up on the game's thread, 9.46 ms in the driver, in the last second
+khdays-native: frame 2040, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 34 waits, 553.4 ms running, 468.6 ms waiting in the last second, longest 27.7 ms
+files: 10 reads, 9915 bytes, 0.1 ms; card: 0 commands, 0 bytes, in the last second
+sound: 0 times ran dry, 37 ms queued, 12.94 ms catching the driver up on the game's thread, 7.84 ms in the driver, in the last second
+khdays-native: frame 2100, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 33 waits, 546.2 ms running, 455.6 ms waiting in the last second, longest 22.7 ms
+files: 10 reads, 9915 bytes, 0.1 ms; card: 0 commands, 0 bytes, in the last second
+one screen: frame 2115, field [dialog]
+one screen: frame 2126, field [dialog scene]
+sound: 0 times ran dry, 39 ms queued, 17.70 ms catching the driver up on the game's thread, 9.13 ms in the driver, in the last second
+display: 2.95 ms 2D (engine A 1.08, with its records), 1.38 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.2 (at most 4), palettes 0.02, OAM 0.00
+khdays-native: frame 2160, scene 2 (object 200bdf60, pending 0 arg 0)
+one screen: frame 2159, field [dialog]
+wait: 30 waits, 588.3 ms running, 414.9 ms waiting in the last second, longest 22.5 ms
+one screen: frame 2190, field [dialog scene]
+one screen: frame 2203, field [dialog]
+sound: 0 times ran dry, 18 ms queued, 25.57 ms catching the driver up on the game's thread, 9.94 ms in the driver, in the last second
+one screen: frame 2216, field [dialog scene]
+khdays-native: frame 2220, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 29 waits, 633.7 ms running, 368.0 ms waiting in the last second, longest 45.8 ms
+files: 3 reads, 725 bytes, 0.9 ms; card: 0 commands, 0 bytes, in the last second
+one screen: frame 2227, field [dialog]
+one screen: frame 2238, field [dialog scene]
+one screen: frame 2259, field [dialog]
+sound: 0 times ran dry, 43 ms queued, 29.05 ms catching the driver up on the game's thread, 10.21 ms in the driver, in the last second
+khdays-native: frame 2280, scene 2 (object 200bdf60, pending 0 arg 0)
+one screen: frame 2280, field [dialog scene]
+wait: 30 waits, 641.4 ms running, 363.1 ms waiting in the last second, longest 23.6 ms
+files: 3 reads, 725 bytes, 0.0 ms; card: 0 commands, 0 bytes, in the last second
+one screen: frame 2291, field [dialog]
+one screen: frame 2302, field [dialog scene]
+one screen: frame 2313, field [dialog]
+one screen: frame 2324, field [dialog scene]
+sound: 0 times ran dry, 21 ms queued, 28.93 ms catching the driver up on the game's thread, 9.88 ms in the driver, in the last second
+khdays-native: frame 2340, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 30 waits, 638.1 ms running, 362.7 ms waiting in the last second, longest 24.8 ms
+gles: 60 frames: 2.0 dispatches/frame, 1.1 copies/frame; per frame: dispatch+barrier 1.61 ms, copy 0.03 ms, submit 0.03 ms
+one screen: frame 2385, field [dialog]
+sound: 0 times ran dry, 22 ms queued, 29.77 ms catching the driver up on the game's thread, 10.51 ms in the driver, in the last second
+one screen: frame 2394, field [dialog scene]
+khdays-native: frame 2400, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 30 waits, 652.0 ms running, 355.0 ms waiting in the last second, longest 26.1 ms
+one screen: frame 2423, field [dialog]
+sound: 0 times ran dry, 24 ms queued, 27.98 ms catching the driver up on the game's thread, 9.72 ms in the driver, in the last second
+one screen: frame 2447, field [dialog scene]
+display: 2.88 ms 2D (engine A 1.01, with its records), 1.33 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.3 (at most 92), palettes 0.01, OAM 0.00
+khdays-native: frame 2460, scene 2 (object 200bdf60, pending 0 arg 0)
+one screen: frame 2462, field [hud lower-3d]
+wait: 38 waits, 887.7 ms running, 510.9 ms waiting in the last second, longest 437.7 ms
+files: 816 reads, 557700 bytes, 31.5 ms; card: 0 commands, 0 bytes, in the last second
+io: a DMA read from outside the bus into 0x06000980; its value is not known, the destination is left unchanged
+sound: 0 times ran dry, 26 ms queued, 32.33 ms catching the driver up on the game's thread, 10.13 ms in the driver, in the last second
+wait: 25 waits, 756.7 ms running, 270.1 ms waiting in the last second, longest 276.4 ms
+files: 825 reads, 393628 bytes, 12.7 ms; card: 0 commands, 0 bytes, in the last second
+sound: 0 times ran dry, 25 ms queued, 39.23 ms catching the driver up on the game's thread, 10.24 ms in the driver, in the last second
+one screen: frame 2572, field [hud mission-panel]
+khdays-native: frame 2580, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 22 waits, 768.0 ms running, 275.7 ms waiting in the last second, longest 64.7 ms
+files: 13 reads, 8204 bytes, 0.6 ms; card: 0 commands, 0 bytes, in the last second
+sound: 0 times ran dry, 28 ms queued, 35.87 ms catching the driver up on the game's thread, 10.54 ms in the driver, in the last second
+khdays-native: frame 2640, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 19 waits, 725.2 ms running, 300.4 ms waiting in the last second, longest 57.3 ms
+sound: 0 times ran dry, 29 ms queued, 32.33 ms catching the driver up on the game's thread, 9.94 ms in the driver, in the last second
+khdays-native: frame 2700, scene 2 (object 200bdf60, pending 0 arg 0)
+gles: 60 frames: 9.6 dispatches/frame, 1.1 copies/frame; per frame: dispatch+barrier 35.06 ms, copy 0.01 ms, submit 0.03 ms
+wait: 20 waits, 723.4 ms running, 317.6 ms waiting in the last second, longest 52.9 ms
+sound: 0 times ran dry, 31 ms queued, 32.91 ms catching the driver up on the game's thread, 11.22 ms in the driver, in the last second
+khdays-native: frame 2760, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 19 waits, 753.1 ms running, 276.3 ms waiting in the last second, longest 55.2 ms
+sound: 0 times ran dry, 33 ms queued, 44.49 ms catching the driver up on the game's thread, 10.60 ms in the driver, in the last second
+khdays-native: frame 2820, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 18 waits, 739.1 ms running, 285.3 ms waiting in the last second, longest 69.0 ms
+sound: 0 times ran dry, 34 ms queued, 42.64 ms catching the driver up on the game's thread, 11.04 ms in the driver, in the last second
+display: 3.70 ms 2D (engine A 0.95, with its records), 1.54 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 1.1 (at most 50), palettes 0.01, OAM 0.00
+wait: 19 waits, 755.9 ms running, 288.1 ms waiting in the last second, longest 52.7 ms
+sound: 0 times ran dry, 35 ms queued, 41.53 ms catching the driver up on the game's thread, 10.11 ms in the driver, in the last second
+khdays-native: frame 2940, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 18 waits, 771.0 ms running, 271.6 ms waiting in the last second, longest 67.9 ms
+sound: 0 times ran dry, 37 ms queued, 53.81 ms catching the driver up on the game's thread, 11.49 ms in the driver, in the last second
+wait: 18 waits, 752.9 ms running, 286.0 ms waiting in the last second, longest 58.6 ms
+sound: 0 times ran dry, 39 ms queued, 46.35 ms catching the driver up on the game's thread, 11.37 ms in the driver, in the last second
+khdays-native: frame 3060, scene 2 (object 200bdf60, pending 0 arg 0)
+gles: 60 frames: 13.0 dispatches/frame, 1.3 copies/frame; per frame: dispatch+barrier 76.01 ms, copy 0.01 ms, submit 0.01 ms
+sound: 0 times ran dry, 17 ms queued, 62.73 ms catching the driver up on the game's thread, 12.31 ms in the driver, in the last second
+wait: 18 waits, 797.3 ms running, 267.5 ms waiting in the last second, longest 71.0 ms
+khdays-native: frame 3120, scene 2 (object 200bdf60, pending 0 arg 0)
+sound: 0 times ran dry, 19 ms queued, 60.57 ms catching the driver up on the game's thread, 12.05 ms in the driver, in the last second
+wait: 16 waits, 802.1 ms running, 220.4 ms waiting in the last second, longest 159.7 ms
+khdays-native: frame 3180, scene 2 (object 200bdf60, pending 0 arg 0)
+sound: 0 times ran dry, 20 ms queued, 70.70 ms catching the driver up on the game's thread, 12.47 ms in the driver, in the last second
+wait: 16 waits, 775.2 ms running, 267.0 ms waiting in the last second, longest 80.0 ms
+khdays-native: frame 3240, scene 2 (object 200bdf60, pending 0 arg 0)
+sound: 0 times ran dry, 21 ms queued, 50.49 ms catching the driver up on the game's thread, 10.89 ms in the driver, in the last second
+wait: 19 waits, 777.6 ms running, 267.9 ms waiting in the last second, longest 53.0 ms
+khdays-native: frame 3300, scene 2 (object 200bdf60, pending 0 arg 0)
+sound: 0 times ran dry, 24 ms queued, 64.33 ms catching the driver up on the game's thread, 12.86 ms in the driver, in the last second
+wait: 16 waits, 753.0 ms running, 247.3 ms waiting in the last second, longest 65.8 ms
+khdays-native: frame 3360, scene 2 (object 200bdf60, pending 0 arg 0)
+display: 5.73 ms 2D (engine A 1.31, with its records), 1.82 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.2 (at most 1), palettes 0.00, OAM 0.00
+sound: 0 times ran dry, 25 ms queued, 61.46 ms catching the driver up on the game's thread, 11.18 ms in the driver, in the last second
+wait: 18 waits, 801.7 ms running, 257.8 ms waiting in the last second, longest 68.1 ms
+gles: 60 frames: 13.0 dispatches/frame, 1.3 copies/frame; per frame: dispatch+barrier 75.59 ms, copy 0.01 ms, submit 0.01 ms
+sound: 0 times ran dry, 27 ms queued, 45.13 ms catching the driver up on the game's thread, 11.25 ms in the driver, in the last second
+wait: 18 waits, 772.5 ms running, 267.0 ms waiting in the last second, longest 62.5 ms
+sound: 0 times ran dry, 29 ms queued, 59.58 ms catching the driver up on the game's thread, 11.31 ms in the driver, in the last second
+khdays-native: frame 3540, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 19 waits, 794.5 ms running, 251.3 ms waiting in the last second, longest 53.4 ms
+sound: 0 times ran dry, 30 ms queued, 50.89 ms catching the driver up on the game's thread, 10.66 ms in the driver, in the last second
+khdays-native: frame 3600, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 17 waits, 735.9 ms running, 266.2 ms waiting in the last second, longest 54.8 ms
+sound: 0 times ran dry, 31 ms queued, 57.74 ms catching the driver up on the game's thread, 10.99 ms in the driver, in the last second
+wait: 16 waits, 782.5 ms running, 238.8 ms waiting in the last second, longest 101.7 ms
+sound: 0 times ran dry, 31 ms queued, 53.06 ms catching the driver up on the game's thread, 11.09 ms in the driver, in the last second
+khdays-native: frame 3720, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 17 waits, 755.3 ms running, 246.2 ms waiting in the last second, longest 58.1 ms
+sound: 0 times ran dry, 33 ms queued, 65.29 ms catching the driver up on the game's thread, 12.79 ms in the driver, in the last second
+wait: 17 waits, 771.8 ms running, 266.7 ms waiting in the last second, longest 73.8 ms
+gles: 60 frames: 13.0 dispatches/frame, 1.3 copies/frame; per frame: dispatch+barrier 79.45 ms, copy 0.01 ms, submit 0.02 ms
+sound: 0 times ran dry, 34 ms queued, 59.33 ms catching the driver up on the game's thread, 12.31 ms in the driver, in the last second
+khdays-native: frame 3840, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 15 waits, 798.9 ms running, 243.2 ms waiting in the last second, longest 72.5 ms
+sound: 0 times ran dry, 37 ms queued, 74.37 ms catching the driver up on the game's thread, 12.38 ms in the driver, in the last second
+wait: 17 waits, 751.6 ms running, 269.0 ms waiting in the last second, longest 67.5 ms
+display: 5.73 ms 2D (engine A 1.31, with its records), 1.79 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.1 (at most 1), palettes 0.00, OAM 0.00
+sound: 0 times ran dry, 39 ms queued, 44.18 ms catching the driver up on the game's thread, 11.39 ms in the driver, in the last second
+khdays-native: frame 3960, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 17 waits, 770.1 ms running, 249.5 ms waiting in the last second, longest 55.7 ms
+sound: 0 times ran dry, 18 ms queued, 43.19 ms catching the driver up on the game's thread, 10.52 ms in the driver, in the last second
+wait: 18 waits, 776.8 ms running, 276.0 ms waiting in the last second, longest 99.7 ms
+sound: 0 times ran dry, 18 ms queued, 38.90 ms catching the driver up on the game's thread, 10.81 ms in the driver, in the last second
+wait: 17 waits, 720.4 ms running, 281.1 ms waiting in the last second, longest 66.9 ms
+sound: 0 times ran dry, 20 ms queued, 38.32 ms catching the driver up on the game's thread, 10.34 ms in the driver, in the last second
+gles: 60 frames: 13.0 dispatches/frame, 1.3 copies/frame; per frame: dispatch+barrier 75.43 ms, copy 0.01 ms, submit 0.02 ms
+host: 300 frames drawn, 2213 frames the game showed not drawn; 0 at internal resolution 1, prepared in 0.00 ms on average, 0.00 at most
+wait: 18 waits, 771.0 ms running, 258.1 ms waiting in the last second, longest 59.6 ms
+sound: 0 times ran dry, 23 ms queued, 42.28 ms catching the driver up on the game's thread, 10.44 ms in the driver, in the last second
+khdays-native: frame 4200, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 18 waits, 720.3 ms running, 287.9 ms waiting in the last second, longest 50.2 ms
+sound: 0 times ran dry, 23 ms queued, 39.87 ms catching the driver up on the game's thread, 10.29 ms in the driver, in the last second
+khdays-native: frame 4260, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 17 waits, 744.7 ms running, 291.5 ms waiting in the last second, longest 61.2 ms
+sound: 0 times ran dry, 25 ms queued, 54.76 ms catching the driver up on the game's thread, 10.68 ms in the driver, in the last second
+khdays-native: frame 4320, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 17 waits, 728.7 ms running, 272.1 ms waiting in the last second, longest 70.0 ms
+sound: 0 times ran dry, 26 ms queued, 48.14 ms catching the driver up on the game's thread, 11.21 ms in the driver, in the last second
+wait: 14 waits, 766.6 ms running, 247.5 ms waiting in the last second, longest 94.1 ms
+sound: 0 times ran dry, 28 ms queued, 44.26 ms catching the driver up on the game's thread, 11.09 ms in the driver, in the last second
+display: 5.96 ms 2D (engine A 1.36, with its records), 1.91 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.1 (at most 1), palettes 0.00, OAM 0.00
+khdays-native: frame 4440, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 18 waits, 759.8 ms running, 287.1 ms waiting in the last second, longest 52.9 ms
+sound: 0 times ran dry, 30 ms queued, 35.52 ms catching the driver up on the game's thread, 10.30 ms in the driver, in the last second
+khdays-native: frame 4500, scene 2 (object 200bdf60, pending 0 arg 0)
+gles: 60 frames: 13.0 dispatches/frame, 1.3 copies/frame; per frame: dispatch+barrier 307445734333.99 ms, copy 0.01 ms, submit 0.03 ms
+wait: 18 waits, 737.3 ms running, 286.9 ms waiting in the last second, longest 86.5 ms
+sound: 0 times ran dry, 32 ms queued, 36.73 ms catching the driver up on the game's thread, 9.49 ms in the driver, in the last second
+wait: 17 waits, 740.9 ms running, 284.4 ms waiting in the last second, longest 53.2 ms
+sound: 0 times ran dry, 33 ms queued, 48.34 ms catching the driver up on the game's thread, 11.15 ms in the driver, in the last second
+khdays-native: frame 4620, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 16 waits, 731.5 ms running, 278.0 ms waiting in the last second, longest 86.9 ms
+sound: 0 times ran dry, 34 ms queued, 44.23 ms catching the driver up on the game's thread, 10.84 ms in the driver, in the last second
+khdays-native: frame 4680, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 17 waits, 798.9 ms running, 253.7 ms waiting in the last second, longest 83.9 ms
+sound: 0 times ran dry, 36 ms queued, 49.45 ms catching the driver up on the game's thread, 11.11 ms in the driver, in the last second
+khdays-native: frame 4740, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 17 waits, 761.9 ms running, 266.6 ms waiting in the last second, longest 54.4 ms
+sound: 0 times ran dry, 38 ms queued, 47.89 ms catching the driver up on the game's thread, 10.56 ms in the driver, in the last second
+wait: 17 waits, 816.5 ms running, 286.1 ms waiting in the last second, longest 82.3 ms
+sound: 0 times ran dry, 39 ms queued, 45.42 ms catching the driver up on the game's thread, 10.64 ms in the driver, in the last second
+gles: 60 frames: 13.0 dispatches/frame, 1.3 copies/frame; per frame: dispatch+barrier 69.99 ms, copy 0.01 ms, submit 0.01 ms
+khdays-native: frame 4860, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 16 waits, 754.7 ms running, 270.0 ms waiting in the last second, longest 65.1 ms
+sound: 0 times ran dry, 17 ms queued, 62.39 ms catching the driver up on the game's thread, 11.91 ms in the driver, in the last second
+khdays-native: frame 4920, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 18 waits, 787.1 ms running, 260.0 ms waiting in the last second, longest 55.1 ms
+sound: 0 times ran dry, 19 ms queued, 59.68 ms catching the driver up on the game's thread, 10.79 ms in the driver, in the last second
+display: 5.93 ms 2D (engine A 1.37, with its records), 1.83 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.2 (at most 1), palettes 0.00, OAM 0.00
+wait: 15 waits, 782.5 ms running, 254.6 ms waiting in the last second, longest 100.1 ms
+sound: 0 times ran dry, 20 ms queued, 74.16 ms catching the driver up on the game's thread, 11.40 ms in the driver, in the last second
+sound: 0 times ran dry, 22 ms queued, 72.10 ms catching the driver up on the game's thread, 11.28 ms in the driver, in the last second
+wait: 16 waits, 798.0 ms running, 235.8 ms waiting in the last second, longest 71.7 ms
+khdays-native: frame 5100, scene 2 (object 200bdf60, pending 0 arg 0)
+sound: 0 times ran dry, 23 ms queued, 54.54 ms catching the driver up on the game's thread, 11.46 ms in the driver, in the last second
+wait: 17 waits, 760.9 ms running, 292.0 ms waiting in the last second, longest 65.5 ms
+gles: 60 frames: 13.0 dispatches/frame, 1.3 copies/frame; per frame: dispatch+barrier 74.51 ms, copy 0.01 ms, submit 0.02 ms
+sound: 0 times ran dry, 25 ms queued, 60.35 ms catching the driver up on the game's thread, 11.45 ms in the driver, in the last second
+wait: 15 waits, 790.1 ms running, 231.1 ms waiting in the last second, longest 71.1 ms
+khdays-native: frame 5220, scene 2 (object 200bdf60, pending 0 arg 0)
+sound: 0 times ran dry, 26 ms queued, 36.96 ms catching the driver up on the game's thread, 10.10 ms in the driver, in the last second
+wait: 18 waits, 730.0 ms running, 290.0 ms waiting in the last second, longest 50.6 ms
+khdays-native: frame 5280, scene 2 (object 200bdf60, pending 0 arg 0)
+sound: 0 times ran dry, 28 ms queued, 42.63 ms catching the driver up on the game's thread, 11.02 ms in the driver, in the last second
+wait: 17 waits, 782.5 ms running, 295.1 ms waiting in the last second, longest 68.7 ms
+khdays-native: frame 5340, scene 2 (object 200bdf60, pending 0 arg 0)
+sound: 0 times ran dry, 29 ms queued, 40.64 ms catching the driver up on the game's thread, 10.36 ms in the driver, in the last second
+wait: 17 waits, 717.0 ms running, 308.6 ms waiting in the last second, longest 50.5 ms
+khdays-native: frame 5400, scene 2 (object 200bdf60, pending 0 arg 0)
+sound: 0 times ran dry, 32 ms queued, 54.41 ms catching the driver up on the game's thread, 10.83 ms in the driver, in the last second
+wait: 16 waits, 749.6 ms running, 274.9 ms waiting in the last second, longest 94.1 ms
+sound: 0 times ran dry, 32 ms queued, 54.36 ms catching the driver up on the game's thread, 12.07 ms in the driver, in the last second
+display: 6.06 ms 2D (engine A 1.38, with its records), 1.89 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.2 (at most 1), palettes 0.00, OAM 0.00
+wait: 15 waits, 801.6 ms running, 264.7 ms waiting in the last second, longest 73.4 ms
+gles: 60 frames: 13.0 dispatches/frame, 1.3 copies/frame; per frame: dispatch+barrier 307445734330.65 ms, copy 0.01 ms, submit 0.01 ms
+sound: 0 times ran dry, 34 ms queued, 71.91 ms catching the driver up on the game's thread, 12.13 ms in the driver, in the last second
+wait: 15 waits, 812.7 ms running, 243.9 ms waiting in the last second, longest 84.2 ms
+sound: 0 times ran dry, 35 ms queued, 74.21 ms catching the driver up on the game's thread, 12.40 ms in the driver, in the last second
+khdays-native: frame 5640, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 13 waits, 822.8 ms running, 213.7 ms waiting in the last second, longest 126.5 ms
+sound: 0 times ran dry, 37 ms queued, 64.56 ms catching the driver up on the game's thread, 12.26 ms in the driver, in the last second
+khdays-native: frame 5700, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 15 waits, 774.1 ms running, 253.7 ms waiting in the last second, longest 66.8 ms
+sound: 0 times ran dry, 38 ms queued, 95.07 ms catching the driver up on the game's thread, 12.43 ms in the driver, in the last second
+khdays-native: frame 5760, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 14 waits, 962.0 ms running, 204.2 ms waiting in the last second, longest 187.2 ms
+sound: 0 times ran dry, 40 ms queued, 106.42 ms catching the driver up on the game's thread, 13.76 ms in the driver, in the last second
+wait: 13 waits, 857.0 ms running, 198.7 ms waiting in the last second, longest 149.2 ms
+sound: 0 times ran dry, 19 ms queued, 101.21 ms catching the driver up on the game's thread, 14.50 ms in the driver, in the last second
+khdays-native: frame 5880, scene 2 (object 200bdf60, pending 0 arg 0)
+gles: 60 frames: 13.0 dispatches/frame, 1.3 copies/frame; per frame: dispatch+barrier 78.28 ms, copy 0.01 ms, submit 0.02 ms
+wait: 16 waits, 825.8 ms running, 227.1 ms waiting in the last second, longest 73.5 ms
+sound: 0 times ran dry, 20 ms queued, 93.99 ms catching the driver up on the game's thread, 12.74 ms in the driver, in the last second
+khdays-native: frame 5940, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 11 waits, 844.1 ms running, 222.0 ms waiting in the last second, longest 137.1 ms
+sound: 0 times ran dry, 21 ms queued, 109.79 ms catching the driver up on the game's thread, 13.59 ms in the driver, in the last second
+wait: 15 waits, 851.9 ms running, 217.1 ms waiting in the last second, longest 85.4 ms
+sound: 0 times ran dry, 22 ms queued, 102.93 ms catching the driver up on the game's thread, 12.96 ms in the driver, in the last second
+wait: 14 waits, 834.1 ms running, 214.2 ms waiting in the last second, longest 82.5 ms
+sound: 0 times ran dry, 25 ms queued, 83.97 ms catching the driver up on the game's thread, 12.86 ms in the driver, in the last second
+khdays-native: frame 6120, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 12 waits, 850.9 ms running, 190.0 ms waiting in the last second, longest 154.6 ms
+sound: 0 times ran dry, 26 ms queued, 122.36 ms catching the driver up on the game's thread, 13.61 ms in the driver, in the last second
+display: 6.28 ms 2D (engine A 1.45, with its records), 1.94 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.2 (at most 1), palettes 0.00, OAM 0.00
+khdays-native: frame 6180, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 11 waits, 843.2 ms running, 174.4 ms waiting in the last second, longest 135.0 ms
+sound: 0 times ran dry, 27 ms queued, 117.75 ms catching the driver up on the game's thread, 12.35 ms in the driver, in the last second
+khdays-native: frame 6240, scene 2 (object 200bdf60, pending 0 arg 0)
+gles: 60 frames: 13.0 dispatches/frame, 1.3 copies/frame; per frame: dispatch+barrier 75.83 ms, copy 0.01 ms, submit 0.01 ms
+wait: 12 waits, 785.6 ms running, 217.3 ms waiting in the last second, longest 100.2 ms
+sound: 0 times ran dry, 30 ms queued, 108.14 ms catching the driver up on the game's thread, 12.31 ms in the driver, in the last second
+wait: 13 waits, 825.1 ms running, 190.1 ms waiting in the last second, longest 154.2 ms
+sound: 0 times ran dry, 32 ms queued, 89.78 ms catching the driver up on the game's thread, 13.22 ms in the driver, in the last second
+wait: 12 waits, 820.2 ms running, 187.3 ms waiting in the last second, longest 95.6 ms
+sound: 0 times ran dry, 33 ms queued, 118.11 ms catching the driver up on the game's thread, 13.51 ms in the driver, in the last second
+khdays-native: frame 6420, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 13 waits, 797.1 ms running, 235.1 ms waiting in the last second, longest 97.1 ms
+sound: 0 times ran dry, 35 ms queued, 82.84 ms catching the driver up on the game's thread, 12.25 ms in the driver, in the last second
+sound: 0 times ran dry, 36 ms queued, 113.26 ms catching the driver up on the game's thread, 14.65 ms in the driver, in the last second
+wait: 13 waits, 840.8 ms running, 199.1 ms waiting in the last second, longest 86.8 ms
+khdays-native: frame 6540, scene 2 (object 200bdf60, pending 0 arg 0)
+sound: 0 times ran dry, 37 ms queued, 92.74 ms catching the driver up on the game's thread, 13.26 ms in the driver, in the last second
+wait: 13 waits, 866.2 ms running, 209.3 ms waiting in the last second, longest 102.2 ms
+gles: 60 frames: 13.0 dispatches/frame, 1.3 copies/frame; per frame: dispatch+barrier 307445734330.03 ms, copy 0.01 ms, submit 0.02 ms
+sound: 0 times ran dry, 39 ms queued, 108.75 ms catching the driver up on the game's thread, 13.07 ms in the driver, in the last second
+wait: 12 waits, 793.4 ms running, 211.0 ms waiting in the last second, longest 88.9 ms
+sound: 0 times ran dry, 40 ms queued, 98.68 ms catching the driver up on the game's thread, 13.08 ms in the driver, in the last second
+wait: 13 waits, 847.7 ms running, 194.8 ms waiting in the last second, longest 90.8 ms
+khdays-native: frame 6720, scene 2 (object 200bdf60, pending 0 arg 0)
+sound: 0 times ran dry, 18 ms queued, 106.81 ms catching the driver up on the game's thread, 12.66 ms in the driver, in the last second
+wait: 12 waits, 827.6 ms running, 199.2 ms waiting in the last second, longest 130.7 ms
+khdays-native: frame 6780, scene 2 (object 200bdf60, pending 0 arg 0)
+sound: 0 times ran dry, 19 ms queued, 100.12 ms catching the driver up on the game's thread, 13.06 ms in the driver, in the last second
+wait: 11 waits, 807.2 ms running, 193.6 ms waiting in the last second, longest 130.7 ms
+khdays-native: frame 6840, scene 2 (object 200bdf60, pending 0 arg 0)
+display: 6.26 ms 2D (engine A 1.48, with its records), 1.96 ms 3D per frame
+display: per frame drawn, pages of 2 KB changed: VRAM 0.2 (at most 1), palettes 0.00, OAM 0.00
+sound: 0 times ran dry, 22 ms queued, 116.78 ms catching the driver up on the game's thread, 13.52 ms in the driver, in the last second
+wait: 12 waits, 913.4 ms running, 194.8 ms waiting in the last second, longest 137.7 ms
+khdays-native: frame 6900, scene 2 (object 200bdf60, pending 0 arg 0)
+sound: 0 times ran dry, 24 ms queued, 123.44 ms catching the driver up on the game's thread, 14.00 ms in the driver, in the last second
+gles: 60 frames: 13.0 dispatches/frame, 1.3 copies/frame; per frame: dispatch+barrier 74.01 ms, copy 0.01 ms, submit 0.02 ms
+wait: 13 waits, 845.6 ms running, 201.1 ms waiting in the last second, longest 113.6 ms
+khdays-native: frame 6960, scene 2 (object 200bdf60, pending 0 arg 0)
+sound: 0 times ran dry, 25 ms queued, 109.32 ms catching the driver up on the game's thread, 13.24 ms in the driver, in the last second
+khdays-native: frame 7020, scene 2 (object 200bdf60, pending 0 arg 0)
+wait: 13 waits, 849.4 ms running, 217.2 ms waiting in the last second, longest 106.4 ms
+sound: 0 times ran dry, 27 ms queued, 96.96 ms catching the driver up on the game's thread, 12.72 ms in the driver, in the last second
+wait: 12 waits, 832.9 ms running, 196.7 ms waiting in the last second, longest 100.6 ms
+sound: 0 times ran dry, 27 ms queued, 112.88 ms catching the driver up on the game's thread, 13.18 ms in the driver, in the last second
+wait: 13 waits, 799.9 ms running, 202.9 ms waiting in the last second, longest 98.3 ms

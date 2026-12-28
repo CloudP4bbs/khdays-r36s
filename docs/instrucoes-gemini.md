@@ -182,3 +182,24 @@ port como e; validar fps com scripts/vulkan-r36s.sh). Nos demais: **EGL + GLES 3
 dArkOSen (pronto: probe/gles_kmsdrm_probe.c, E:\khdays\gles-probe + E:\ports\gles-probe.sh;
 rodar pelo menu Ports e ler /roms/ports/gles-probe.log); (2) medir o port Vulkan atual no Arch R.
 
+## Atualizacao 27/12/2026 (v3, 21:5x) - leia a secao 26 do docs/progresso-build.md
+
+Estado real agora: backend GLES3 no ar (secoes 13-25). Pendencia de desempenho diagnosticada:
+- **Campo/tutorial lento = `raster3d.hlsl` (compute)**: no GLES `native=0` (shim sem render passes:
+  SDL_CreateGPUGraphicsPipeline -> NULL, BeginGPURenderPass "not implemented"), entao todo o 3D (mesmo a
+  1x) e' desenhado pelo rasterizador compute. Medido no campo (repro em ~45 s com `docs/replay-tut.input`,
+  `KHDAYS_TEST_DAY=1`): ~10-12 quadros/s, 13 dispatches/quadro, 74 ms por quadro dentro de
+  `glDispatchCompute+glMemoryBarrier`; com `KHDAYS_GPU_TIME=10` o passo `3D polygons, some by
+  raster3d.hlsl` custa 108-118 ms (ate 133) de ~150 ms/quadro (o modo GPU_TIME e' mais lento: 29
+  dispatches/quadro, ~6 quadros/s; os passes 2D somam ~35 ms so nesse modo). O "GPU 1,1 ms/quadro" da
+  secao 25 era medicao invalida dos fences.
+- A cena `tutorial [hud]` ainda nao foi alcancada nesse repro (em 120 s o jogo fica em `field [hud
+  mission-panel]`, sem ler `UI/tutorial/root_en.s.z`); o campo pesado ja reproduz.
+- O R36S ficou inacessivel no fim da sessao (ping/ssh timeout em 10.44.44.1) - religar/verificar USB antes
+  de testar.
+- Proximo passo: (1) com o aparelho de volta, confirmar no tutorial e instrumentar por dispatch; (2)
+  atacar o 3D: implementar render passes/graphics pipelines no shim GLES para ligar `gpu_native3d.c` (o
+  GLSL ES dos `native3d_*_vs/_ps` ja esta em gles_shaders.h) ou otimizar `raster3d.hlsl` para Mali
+  (indice por tile com setup compartilhado / tiles menores).
+- Artefatos: `docs/tutprobe3.log`, `docs/tutgpu.log`, `docs/replay-tut.input`.
+
