@@ -775,3 +775,22 @@ Feito nesta rodada:
   Numeracao de quadros no check nao e a mesma do modo normal (o relogio do replay anda mais devagar), entao
   ainda falta casar esses dois quadros com o momento do jogo (o log da sessao do check).
 - Binario com KHDAYS_CHECK_SHOTS (08f88cb7), fork commitado; settings.ini restaurado (screens = one).
+
+## 24. Os dois avisos do check sao durante a reproducao dos filmes DS (27/12/2026, 19:1x)
+
+Casando os quadros do check (session-20261227-185852.log) com a linha do tempo:
+- check f5199 "scene 1 -> 11" -> f5202 "one screen: frame 5202, movie []" (filme 802 abre) -> **f5216, engine B
+  difere em 40960 px (rows 16..175)**: mine mean 1.91 max 4 vs ref preto puro. Ou seja, 14 quadros dentro do
+  filme 802.
+- check f6337 "scene 5 -> 2" -> f6355 "one screen: frame 6355, movie []" (filme 818 abre) -> **f6417, engine A
+  difere em 40812 px (rows 16..175)**: mine mean 55.15 (8244 cores) vs ref mean 54.29 (570 cores). ~60 quadros
+  dentro do filme 818.
+- Logo os dois sao o 2D composto pelo GPU durante o blit do video DS na VRAM, na mesma faixa 256x160 (linhas
+  16..175): engine B com ruido de 1-4 niveis onde a referencia da 0 (pixels equivalentes a ~1/16) e engine A com
+  precisao de cor diferente (8 bits contra os 5 bits que a referencia mantem). Nao ha ocorrencia fora dos filmes;
+  ate ~500 quadros do inicio "0 pixels differed in 300 frames".
+- Hipotese para o 1-4: o compose do GPU aplica a luminosidade (MASTER_BRIGHT) em precisao cheia ao passo que a
+  referencia quantiza em 5 bits; values 1..4 = quadro/16 (fade to black factor alto) de um filme claro. O da
+  engine A e' a mesma questao de quantizacao (o "fine 8 bits" do compose so deveria valer com mods HD).
+- Isso nao explica por si o "tudo preto" (o one em 5053 e' a cena de sonho escura do jogo), mas aponta onde
+  olhar se o filme/dialogo sai errado: compose2d com fine/precisao e brightness.
